@@ -10,6 +10,11 @@ import redis
 from django.conf import settings
 import json
 
+import logging  # ✅ [추가] 로깅 사용
+
+# ✅ [추가] logger 생성 (파일 상단에 1번만)
+logger = logging.getLogger(__name__)
+
 
 def get_similarity_label(score: float) -> str:
     if score > 0.7:
@@ -39,6 +44,9 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
     MODEL_NAME = "upskyy/e5-small-korean"
     SIMILARITY_THRESHOLD = 0.45
 
+    # ✅ [추가] task 시작 로그
+    logger.info(f"[START] Task 시작 | task_id={self.request.id} review_id={review_id}")
+
     # Redis 연결 객체 생성
     # Docker Compose에서 서비스명이 redis 라면 host='redis' 사용
     # [노트와 다름] 노트는 host="redis" 고정. settings.REDIS_URL 사용 (Docker: redis:6379, 로컬: 127.0.0.1:6381)
@@ -57,6 +65,9 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
             is_public=True,
         )
 
+        # ✅ [추가] source 리뷰 로그
+        logger.info(f"[SOURCE] 기준 리뷰 조회 완료 | review_id={source_review.id}")
+
         if not source_review.content.strip():
             raise ValueError("분석할 리뷰 내용이 없습니다.")
 
@@ -71,6 +82,9 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
             .order_by("-created_at")[:20]
         )
 
+        # ✅ [추가] 후보 개수 로그
+        logger.info(f"[CANDIDATES] 후보 리뷰 개수={candidate_reviews.count()}")
+
         task_status.candidate_count = candidate_reviews.count()
         task_status.save(update_fields=["candidate_count"])
 
@@ -80,12 +94,18 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
             if not candidate.content.strip():
                 continue
 
+            # ✅ [추가] 각 리뷰 비교 시작 로그
+            logger.debug(f"[COMPARE] 비교 시작 | candidate_id={candidate.id}")
+
             similarity_result = FastAPIClient.get_similarity(
                 source_review.content,
                 candidate.content,
             )
 
             score = round(similarity_result["similarity"], 4)
+
+            # ✅ [추가] score 로그
+            logger.debug(f"[SCORE] candidate_id={candidate.id} score={score}")
 
             if score < SIMILARITY_THRESHOLD:
                 continue
@@ -108,6 +128,9 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
                 }
             )
 
+            # ✅ [추가] DB 저장 로그
+            logger.info(f"[SAVE] 유사도 저장 | candidate_id={candidate.id} score={score}")
+
             results.append({
                 "analysis_id": saved_result.id,
                 "review_id": candidate.id,
@@ -126,6 +149,9 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
         task_status.finished_at = timezone.now()
         task_status.save(update_fields=["status", "result_count", "finished_at"])
 
+        # ✅ [추가] 완료 로그
+        logger.info(f"[SUCCESS] Task 완료 | 결과 수={len(top_results)} task_id={self.request.id}")
+
         response_data = {
             "source_review": {
                 "review_id": source_review.id,
@@ -140,6 +166,9 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
             "status": "SUCCESS",
         }
 
+        # ✅ [추가] Redis publish 로그
+        logger.info(f"[REDIS] 결과 publish | channel=task_result_{self.request.id}")
+
         # 분석 완료 신호를 Redis publish
         redis_client.publish(
             f"task_result_{self.request.id}",
@@ -149,6 +178,10 @@ def analyze_review_similarity_task(self, review_id: int, requested_by_id: int | 
         return response_data
 
     except Exception as e:
+        
+        # ✅ [추가] 에러 로그 (stack trace 포함)
+        logger.exception(f"[ERROR] Task 실패 | task_id={self.request.id} error={str(e)}")
+
         task_status.status = AIAnalysisTask.STATUS_FAILURE
         task_status.error_message = str(e)
         task_status.finished_at = timezone.now()
