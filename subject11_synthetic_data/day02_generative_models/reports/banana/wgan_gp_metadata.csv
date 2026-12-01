@@ -1,0 +1,2 @@
+﻿method,dataset,epochs,batch_size,noise_dim,seed,epoch_visual_seed,final_sample_seed,learning_rate,n_critic,lambda_gp,model_generator,model_critic
+wgan_gp,banana,5,32,100,42,2026,2027,0.0001,5,10.0,/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/models/banana/wgan_gp_generator.pt,/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/models/banana/wgan_gp_critic.pt

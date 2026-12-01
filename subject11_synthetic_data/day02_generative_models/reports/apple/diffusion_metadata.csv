@@ -1,0 +1,9 @@
+﻿file,method,dataset,model,prompt,seed,steps,guidance,width,height,approved
+base_seed42_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, neutral lighting",42,4,0.0,512,512,pending
+same_prompt_seed100_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, neutral lighting",100,4,0.0,512,512,pending
+same_prompt_seed101_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, neutral lighting",101,4,0.0,512,512,pending
+same_prompt_seed102_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, neutral lighting",102,4,0.0,512,512,pending
+same_prompt_seed103_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, neutral lighting",103,4,0.0,512,512,pending
+neutral_light_seed102_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, neutral lighting",102,4,0.0,512,512,pending
+dim_light_seed102_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, dim lighting",102,4,0.0,512,512,pending
+strong_light_seed102_step4.png,diffusion,apple,stabilityai/sd-turbo,"a single red apple on a clean white background, centered object, realistic product photography, strong overhead lighting and reflections",102,4,0.0,512,512,pending
