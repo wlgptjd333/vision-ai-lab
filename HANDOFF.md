@@ -85,6 +85,8 @@ cd dayNN_xxx                       # 해당 일차 폴더로 이동한 뒤 scrip
 | `requirements_day05.txt` | `pyproject.toml`의 `# Day 5` 아래 (ultralytics, scikit-learn, joblib) |
 
 - 노트의 `requirements_dayXX.txt`는 **만들지 않았습니다.** 수업 중 이 단계가 나오면 이미 설치되어 있으므로 건너뜁니다.
+- **결정 (2026-12-01, 사용자)**: 노트와 맞추기 위한 기록용 `requirements*.txt`도 만들지 않고 `pyproject.toml` 하나로 유지합니다. 같은 목록이 두 곳에 생겨 어긋나는 것을 막기 위함. 다른 AI도 이 파일들을 새로 만들지 않습니다.
+- 참고: 가상환경 하나를 5일 동안 같이 쓰는 것은 노트(강사님) 방식, 목록을 `pyproject.toml`로 관리하는 것은 교과 10·12에 맞춘 이 프로젝트의 선택입니다.
 - `uv.lock`: 실제 설치된 정확한 버전 기록. 직접 수정하지 않습니다.
 - `uv sync`: `pyproject.toml`/`uv.lock` 대로 `.venv`를 맞추는 명령. **목록에 없는 패키지는 지웁니다.**
 - 새 패키지 추가는 `uv add 패키지명` (pyproject.toml과 uv.lock이 같이 갱신됨).
