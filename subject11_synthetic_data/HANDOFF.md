@@ -116,6 +116,8 @@ cd dayNN_xxx                       # 해당 일차 폴더로 이동한 뒤 scrip
 - `blenderproc quickstart` 성공 (GPU 렌더링 확인). Blender 3.5.1은 `~/blender/blender-3.5.1-linux-x64` (1.8GB).
 - 실제 YCB-V 렌더링(`02_render_single_scene.py`)은 아직 안 해봄 → 수정 효과는 4일차 첫 렌더링 때 최종 확인.
 - **`.venv`를 지우고 다시 만들면 ①③과 ②(activate 수정)가 사라짐** → 이 표대로 다시 적용. (`uv sync`만으로는 유지됨, 확인함)
+- BOP Toolkit: 첫 BOP 렌더링 때 BlenderProc가 `git+https://github.com/thodan/bop_toolkit`을 Blender 내부 Python에 자동 설치함 → **미리 설치해 둠** (`blenderproc pip install "git+https://github.com/thodan/bop_toolkit"`). 설치 후에도 imageio는 2.37.4 유지 확인.
+  - BlenderProc는 패키지 이름 `bop-toolkit`으로 설치 여부를 확인하는데 실제 이름은 `bop_toolkit_lib`이라, 렌더링할 때마다 GitHub에서 다시 설치를 시도할 수 있음 → 인터넷 연결 필요. 렌더링 시작 전 "Installing pip package bop-toolkit" 메시지가 나와도 정상.
 - `libsm6`은 이미 설치되어 있음 (노트의 `sudo apt install -y libsm6` 불필요).
 - 참고: `blenderproc`를 import하는 코드는 `python`이 아니라 `blenderproc run`으로 실행해야 함.
 
@@ -238,3 +240,4 @@ git push origin main
 | 2026-12-01 | Day 02~05 폴더·데이터 배치, 라이브러리 설치, BlenderProc 수정·quickstart, SD-Turbo 다운로드, 00_check 전부 READY |
 | 2026-12-01 | `.venv`에 pip 추가 (dev group), 이 인수인계 문서 작성 |
 | 2026-12-01 | Day 02 전체 실행 (Apple·Banana), 검수표·노트 작성, README Day 02 섹션 추가 |
+| 2026-12-01 | HANDOFF에 매번 입력하는 명령어 표 추가, pyproject 단일 관리 결정 기록, 4일차 bop_toolkit 미리 설치 |
