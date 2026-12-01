@@ -7,7 +7,7 @@
 | 일차 | 폴더 | 내용 |
 |---|---|---|
 | 1 | [`day01_image_aug_vae/`](day01_image_aug_vae/) | 일반 Augmentation + VAE (Fruits-360 Apple Red 1, Mini Challenge Banana 1) |
-| 2 | [`day02_generative_models/`](day02_generative_models/) | GAN · WGAN-GP · Diffusion (환경·폴더 준비됨) |
+| 2 | [`day02_generative_models/`](day02_generative_models/) | DCGAN · WGAN-GP · Diffusion(SD-Turbo) 비교, Domain Gap 검수, Synthetic QA (완료) |
 | 3 | [`day03_detection_cutpaste/`](day03_detection_cutpaste/) | Cut-Paste + YOLO BBox 자동 생성 (환경·데이터 준비됨) |
 | 4 | [`day04_3d_segmentation/`](day04_3d_segmentation/) | 3D Rendering + Segmentation, BlenderProc · YCB-V (환경·데이터 준비됨) |
 | 5 | [`day05_keypoint_sequence/`](day05_keypoint_sequence/) | KTH Keypoint Sequence Augmentation + QA·성능검증 (환경·데이터 준비됨) |
@@ -100,3 +100,28 @@ day01_image_aug_vae/
 ├─ results/              ← Preview·Reconstruction·Sample 이미지 (Git 제외)
 └─ reports/              ← Split Manifest, Leakage, Notes (큰 CSV는 Git 제외)
 ```
+
+## Day 02 - DCGAN · WGAN-GP · Diffusion
+
+1일차 `data/*/split/train`을 그대로 사용합니다. Diffusion은 학습하지 않고 사전학습 SD-Turbo에 Prompt·Seed를 넣어 생성합니다.
+
+```bash
+cd day02_generative_models
+export DIFFUSION_MODEL_ID="stabilityai/sd-turbo"     # 터미널마다
+python scripts/00_check_day02.py --dataset apple
+python scripts/01_train_dcgan.py --dataset apple --epochs 15
+python scripts/02_train_wgan_gp.py --dataset apple --epochs 15
+python scripts/03_compare_gan_results.py --dataset apple
+python scripts/04_diffusion_generate.py --dataset apple --prompt "a single red apple on a clean white background, centered object, realistic product photography, neutral lighting" --seed 100 --steps 4 --guidance 0.0 --count 4 --tag same_prompt
+python scripts/05_domain_gap_review.py --dataset apple   # 사람이 채우는 검수표 CSV 생성
+python scripts/06_synthetic_qa.py --dataset apple
+```
+
+| 항목 | Apple Red 1 (15 Epoch) | Banana 1 (5 Epoch) |
+|---|---|---|
+| DCGAN | 붉은 둥근 형태, 16장 거의 동일 (Mode Collapse) | 학습 붕괴 (D Loss 0.0085), 노이즈만 생성 |
+| WGAN-GP | 형태 다양, 일부 찌그러짐 | 노란 길쭉한 덩어리, 배경 노이즈 |
+| Diffusion 기준 Seed | 102 (101은 사과 2개, strong light는 꼭지 2개) | 300 (300~303 모두 여러 개·잘림, 그중 가장 나음) |
+| Automatic QA | 40 / 38 통과 (Fail 2 = 같은 Prompt·Seed 중복) | 39 / 37 통과 (같은 이유) |
+
+정리: [`day02_notes.md`](day02_generative_models/day02_notes.md), [`challenge_notes.md`](day02_generative_models/reports/banana/challenge_notes.md), 검수표 `reports/*/domain_gap_review.csv`
