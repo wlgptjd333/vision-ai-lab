@@ -1,0 +1,51 @@
+﻿file,method,realistic_shape,realistic_color,realistic_background,realistic_light,artifact,diversity,domain_gap_level,decision,note
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/r_231_100.jpg,real_reference,yes,yes,yes,yes,none,reference,-,reference,"비교 기준 (흰 배경, 100x100)"
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/15_100.jpg,real_reference,yes,yes,yes,yes,none,reference,-,reference,비교 기준
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/112_100.jpg,real_reference,yes,yes,yes,yes,none,reference,-,reference,비교 기준
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/r_284_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/24_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/232_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/221_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/174_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/r_282_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/apple/split/train/155_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_01.png,dcgan,partial,yes,yes,no,"blur, grid noise","low (16장 거의 동일, Mode Collapse)",high,needs_review,"둥근 붉은 덩어리. 줄무늬·꼭지 없음, 표면 거칠고 흐림"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_02.png,dcgan,partial,yes,yes,no,"blur, grid noise","low (16장 거의 동일, Mode Collapse)",high,needs_review,"둥근 붉은 덩어리. 줄무늬·꼭지 없음, 표면 거칠고 흐림"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_03.png,dcgan,partial,yes,yes,no,"blur, grid noise","low (16장 거의 동일, Mode Collapse)",high,needs_review,"둥근 붉은 덩어리. 줄무늬·꼭지 없음, 표면 거칠고 흐림"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_04.png,dcgan,partial,yes,yes,no,"blur, grid noise","low (16장 거의 동일, Mode Collapse)",high,needs_review,"둥근 붉은 덩어리. 줄무늬·꼭지 없음, 표면 거칠고 흐림"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_05.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_06.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_07.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_08.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_09.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_10.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_11.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_12.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_13.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_14.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_15.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/dcgan/final/sample_16.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_01.png,wgan_gp,partial,yes,yes,partial,"distorted shape, blotches",medium (형태·하이라이트 다양),high,needs_review,하이라이트가 비스듬한 띠 모양
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_02.png,wgan_gp,partial,yes,yes,partial,"distorted shape, blotches",medium (형태·하이라이트 다양),high,needs_review,한쪽이 찌그러진 형태
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_03.png,wgan_gp,partial,yes,yes,partial,"distorted shape, blotches",medium (형태·하이라이트 다양),high,needs_review,각진 외곽
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_04.png,wgan_gp,partial,yes,yes,partial,"distorted shape, blotches",medium (형태·하이라이트 다양),high,needs_review,사각형에 가까운 외곽
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_05.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_06.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_07.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_08.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_09.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_10.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_11.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_12.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_13.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_14.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_15.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/wgan_gp/final/sample_16.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/base_seed42_step4.png,diffusion,yes,yes,no,yes,none,-,medium,needs_review,"선명한 사과 1개. 흰 배경 요청인데 회색 질감 배경, 흰 점 무늬가 실제 Apple Red 1보다 강함"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/dim_light_seed102_step4.png,diffusion,yes,yes,no,partial,none,-,medium,needs_review,neutral과 거의 같음. dim lighting이 거의 반영되지 않음
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/neutral_light_seed102_step4.png,diffusion,yes,yes,no,yes,none,-,medium,approved,same_prompt_seed102와 완전 동일 (Automatic QA 중복) → 둘 중 하나만 사용
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/same_prompt_seed100_step4.png,diffusion,partial,partial,no,yes,"green core, white dots",-,medium,needs_review,"꼭지 주변이 초록색으로 과장됨, 회색 배경"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/same_prompt_seed101_step4.png,diffusion,no,yes,no,yes,2 apples,-,high,rejected,single apple Prompt인데 사과 2개 생성 (객체 수 오류)
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/same_prompt_seed102_step4.png,diffusion,yes,yes,no,yes,none,-,medium,approved,"사과 1개, 형태 자연스러움 → 조명 비교 기준 Seed로 선택. neutral_light_seed102와 완전 동일"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/same_prompt_seed103_step4.png,diffusion,yes,yes,no,yes,white dots,-,medium,needs_review,"형태는 정상, 흰 점 무늬가 과함"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/apple/diffusion/strong_light_seed102_step4.png,diffusion,no,yes,no,yes,2 stems,-,high,rejected,꼭지가 2개 생성

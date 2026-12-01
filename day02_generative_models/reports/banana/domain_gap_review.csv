@@ -1,0 +1,50 @@
+﻿file,method,realistic_shape,realistic_color,realistic_background,realistic_light,artifact,diversity,domain_gap_level,decision,note
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/r_260_100.jpg,real_reference,yes,yes,yes,yes,none,reference,-,reference,"비교 기준 (흰 배경, 100x100)"
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/189_100.jpg,real_reference,yes,yes,yes,yes,none,reference,-,reference,"비교 기준 (흰 배경, 100x100)"
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/125_100.jpg,real_reference,yes,yes,yes,yes,none,reference,-,reference,"비교 기준 (흰 배경, 100x100)"
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/r_324_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/287_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/269_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/257_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/204_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/r_322_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day01_image_aug_vae/data/banana/split/train/184_100.jpg,real_reference,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_01.png,dcgan,no,no,no,no,color noise everywhere,none (16장 동일한 노이즈),high,rejected,5 epoch에서 학습 붕괴 (D loss 0.0085). Banana 형태 없음
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_02.png,dcgan,no,no,no,no,color noise everywhere,none (16장 동일한 노이즈),high,rejected,5 epoch에서 학습 붕괴 (D loss 0.0085). Banana 형태 없음
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_03.png,dcgan,no,no,no,no,color noise everywhere,none (16장 동일한 노이즈),high,rejected,5 epoch에서 학습 붕괴 (D loss 0.0085). Banana 형태 없음
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_04.png,dcgan,no,no,no,no,color noise everywhere,none (16장 동일한 노이즈),high,rejected,5 epoch에서 학습 붕괴 (D loss 0.0085). Banana 형태 없음
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_05.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_06.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_07.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_08.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_09.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_10.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_11.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_12.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_13.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_14.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_15.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/dcgan/final/sample_16.png,dcgan,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_01.png,wgan_gp,partial,partial,partial,no,"color dots, blotches",medium,high,needs_review,노랑·갈색 길쭉한 덩어리. 배경에 색 점 노이즈
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_02.png,wgan_gp,partial,partial,partial,no,"color dots, blotches",medium,high,needs_review,노랑·갈색 길쭉한 덩어리. 배경에 색 점 노이즈
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_03.png,wgan_gp,partial,partial,partial,no,"color dots, blotches",medium,high,needs_review,노랑·갈색 길쭉한 덩어리. 배경에 색 점 노이즈
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_04.png,wgan_gp,partial,partial,partial,no,"color dots, blotches",medium,high,needs_review,노랑·갈색 길쭉한 덩어리. 배경에 색 점 노이즈
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_05.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_06.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_07.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_08.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_09.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_10.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_11.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_12.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_13.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_14.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_15.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/wgan_gp/final/sample_16.png,wgan_gp,,,,,,,,,
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/diffusion/dim_light_seed300_step4.png,diffusion,yes,yes,no,partial,2 bananas,-,medium,needs_review,neutral과 거의 같음. dim이 약간만 반영
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/diffusion/neutral_light_seed300_step4.png,diffusion,yes,yes,no,yes,2 bananas,-,medium,needs_review,same_prompt_seed300과 완전 동일 (Automatic QA 중복)
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/diffusion/same_prompt_seed300_step4.png,diffusion,yes,yes,no,yes,2 bananas,-,medium,needs_review,바나나 2개가 겹침. 넷 중 유일하게 전체가 프레임 안 → 기준 Seed로 선택. neutral_light와 완전 동일
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/diffusion/same_prompt_seed301_step4.png,diffusion,partial,yes,no,yes,"3+ bananas, cropped",-,high,rejected,여러 개 + 가장자리 잘림
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/diffusion/same_prompt_seed302_step4.png,diffusion,no,partial,no,yes,"extreme close-up, texture",-,high,rejected,"과도한 확대, 바나나로 보기 어려움"
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/diffusion/same_prompt_seed303_step4.png,diffusion,partial,yes,no,yes,"3 bananas, cropped",-,high,rejected,여러 개 + 가장자리 잘림
+/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/results/banana/diffusion/strong_light_seed300_step4.png,diffusion,yes,yes,no,yes,2 bananas,-,medium,needs_review,그림자 대비만 약간 강해짐. 형태 유지

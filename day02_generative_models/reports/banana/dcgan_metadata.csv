@@ -1,0 +1,2 @@
+﻿method,dataset,epochs,batch_size,noise_dim,seed,epoch_visual_seed,final_sample_seed,learning_rate,model_generator,model_discriminator
+dcgan,banana,5,32,100,42,2026,2027,0.0002,/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/models/banana/dcgan_generator.pt,/home/user1/ai_vision/subject11_synthetic_data/day02_generative_models/models/banana/dcgan_discriminator.pt

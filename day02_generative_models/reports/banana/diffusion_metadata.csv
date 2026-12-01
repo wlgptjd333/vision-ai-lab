@@ -1,0 +1,8 @@
+﻿file,method,dataset,model,prompt,seed,steps,guidance,width,height,approved
+same_prompt_seed300_step4.png,diffusion,banana,stabilityai/sd-turbo,"a single yellow banana on a clean white background, centered object, realistic product photography, neutral lighting",300,4,0.0,512,512,pending
+same_prompt_seed301_step4.png,diffusion,banana,stabilityai/sd-turbo,"a single yellow banana on a clean white background, centered object, realistic product photography, neutral lighting",301,4,0.0,512,512,pending
+same_prompt_seed302_step4.png,diffusion,banana,stabilityai/sd-turbo,"a single yellow banana on a clean white background, centered object, realistic product photography, neutral lighting",302,4,0.0,512,512,pending
+same_prompt_seed303_step4.png,diffusion,banana,stabilityai/sd-turbo,"a single yellow banana on a clean white background, centered object, realistic product photography, neutral lighting",303,4,0.0,512,512,pending
+neutral_light_seed300_step4.png,diffusion,banana,stabilityai/sd-turbo,"a single yellow banana on a clean white background, centered object, realistic product photography, neutral lighting",300,4,0.0,512,512,pending
+dim_light_seed300_step4.png,diffusion,banana,stabilityai/sd-turbo,"a single yellow banana on a clean white background, centered object, realistic product photography, dim lighting",300,4,0.0,512,512,pending
+strong_light_seed300_step4.png,diffusion,banana,stabilityai/sd-turbo,"a single yellow banana on a clean white background, centered object, realistic product photography, strong overhead lighting and reflections",300,4,0.0,512,512,pending
