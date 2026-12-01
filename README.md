@@ -5,10 +5,10 @@
 | 일차 | 폴더 | 내용 |
 |---|---|---|
 | 1 | [`day01_image_aug_vae/`](day01_image_aug_vae/) | 일반 Augmentation + VAE (Fruits-360 Apple Red 1, Mini Challenge Banana 1) |
-| 2 | (예정) | GAN · WGAN-GP · Diffusion |
-| 3 | (예정) | Cut-Paste + YOLO BBox 자동 생성 |
-| 4 | (예정) | 3D Rendering + Segmentation (BlenderProc, YCB-V) |
-| 5 | (예정) | KTH Keypoint Sequence Augmentation + QA·성능검증 |
+| 2 | [`day02_generative_models/`](day02_generative_models/) | GAN · WGAN-GP · Diffusion (환경·폴더 준비됨) |
+| 3 | [`day03_detection_cutpaste/`](day03_detection_cutpaste/) | Cut-Paste + YOLO BBox 자동 생성 (환경·데이터 준비됨) |
+| 4 | [`day04_3d_segmentation/`](day04_3d_segmentation/) | 3D Rendering + Segmentation, BlenderProc · YCB-V (환경·데이터 준비됨) |
+| 5 | [`day05_keypoint_sequence/`](day05_keypoint_sequence/) | KTH Keypoint Sequence Augmentation + QA·성능검증 (환경·데이터 준비됨) |
 
 ## 실행 준비
 
@@ -30,6 +30,19 @@ Python 3.12, PyTorch CUDA (RTX 3060)에서 확인했습니다.
 | `day01_image_aug_vae/data/apple/source_test/` | `class/Test/Apple Red 1/` 이미지 164장 |
 | `day01_image_aug_vae/data/banana/source_train/` | `mini_Challenge/Trainning/Banana 1/` 이미지 490장 |
 | `day01_image_aug_vae/data/banana/source_test/` | `mini_Challenge/Test/Banana 1/` 이미지 166장 |
+| `day02_generative_models/` | 별도 데이터 없음 (1일차 `data/*/split/train` 사용, SD-Turbo는 첫 실행 때 Hugging Face에서 받음) |
+| `day03_detection_cutpaste/data/day03_student_data/` | `3일차 데이터/day03_student_data/` 폴더 전체 |
+| `day04_3d_segmentation/data/day04_student_data/` | `4일차 데이터/day04_student_data/` 폴더 전체 (`*:Zone.Identifier` 삭제) |
+| `day05_keypoint_sequence/data/day05_student_data/` | `5일차 데이터/day05_student_data/` 폴더 전체 |
+| `day05_keypoint_sequence/models/yolo11n-pose.pt` | 교과 10 `~/ai_vision/subject10_pose_action/yolo11n-pose.pt` 복사 |
+
+### BlenderProc 2.7.0 호환성 수정 (4일차)
+
+`uv sync`로 BlenderProc를 다시 설치하면 아래 수정이 사라지므로 다시 적용합니다.
+
+- `.venv/lib/python3.12/site-packages/blenderproc/python/utility/DefaultConfig.py`: `"imageio==2.9.0"` → `"imageio==2.37.4"`
+- 같은 폴더 `Utility.py`의 `map_back_from_equally_spaced_equidistant_values()`: `values -= block_length // 2` 앞에 `values = values.astype(np.float64, copy=True)` 추가
+- `.venv/bin/activate` 끝에 `export OPENCV_IO_ENABLE_OPENEXR=1` 추가 (Depth·Segmentation EXR 읽기)
 
 ## Day 01 - Augmentation · VAE
 
