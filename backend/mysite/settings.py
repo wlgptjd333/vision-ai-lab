@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "apps.reviews",
     "apps.interactions",
     "apps.ai_gateway",
+    "apps.crawling",  # 12단계
 ]
 
 MIDDLEWARE = [
