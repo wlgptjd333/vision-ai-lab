@@ -6,7 +6,7 @@
 > **규칙: 작업을 마칠 때마다 이 문서의 "현재 진도"와 "작업 기록"을 갱신합니다.**
 > 노트와 다르게 처리한 것이 생기면 "노트와 다른 점"에 추가합니다.
 
-마지막 갱신: 2026-12-01 (Day 01 완료, Day 02~05 환경·데이터 준비 완료)
+마지막 갱신: 2026-12-01 (Day 01·02 완료, Day 03~05 환경·데이터 준비 완료)
 
 ---
 
@@ -93,6 +93,15 @@ cd dayNN_xxx                       # 해당 일차 폴더에서 scripts/ 실행
 - 터미널마다 실행: `export DIFFUSION_MODEL_ID="stabilityai/sd-turbo"` (노트와 동일, activate에는 넣지 않음)
 - SD-Turbo는 `~/.cache/huggingface/hub/models--stabilityai--sd-turbo`에 미리 받아둠 (4.9GB) → 수업 때 다운로드 없음.
 
+### 3-6b. 2일차 실행 중 확인한 것
+
+- `day02_notes.md` 양식에는 강사님 실행 결과가 미리 적혀 있음 → 실제 실행 값으로 고쳐 씀 (예: QA Total은 노트 39, 실제 40. `base_seed42` Smoke Test 이미지까지 QA에 포함되기 때문).
+- 같은 Prompt·Seed 생성은 픽셀까지 동일함을 확인 (fp16, RTX 3060). Apple 결과가 노트 사진과 거의 같게 재현됨.
+- `05_domain_gap_review.py`는 사람이 채우는 빈 검수표를 만듦. 노트 지시대로 대표 이미지만 채움 (Apple 19행, Banana 18행).
+- `04_diffusion_generate.py`는 같은 tag로 다시 실행하면 이미지를 덮어쓰고 `diffusion_metadata.csv`에는 행이 추가됨 → 재실행 시 중복 행 주의.
+- diffusers 경고(`safety_checker=None`, `torch_dtype` deprecated)는 노트 코드 그대로라 무시해도 됨.
+- `reports/*/` CSV(Loss, Metadata, 검수표, QA)는 작아서 Git에 포함 (노트의 2일차 `.gitignore`도 reports를 제외하지 않음).
+
 ### 3-7. `.gitignore`
 
 - 노트는 일차 폴더마다 `.gitignore`를 만들지만, 실제로는 **루트 `.gitignore` 하나**에 1~5일차 규칙을 합쳤습니다.
@@ -135,14 +144,13 @@ cd dayNN_xxx                       # 해당 일차 폴더에서 scripts/ 실행
 | 일차 | 폴더 | 상태 |
 |---|---|---|
 | 1 | `day01_image_aug_vae/` | **완료**. 00~07 전체 실행, Apple 본 실습 + Banana Mini Challenge, `day01_notes.md`·`challenge_notes.md` 작성 |
-| 2 | `day02_generative_models/` | **준비만**. 폴더, `src/day02_common.py`, `scripts/00_check_day02.py` (READY). SD-Turbo 시험 생성 성공 |
+| 2 | `day02_generative_models/` | **완료**. 00~06 전체 실행 (Apple 15 Epoch, Banana 5 Epoch), Domain Gap 검수표 대표 이미지 기록, `day02_notes.md`·`challenge_notes.md` 작성 |
 | 3 | `day03_detection_cutpaste/` | **준비만**. 데이터 배치, `src/day03_common.py`, `scripts/00_check_day03.py` (main·challenge READY) |
 | 4 | `day04_3d_segmentation/` | **준비만**. 데이터 배치, BlenderProc 설치·수정·quickstart, `src/day04_common.py`, `scripts/00_check_day04.py` (main·challenge READY) |
 | 5 | `day05_keypoint_sequence/` | **준비만**. 데이터 배치, YOLO Pose 모델 복사, `src/day05_common.py`, `scripts/00_check_day05.py` (main·challenge READY) |
 
 ### 남은 작업 (수업 당일에 사용자와 함께 진행)
 
-- Day 02: `01_train_dcgan.py` ~ `06_synthetic_qa.py`, `day02_notes.md`, `reports/*/challenge_notes.md`
 - Day 03: `01_preview_assets.py` ~ `06_make_qa_report.py`, Human QA CSV, `day03_notes.md`
 - Day 04: `01_preview_real_reference.py` ~ `09_compare_experiments.py`, `day04_notes.md`
 - Day 05: `01_extract_keypoints.py` ~ `06_compare_baseline_augmented.py`, `day05_notes.md`, `final_reflection.md`, `failure_cases.md`
@@ -158,7 +166,7 @@ cd dayNN_xxx                       # 해당 일차 폴더에서 scripts/ 실행
 | VAE Val Loss (10 epoch, latent 32) | 0.0085 (100 epoch: 0.0027) | 0.0121 (latent 16: 0.0301) |
 | Automatic QA / Leakage | 838/838 PASS / PASS | 834/834 PASS / PASS |
 
-- 주의: 1일차 Human QA 판단과 선택 근거는 **Claude가 결과 이미지를 보고 작성**한 것. 사용자가 직접 확인·수정 권장.
+- 주의: 1·2일차 Human QA 판단, Domain Gap 검수표, Seed 선택 근거는 **Claude가 결과 이미지를 보고 작성**한 것. 사용자가 직접 확인·수정 권장.
 
 ---
 
@@ -197,3 +205,4 @@ git push origin main
 | 2026-12-01 | 프로젝트 생성 (uv, Python 3.12), Day 01 전체 실행·노트 작성, Git 커밋, vision-ai-lab subtree 병합·푸시 |
 | 2026-12-01 | Day 02~05 폴더·데이터 배치, 라이브러리 설치, BlenderProc 수정·quickstart, SD-Turbo 다운로드, 00_check 전부 READY |
 | 2026-12-01 | `.venv`에 pip 추가 (dev group), 이 인수인계 문서 작성 |
+| 2026-12-01 | Day 02 전체 실행 (Apple·Banana), 검수표·노트 작성, README Day 02 섹션 추가 |
