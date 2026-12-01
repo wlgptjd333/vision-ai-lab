@@ -6,7 +6,7 @@
 
 services:
   db:
-    image: postgres:16
+    image: pgvector/pgvector:pg16  # [23단계] pgvector 포함 이미지 (노트: ankane/pgvector:v0.5.1 = PG15 → 기존 PG16 데이터와 호환 안 돼서 pg16 판 사용)
     container_name: product_review_postgres
     restart: always
     environment:

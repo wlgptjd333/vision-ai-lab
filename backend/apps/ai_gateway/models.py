@@ -208,3 +208,29 @@ class AIAnalysisTask(models.Model):
     def __str__(self):
         return f"{self.task_id} - {self.status}"
     # admin / 로그에서 "task_id - 상태" 형태로 표시
+
+
+# =========================================================
+# [23단계 추가] 리뷰 임베딩 벡터 저장 (pgvector)
+# =========================================================
+from pgvector.django import VectorField  # noqa: E402
+
+
+class ReviewEmbedding(models.Model):
+    """
+    핵심 모델 (Vector DB 역할)
+    """
+
+    review = models.OneToOneField(
+        "reviews.Review",
+        on_delete=models.CASCADE,
+        related_name="embedding"
+    )
+
+    # e5-small-korean = 384 차원
+    embedding = VectorField(dimensions=384)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"ReviewEmbedding(review_id={self.review_id})"
