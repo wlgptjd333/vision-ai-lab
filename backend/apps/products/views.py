@@ -21,6 +21,7 @@ from .models import Product
 
 # Product 데이터를 JSON으로 변환하는 Serializer
 from .serializers import ProductSerializer
+from .paginations import ProductPageNumberPagination  # 5단계 추가
 
 
 class ProductPagination(PageNumberPagination):
@@ -62,11 +63,11 @@ class ProductViewSet(ViewSet):
         queryset = Product.objects.all().order_by("-id")
 
         # 2️⃣ 페이지네이션 적용
-        paginator = ProductPagination()
+        paginator = ProductPageNumberPagination()  # 5단계: paginations.py로 분리
         page = paginator.paginate_queryset(queryset, request)
 
         # 3️⃣ 여러 데이터이므로 many=True
-        serializer = ProductSerializer(page, many=True)
+        serializer = ProductSerializer(page, many=True, context={"request": request})
 
         # 4️⃣ 페이지네이션 포함 응답 반환
         return paginator.get_paginated_response(serializer.data)
