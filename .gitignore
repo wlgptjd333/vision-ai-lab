@@ -33,3 +33,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# DB backups (11단계 SQLite → PostgreSQL)
+backups/
+*.sqlite3.backup
