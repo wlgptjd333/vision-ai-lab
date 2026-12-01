@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Input / generated image data
+data/
+results/
+
+# Model
+models/
+*.pt
+*.pth
+
+# Large or generated reports
+**/reports/*/qa_results.csv
+**/reports/*/synthetic_metadata.csv
+**/reports/*/vae_loss_*.csv
+
+# Environment
+**/reports/environment_freeze.txt
+
+# Editor / OS
+.vscode/
+.DS_Store

@@ -1,0 +1,15 @@
+[project]
+name = "subject11-synthetic-data"
+version = "0.1.0"
+description = "Subject 11 - Synthetic Data (Day 1: Augmentation + VAE, Day 2: GAN/WGAN-GP/Diffusion, Day 3: Cut-Paste + BBox, Day 4: 3D Rendering, Day 5: Keypoint Sequence Augmentation)"
+requires-python = ">=3.11"
+dependencies = [
+    # Day 1: augmentation + VAE
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "opencv-python",
+    "Pillow",
+    "torch",
+    "torchvision",
+]
