@@ -129,6 +129,8 @@ cd dayNN_xxx                       # 해당 일차 폴더로 이동한 뒤 scrip
 
 ### 3-6b. 2일차 실행 중 확인한 것
 
+- **수업 범위 (2026-12-01, 강사님 공지)**: Hugging Face 관련 내용(SD-Turbo Diffusion, `04_diffusion_generate.py`의 Prompt·Seed 생성)은 **수업에서 건너뜀**. 이 프로젝트에서는 수업 전에 이미 실행해 둔 상태 (`results/*/diffusion/`, `reports/*/diffusion_metadata.csv`, 노트의 Diffusion 항목) → 참고용 추가 실습으로 취급. 지우지 않음. 수업에서 다룬 범위는 DCGAN·WGAN-GP 중심.
+
 - `day02_notes.md` 양식에는 강사님 실행 결과가 미리 적혀 있음 → 실제 실행 값으로 고쳐 씀 (예: QA Total은 노트 39, 실제 40. `base_seed42` Smoke Test 이미지까지 QA에 포함되기 때문).
 - 같은 Prompt·Seed 생성은 픽셀까지 동일함을 확인 (fp16, RTX 3060). Apple 결과가 노트 사진과 거의 같게 재현됨.
 - `05_domain_gap_review.py`는 사람이 채우는 빈 검수표를 만듦. 노트 지시대로 대표 이미지만 채움 (Apple 19행, Banana 18행).
@@ -240,4 +242,5 @@ git push origin main
 | 2026-12-01 | Day 02~05 폴더·데이터 배치, 라이브러리 설치, BlenderProc 수정·quickstart, SD-Turbo 다운로드, 00_check 전부 READY |
 | 2026-12-01 | `.venv`에 pip 추가 (dev group), 이 인수인계 문서 작성 |
 | 2026-12-01 | Day 02 전체 실행 (Apple·Banana), 검수표·노트 작성, README Day 02 섹션 추가 |
+| 2026-12-01 | 강사님 공지: 2일차 Hugging Face(Diffusion) 부분은 수업에서 건너뜀 → 이미 만든 결과는 참고용으로 유지 |
 | 2026-12-01 | HANDOFF에 매번 입력하는 명령어 표 추가, pyproject 단일 관리 결정 기록, 4일차 bop_toolkit 미리 설치 |
