@@ -179,3 +179,7 @@ SIMPLE_JWT = {
     "UPDATE_LAST_LOGIN": False,
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+# 14단계: Django → FastAPI(ai-server) 호출 주소
+# [노트와 다름] 노트는 8001 포트. 8001은 다른 프로젝트 컨테이너가 사용 중이라 기본값 8002
+FASTAPI_BASE_URL = env("FASTAPI_BASE_URL", default="http://127.0.0.1:8002")
