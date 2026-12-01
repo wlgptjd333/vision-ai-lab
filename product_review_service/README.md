@@ -21,13 +21,20 @@ ML    → Clients → ML Server (FastAPI)  ←── ai_gateway가 HTTP로 호�
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
-| 1 | 프로젝트 기본 구축: 폴더·`.venv`·패키지, startproject, 앱 5개, Custom User, pre-commit | ✅ |
-| 2~ | CRUD · 모델 · DRF · JWT · PostgreSQL · Celery·Redis · Docker · WebSocket | 수업 진행에 맞춰 |
+| 1~3 | 기본 구축, CRUD 뼈대, 모델 | ✅ |
+| 4~8 | DRF API, 페이지네이션, 이미지 업로드, JWT, 회원가입·로그인 | ✅ |
+| 9~10 | 템플릿·JS 화면, 좋아요·북마크·댓글·신고 | ✅ |
+| 11 | PostgreSQL 전환 (Docker) | ✅ |
+| 12~ | 크롤링 · FastAPI AI 서버 · Celery·Redis · Docker · WebSocket | 수업 진행에 맞춰 |
+
+진도·명령어·노트와 다른 점은 [HANDOFF.md](HANDOFF.md)에 있습니다.
 
 ## 실행 (WSL Ubuntu)
 
 ```bash
 cd backend
+docker compose -f ../docker-compose.yml up -d   # PostgreSQL (11단계부터)
+cp .env.example .env                            # 처음 한 번, 비밀번호 수정
 uv venv --python 3.12 && source .venv/bin/activate
 uv pip install -r requirements.txt
 python manage.py migrate
@@ -37,4 +44,4 @@ python manage.py runserver
 - Python 3.12, Django 6.1, DRF 3.18
 - 앱을 `apps/` 아래 두었기 때문에 각 `apps.py`의 `name`은 `"apps.<앱이름>"`이고 `INSTALLED_APPS`도 같은 경로로 등록한다.
 - `AUTH_USER_MODEL = "accounts.User"` 는 첫 migrate 전에 정해야 한다 (나중에 바꾸면 DB를 다시 만들어야 함).
-- `db.sqlite3`, `media/`, `.env`, `.venv` 는 올리지 않는다.
+- `media/`, `.env`, `.venv`, `backups/` 는 올리지 않는다.
