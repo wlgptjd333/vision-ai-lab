@@ -129,7 +129,6 @@ cd dayNN_xxx                       # 해당 일차 폴더로 이동한 뒤 scrip
 
 ### 3-6b. 2일차 실행 중 확인한 것
 
-
 - `day02_notes.md` 양식에는 강사님 실행 결과가 미리 적혀 있음 → 실제 실행 값으로 고쳐 씀 (예: QA Total은 노트 39, 실제 40. `base_seed42` Smoke Test 이미지까지 QA에 포함되기 때문).
 - 같은 Prompt·Seed 생성은 픽셀까지 동일함을 확인 (fp16, RTX 3060). Apple 결과가 노트 사진과 거의 같게 재현됨.
 - `05_domain_gap_review.py`는 사람이 채우는 빈 검수표를 만듦. 노트 지시대로 대표 이미지만 채움 (Apple 19행, Banana 18행).
