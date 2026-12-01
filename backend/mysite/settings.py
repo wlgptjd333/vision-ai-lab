@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "apps.interactions",
     "apps.ai_gateway",
     "apps.crawling",  # 12단계
+    "pgvector.django",  # 23단계
 ]
 
 MIDDLEWARE = [
