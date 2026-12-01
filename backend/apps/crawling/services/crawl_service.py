@@ -47,9 +47,7 @@ def crawl_search_target(target) -> dict:
 # test_review_crawl / scheduled_crawl 이 쓰는 리뷰 크롤링 함수가 사라진다.
 # 노트의 "(수정) 리뷰로 변경" 버전 함수를 아래에 함께 유지한다.
 # =============================================================
-from apps.crawling.collectors.danawa_review_collector import DanawaReviewCollector
-from apps.crawling.collectors.hwahae_review_collector import HwahaeReviewCollector
-from apps.crawling.collectors.glowpick_review_collector import GlowpickReviewCollector
+# [19단계] 리뷰 collector(Selenium)는 함수 안에서 import → 크롬 없는 컨테이너에서도 서버가 뜸
 from apps.crawling.services.save_service import save_review_result
 
 
@@ -59,10 +57,13 @@ def crawl_product_review_target(target, review_limit: int = 20) -> dict:
     """
 
     if target.site == "danawa":
+        from apps.crawling.collectors.danawa_review_collector import DanawaReviewCollector
         collector = DanawaReviewCollector()
     elif target.site == "hwahae":
+        from apps.crawling.collectors.hwahae_review_collector import HwahaeReviewCollector
         collector = HwahaeReviewCollector()
     elif target.site == "glowpick":
+        from apps.crawling.collectors.glowpick_review_collector import GlowpickReviewCollector
         collector = GlowpickReviewCollector()
     else:
         raise ValueError(f"지원하지 않는 사이트입니다: {target.site}")

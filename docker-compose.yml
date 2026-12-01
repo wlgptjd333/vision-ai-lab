@@ -1,4 +1,8 @@
-version: "3.9"
+# product-review-service 전체 컨테이너 구성 (19단계)
+# [노트와 다름] 노트는 backend/docker-compose.yml. 11단계부터 루트에 둔 compose 를 확장해서 사용
+#   - 컨테이너 이름은 product_review_* 로 통일 (다른 프로젝트 컨테이너와 이름 충돌 방지)
+#   - 호스트 포트: 8000·8001·5433·6379 는 다른 프로젝트가 사용 중이라 8010·8002·5434·6381
+#   - 컨테이너 안에서는 서비스 이름(db, redis, fastapi)과 기본 포트로 통신 → environment 로 .env 값 덮어씀
 
 services:
   db:
@@ -10,17 +14,82 @@ services:
       POSTGRES_USER: product_user
       POSTGRES_PASSWORD: password
     ports:
-      - "5434:5432"  # 노트는 5433, 다른 프로젝트(sentiment-postgres)가 사용 중이라 5434
+      - "5434:5432"
     volumes:
       - product_review_postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
 
-  # 18단계: Celery broker / result backend
   redis:
     image: redis:7
     container_name: product_review_redis
     restart: always
     ports:
-      - "6381:6379"  # [노트와 다름] 노트는 6379. 6379·6380은 다른 프로젝트가 사용 중
+      - "6381:6379"
+    networks:
+      - app-network
+
+  web:
+    build: ./backend
+    container_name: product_review_web
+    command: python manage.py runserver 0.0.0.0:8000
+    restart: always
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8010:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      FASTAPI_BASE_URL: http://fastapi:8001
+    depends_on:
+      - db
+      - redis
+    networks:
+      - app-network
+
+  fastapi:
+    build: ./ai-server
+    container_name: product_review_fastapi
+    command: uvicorn main:app --host 0.0.0.0 --port 8001
+    restart: always
+    volumes:
+      - ./ai-server:/app
+      - hf_cache:/root/.cache/huggingface   # [추가] 모델(471MB) 재다운로드 방지
+    ports:
+      - "8002:8001"
+    networks:
+      - app-network
+
+  celery:
+    build: ./backend
+    container_name: product_review_celery
+    command: celery -A mysite worker --loglevel=info --pool=solo
+    restart: always
+    volumes:
+      - ./backend:/app
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      FASTAPI_BASE_URL: http://fastapi:8001
+    depends_on:
+      - db
+      - redis
+      - web
+      - fastapi
+    networks:
+      - app-network
 
 volumes:
   product_review_postgres_data:
+  hf_cache:
+
+networks:
+  app-network:
+    driver: bridge
