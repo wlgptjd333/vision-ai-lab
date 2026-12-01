@@ -1,14 +1,17 @@
 from django.urls import path
 from .views import (
-    EmbeddingAPIView,     # [유지] 기존 사용 중이면 유지
-    SimilarityAPIView,    # [유지] 기존 사용 중이면 유지
-    ReviewAnalyzeAPIView, # [유지] 분석 API
+    EmbeddingAPIView,
+    SimilarityAPIView,
+    ReviewAnalyzeAPIView,
+    ReviewAnalyzeTaskStatusAPIView,  # [18단계 추가]
 )
 
 urlpatterns = [
-    # [노트와 다름] 14단계 테스트용 경로 유지
+    # [14단계] 테스트용
     path("embed/", EmbeddingAPIView.as_view(), name="ai-embed"),
     path("similarity/", SimilarityAPIView.as_view(), name="ai-similarity"),
-    # [유지] 기존 URL
+    # [15~17단계 유지] 분석 요청 (18단계부터 POST → Celery 작업 등록)
     path("reviews/<int:review_id>/analyze/", ReviewAnalyzeAPIView.as_view(), name="ai-review-analyze"),
+    # [18단계 추가] 작업 상태 조회
+    path("tasks/<str:task_id>/status/", ReviewAnalyzeTaskStatusAPIView.as_view(), name="ai-task-status"),
 ]
