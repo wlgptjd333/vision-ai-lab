@@ -14,8 +14,9 @@ ML    → Clients → ML Server (FastAPI)  ←── ai_gateway가 HTTP로 호�
 
 | 폴더 | 내용 |
 |---|---|
-| `backend/` | Django 프로젝트 `mysite` + 앱 5개 (`apps/accounts`·`products`·`reviews`·`interactions`·`ai_gateway`) |
-| `ai-server/` | FastAPI AI 서버 (13단계부터) |
+| `backend/` | Django 프로젝트 `mysite` + 앱 (`apps/accounts`·`products`·`reviews`·`interactions`·`ai_gateway`·`crawling`, 공통 `core`) |
+| `ai-server/` | FastAPI AI 서버 (임베딩·유사도, WebSocket) |
+| `docker-compose.yml` | db·redis·web·fastapi·celery 전체 (web 8010, fastapi 8002) |
 
 ## 진행
 
@@ -25,7 +26,11 @@ ML    → Clients → ML Server (FastAPI)  ←── ai_gateway가 HTTP로 호�
 | 4~8 | DRF API, 페이지네이션, 이미지 업로드, JWT, 회원가입·로그인 | ✅ |
 | 9~10 | 템플릿·JS 화면, 좋아요·북마크·댓글·신고 | ✅ |
 | 11 | PostgreSQL 전환 (Docker) | ✅ |
-| 12~ | 크롤링 · FastAPI AI 서버 · Celery·Redis · Docker · WebSocket | 수업 진행에 맞춰 |
+| 12 | 크롤링 (화해·글로우픽·다나와, Selenium) | ✅ |
+| 13~17 | FastAPI AI 서버, 리뷰 유사도 분석·저장 | ✅ |
+| 18~21 | Celery·Redis 비동기, Docker Compose, WebSocket, logging | ✅ |
+| 23~24 | pgvector 유사도 검색, Soft Delete·크롤링 윤리 | ✅ |
+| 25~30 | CI · 배포 · 모니터링 · K8s | 진행 예정 |
 
 진도·명령어·노트와 다른 점은 [HANDOFF.md](HANDOFF.md)에 있습니다.
 
