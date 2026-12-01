@@ -1,25 +1,35 @@
 # Python
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 
-# Input / generated image data
+# Input / generated data (Day 1~5)
 data/
+dataset/
 results/
+output/
+*.avi
+*.mp4
+*.mov
+*.hdf5
 
-# Model
+# Model weights / cache
 models/
 *.pt
 *.pth
+*.bin
+*.safetensors
+*.joblib
+.cache/
 
 # Large or generated reports
 **/reports/*/qa_results.csv
 **/reports/*/synthetic_metadata.csv
 **/reports/*/vae_loss_*.csv
-
-# Environment
-**/reports/environment_freeze.txt
+**/reports/environment_freeze*.txt
+day03_detection_cutpaste/reports/**/*.csv
 
 # Editor / OS
 .vscode/
 .DS_Store
+Thumbs.db
