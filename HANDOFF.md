@@ -22,13 +22,43 @@
 | GitHub | 별도 저장소 없음. `vision-ai-lab` 저장소의 `subject11_synthetic_data/` 폴더로 subtree 병합 (아래 7장) |
 | GPU | NVIDIA GeForce RTX 3060 12GB, PyTorch CUDA 사용 가능 |
 
-## 2. 실행 방법 (매번)
+## 2. 매번 입력하는 명령어 (터미널을 새로 열 때마다)
+
+`export`나 `source`로 설정한 값은 **그 터미널 창에서만** 유지됩니다. 터미널을 닫거나 새 탭을 열면 다시 입력합니다.
+
+### 공통 (모든 일차)
 
 ```bash
 cd ~/ai_vision/subject11_synthetic_data
 source .venv/bin/activate          # 모든 일차가 루트 .venv 하나를 같이 씀
-cd dayNN_xxx                       # 해당 일차 폴더에서 scripts/ 실행
+cd dayNN_xxx                       # 해당 일차 폴더로 이동한 뒤 scripts/ 실행
 ```
+
+정상 확인: 프롬프트 앞에 `(subject11-synthetic-data)` 또는 `(.venv)` 표시, `which python` → `.../subject11_synthetic_data/.venv/bin/python`
+
+### 일차별 추가
+
+| 일차 | 추가로 입력할 명령어 | 안 하면 |
+|---|---|---|
+| 1 | 없음 | - |
+| 2 | `export DIFFUSION_MODEL_ID="stabilityai/sd-turbo"` | `00_check_day02.py`, `04_diffusion_generate.py`에서 "DIFFUSION_MODEL_ID가 설정되지 않았습니다" 오류 (DCGAN·WGAN-GP는 영향 없음) |
+| 3 | 없음 | - |
+| 4 | 없음 (`OPENCV_IO_ENABLE_OPENEXR=1`은 activate할 때 자동 설정됨) | - |
+| 5 | 없음 | - |
+
+확인 방법: `echo $DIFFUSION_MODEL_ID`, `echo $OPENCV_IO_ENABLE_OPENEXR` → 값이 출력되면 설정된 상태.
+
+> 새로 매번 입력해야 하는 명령어가 생기면 **이 표에 먼저 추가**합니다.
+
+### 일차별 실행 위치
+
+| 일차 | 폴더 | 실행 방식 |
+|---|---|---|
+| 1 | `day01_image_aug_vae/` | `python scripts/0N_*.py --dataset apple` (Mini Challenge는 `banana`) |
+| 2 | `day02_generative_models/` | `python scripts/0N_*.py --dataset apple` / `banana` |
+| 3 | `day03_detection_cutpaste/` | `python scripts/0N_*.py --asset-set main` / `challenge` |
+| 4 | `day04_3d_segmentation/` | 일반: `python scripts/...`, 렌더링: `blenderproc run scripts/...` (`--asset-set main` / `challenge`) |
+| 5 | `day05_keypoint_sequence/` | `python scripts/0N_*.py` (main / challenge 옵션은 노트 참고) |
 
 ---
 
@@ -90,7 +120,7 @@ cd dayNN_xxx                       # 해당 일차 폴더에서 scripts/ 실행
 ### 3-6. 2일차 Diffusion 모델 지정
 
 - 2일차 Diffusion 코드(`00_check_day02.py`, `04_diffusion_generate.py`)는 환경변수 `DIFFUSION_MODEL_ID`를 읽습니다. 없으면 오류.
-- 터미널마다 실행: `export DIFFUSION_MODEL_ID="stabilityai/sd-turbo"` (노트와 동일, activate에는 넣지 않음)
+- 터미널마다 실행: `export DIFFUSION_MODEL_ID="stabilityai/sd-turbo"` (노트와 동일, activate에는 넣지 않음. 2장 "매번 입력하는 명령어" 표에도 있음)
 - SD-Turbo는 `~/.cache/huggingface/hub/models--stabilityai--sd-turbo`에 미리 받아둠 (4.9GB) → 수업 때 다운로드 없음.
 
 ### 3-6b. 2일차 실행 중 확인한 것
