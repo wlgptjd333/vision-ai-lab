@@ -12,4 +12,16 @@ dependencies = [
     "Pillow",
     "torch",
     "torchvision",
+    # Day 2: pretrained diffusion (SD-Turbo)
+    "diffusers",
+    "transformers",
+    "accelerate",
+    "safetensors",
+    # Day 4: 3D rendering
+    "blenderproc==2.7.0",
+    "h5py",
+    # Day 5: keypoint extraction + baseline model
+    "ultralytics",
+    "scikit-learn",
+    "joblib",
 ]
