@@ -25,3 +25,10 @@ dependencies = [
     "scikit-learn",
     "joblib",
 ]
+
+[dependency-groups]
+# 노트의 `pip install` / `pip freeze` 명령이 시스템 pip(Python 3.14)이 아니라
+# 이 .venv 안에서 실행되도록 pip을 함께 설치합니다.
+dev = [
+    "pip",
+]

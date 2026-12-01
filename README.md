@@ -2,6 +2,8 @@
 
 교과 11 합성데이터 생성·보강 실습 프로젝트입니다. 5일 동안 서로 다른 합성·보강 방법을 다루고, 모든 날짜가 루트의 `.venv` 하나를 같이 씁니다.
 
+> 수업 노트와 다른 점, 현재 진도, 이어서 작업할 때 주의사항은 [HANDOFF.md](HANDOFF.md)에 있습니다.
+
 | 일차 | 폴더 | 내용 |
 |---|---|---|
 | 1 | [`day01_image_aug_vae/`](day01_image_aug_vae/) | 일반 Augmentation + VAE (Fruits-360 Apple Red 1, Mini Challenge Banana 1) |
