@@ -14,5 +14,13 @@ services:
     volumes:
       - product_review_postgres_data:/var/lib/postgresql/data
 
+  # 18단계: Celery broker / result backend
+  redis:
+    image: redis:7
+    container_name: product_review_redis
+    restart: always
+    ports:
+      - "6381:6379"  # [노트와 다름] 노트는 6379. 6379·6380은 다른 프로젝트가 사용 중
+
 volumes:
   product_review_postgres_data:
