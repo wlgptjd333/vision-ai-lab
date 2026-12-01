@@ -54,6 +54,8 @@ INSTALLED_APPS = [
     "apps.reviews",
     "apps.interactions",
     "apps.ai_gateway",
+    "apps.crawling",  # 12단계
+    "pgvector.django",  # 23단계
 ]
 
 MIDDLEWARE = [
@@ -178,3 +180,29 @@ SIMPLE_JWT = {
     "UPDATE_LAST_LOGIN": False,
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+# 14단계: Django → FastAPI(ai-server) 호출 주소
+# [노트와 다름] 노트는 8001 포트. 8001은 다른 프로젝트 컨테이너가 사용 중이라 기본값 8002
+FASTAPI_BASE_URL = env("FASTAPI_BASE_URL", default="http://127.0.0.1:8002")
+
+# =========================================================
+# 18단계: Celery + Redis 설정
+# =========================================================
+import os  # noqa: E402
+
+# [노트와 다름] 노트 기본값 6379, 여기서는 .env 의 REDIS_URL (6381) 사용
+REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6381/0")
+
+CELERY_BROKER_URL = REDIS_URL
+CELERY_RESULT_BACKEND = REDIS_URL
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_TIMEZONE = "Asia/Seoul"
+CELERY_RESULT_EXPIRES = 3600
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_TASK_TRACK_STARTED = True
+CELERY_TASK_TIME_LIMIT = 60 * 10
+CELERY_TASK_SOFT_TIME_LIMIT = 60 * 8
+CELERY_TASK_ALWAYS_EAGER = os.getenv("CELERY_TASK_ALWAYS_EAGER", "False") == "True"
+CELERY_TASK_EAGER_PROPAGATES = True
