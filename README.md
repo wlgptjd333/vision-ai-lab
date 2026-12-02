@@ -11,9 +11,9 @@
 | 10/23~11/5 | [`subject09_machinevision/`](subject09_machinevision/README.md) | OpenCV 규칙 기반 머신비전, FastAPI AI 서빙, 콩잎 질병 분류 API |
 | 11/6~11/19 | [`subject10_pose_action/`](subject10_pose_action/README.md) | YOLO Pose 자세추정·동작분석 (Keypoint Dataset·QA·사람 단위 Split·Random Forest Baseline·Sliding Window 실시간 인식, uv 프로젝트). 이 주제를 이어 만든 개인 프로젝트는 [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service) |
 | 11/10~11/13 (비솔 촬영) | [`subject12_vicon_web/`](subject12_vicon_web/README.md) | VICON 모션캡처 GLB → FastAPI·Three.js 재생·3D JSON, 웹캠 YOLO Pose 따라하기 비교 |
-| 11/20~ | [`product_review_service/`](product_review_service/README.md) | 상품 리뷰 서비스: Django·DRF 서비스 서버 + FastAPI AI 서버 분리 (1~3단계: 기본 구축·CRUD 뼈대·모델) |
+| 11/20~ | [`product_review_service/`](product_review_service/README.md) | 상품 리뷰 서비스: Django·DRF 서비스 서버 + FastAPI AI 서버 분리 (1~24단계: DRF·JWT·템플릿, PostgreSQL, 크롤링, e5 임베딩 유사도 분석, Celery·Redis 비동기, Docker Compose, WebSocket, pgvector, Soft Delete) |
 | 11/23~ | [`django_tutorial/`](django_tutorial/README.md) | Django 공식 튜토리얼 polls 따라하기 (Part1~3: 모델·admin·뷰·템플릿·CSS) + movies 실습 |
-| 12/1~ | [`subject11_synthetic_data/`](subject11_synthetic_data/README.md) | 합성데이터 생성·보강 (1일차: Augmentation·Metadata·VAE, 2일차: DCGAN·WGAN-GP·Diffusion 비교·Domain Gap 검수, Apple Red 1 / Banana 1, uv 프로젝트) |
+| 12/1~ | [`subject11_synthetic_data/`](subject11_synthetic_data/README.md) | 합성데이터 생성·보강 (1일차: Augmentation·Metadata·VAE, 2일차: DCGAN·WGAN-GP·Diffusion 비교·Domain Gap 검수, Apple Red 1 / Banana 1, 3일차: Cut-Paste로 Detection 이미지·YOLO BBox 자동 생성, Automatic·Human QA, Rotation ±15°/±30° 비교, uv 프로젝트) |
 
 ## 따로 있던 저장소에서 합친 폴더
 
