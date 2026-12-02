@@ -9,7 +9,7 @@
 - 수업 노트와 다르게 처리한 것은 4장에 추가합니다.
 - 수업 노트 흐름은 따르되, 경로·환경·Git은 기존 교과 9·10·12 프로젝트 방식을 따릅니다. 노트와 100% 똑같을 필요는 없습니다.
 
-마지막 갱신: 2026-12-01
+마지막 갱신: 2026-12-02
 
 ---
 
@@ -19,12 +19,12 @@
 |---|---|---|
 | 1 | **완료** (Apple + Banana Mini Challenge, 노트 작성) | - |
 | 2 | **완료** (Apple 15 Epoch, Banana 5 Epoch, 검수표·노트 작성) | - |
-| 3 | 준비만 (데이터, `common`, `00_check` READY) | `01_preview_assets.py` ~ `06_make_qa_report.py`, Human QA CSV, `day03_notes.md` |
+| 3 | **완료** (main 120장 + Challenge rot15·rot30 90장씩, Human QA·노트 작성) | - |
 | 4 | 준비만 (데이터, BlenderProc 설치·수정, `common`, `00_check` READY) | `01_preview_real_reference.py` ~ `09_compare_experiments.py`, `day04_notes.md` |
 | 5 | 준비만 (데이터, YOLO Pose 모델, `common`, `00_check` READY) | `01_extract_keypoints.py` ~ `06_compare_baseline_augmented.py`, `day05_notes.md`, `final_reflection.md`, `failure_cases.md` |
 
 - 실습 코드와 노트 빈칸은 **미리 만들지 않고 그날 수업 때** 진행합니다 (사용자 요청, 학습 목적).
-- 1·2일차의 Human QA 판단, Domain Gap 검수표, Seed 선택 근거는 **Claude가 결과 이미지를 보고 작성**했습니다. 사용자가 직접 확인·수정하는 것을 권장합니다.
+- 1·2·3일차의 Human QA 판단, Domain Gap 검수표, Seed·Rotation 선택 근거는 **Claude가 결과 이미지를 보고 작성**했습니다. 사용자가 직접 확인·수정하는 것을 권장합니다.
 
 ---
 
@@ -109,7 +109,12 @@ cd dayNN_xxx                  # 해당 일차 폴더에서 scripts/ 실행
   - `05_domain_gap_review.py`는 사람이 채우는 빈 검수표를 만듦. 노트 지시대로 대표 이미지만 채움 (Apple 19행, Banana 18행).
   - `04_diffusion_generate.py`를 같은 tag로 다시 실행하면 이미지는 덮어쓰고 `diffusion_metadata.csv`에는 행이 추가됨 → 중복 행 주의.
   - diffusers 경고(`safety_checker=None`, `torch_dtype` deprecated)는 노트 코드 그대로라 무시.
-- **3일차**: `day03_student_data/` 안의 `원본/` 폴더도 함께 복사됨 (수업에서는 `main/`, `challenge/`만 사용).
+- **3일차**
+  - `day03_student_data/` 안의 `원본/` 폴더도 함께 복사됨 (수업에서는 `main/`, `challenge/`만 사용).
+  - 스크립트 01~06은 노트 코드를 수정 없이 옮김 (`common`, `00_check`도 노트와 동일함을 확인). Single·`synthetic_00023` Metadata가 노트 값과 같게 재현됨.
+  - 노트의 일차별 `README.md`·`.gitignore`는 만들지 않음 → 루트 README의 Day 03 절과 루트 `.gitignore` 사용 (1·2일차와 같은 방식). `reports/**/*.csv`는 루트 `.gitignore`에서 이미 제외.
+  - `06_make_qa_report.py`를 다시 실행해도 기존 Human QA CSV는 덮어쓰지 않음. `--overwrite`는 쓰지 말 것 (작성한 판정이 지워짐).
+  - 같은 `--tag`로 `03_generate_cutpaste_dataset.py`를 다시 실행하면 이미지·Label·Metadata를 덮어씀.
 - **4일차**: `*:Zone.Identifier` 파일은 원래 0개.
 - **5일차**: `classes.txt`는 제공 데이터에 이미 있음 (노트의 `cat > classes.txt` 단계 불필요). `yolo11n-pose.pt`는 교과 10에서 복사.
 - 비대화형으로 실행할 때는 `export MPLBACKEND=Agg` (VS Code 터미널에서는 보통 필요 없음).
@@ -163,3 +168,4 @@ git push origin main
 | 2026-12-01 | `.venv`에 pip 추가, 인수인계 문서 작성 |
 | 2026-12-01 | Day 02 전체 실행 (Apple·Banana), 검수표·노트 작성 |
 | 2026-12-01 | README(소개·실행·결과)와 HANDOFF(진도·명령어·노트와 다른 점) 역할 분리 정리 |
+| 2026-12-02 | Day 03 전체 실행 (main 120장, Challenge rot15·rot30 90장씩, Automatic QA 모두 PASS), Human QA(main 20장, Challenge 15장씩)·`day03_notes.md`·`challenge_notes.md` 작성 |
