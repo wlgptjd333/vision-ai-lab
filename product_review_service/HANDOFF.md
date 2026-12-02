@@ -90,6 +90,8 @@ python manage.py scheduled_crawl --limit 3  # 스케줄용 (cron 등록은 안 �
 | 12단계 cron | crontab 등록 | 등록 안 함 | 실제 사이트에 주기적으로 요청이 가므로 |
 | 19단계 Selenium import | 파일 위에서 import | 함수 안에서 import | 크롬 없는 컨테이너에서도 서버가 뜨게 |
 | 19단계 ai-server 이미지 | requirements 그대로 | CPU용 torch 먼저 설치 후 나머지 설치 | CUDA torch는 이미지가 수 GB |
+| 18단계 services.py | `get_embedding`(1개)만 있는 버전 | 14단계 `get_embeddings`(여러 개)도 유지 | 노트대로면 `/ai/embed/`가 AttributeError로 500 (12/02 발견·수정) |
+| 21단계 FastAPI logging | `logging.getLogger`만 | `main` logger에 INFO 핸들러 추가 (`[ws]` 접두어) | 레벨 설정이 없어 `[WS CONNECT]` 등 INFO 로그가 하나도 안 보였음 (12/02 발견·수정) |
 | 18·23단계 Redis 주소 | `redis://redis:6379` 고정 | `settings.REDIS_URL` (env) | 로컬·컨테이너 둘 다 동작 |
 | pre-commit | `.pre-commit-config.yaml` | 파일만 있고 `pre-commit install` 안 함 | 수업에서 yaml은 건너뜀 |
 | 노트 코드 | NBSP(줄바꿈 없는 공백) 섞임 | 일반 공백으로 바꿔서 붙임 | 그대로 붙이면 SyntaxError |
@@ -125,3 +127,4 @@ git push origin main
 | 11/23 | 2~3단계 (CRUD 뼈대, 모델) |
 | 12/01 | 4~11단계. 단계마다 노트 코드 적용 후 curl로 확인하고 커밋. HANDOFF 작성 |
 | 12/01 | 12~24단계. 크롤링(실제 사이트), FastAPI, Celery, Docker, WebSocket, logging, pgvector, Soft Delete. 각 단계 실제 실행해서 확인 후 커밋 (유사도 0.36/0.23, Celery SUCCESS, WebSocket 수신, ReviewEmbedding 384차원 저장, soft delete 후 404·복구 확인) |
+| 12/02 | 11~24단계 전체 재점검 (docker compose). 2건 수정: 14단계 `/ai/embed/` 500(18단계에서 `get_embeddings` 사라짐), 21단계 FastAPI INFO 로그 미출력. 나머지(PostgreSQL, 크롤링 데이터, FastAPI, 분석·Celery·WebSocket, 결과 저장, pgvector ivfflat, Soft Delete) 정상 |
