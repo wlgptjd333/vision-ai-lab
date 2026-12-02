@@ -7,6 +7,15 @@ import logging  # ✅ [추가] 로깅
 # ✅ [추가] logger 생성
 logger = logging.getLogger(__name__)
 
+# [노트와 다름] 노트 코드는 로그 레벨·출력 설정이 없어 logger.info(...) 가 하나도 안 보임
+# → 이 logger 만 INFO 로 콘솔(docker logs)에 출력 (다른 라이브러리 INFO 로그는 그대로 숨김)
+if not logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(levelname)s:     [ws] %(message)s"))
+    logger.addHandler(_handler)
+logger.setLevel(logging.INFO)
+logger.propagate = False
+
 
 app = FastAPI(title="AI Recommendation Server")
 
