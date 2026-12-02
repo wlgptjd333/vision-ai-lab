@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | [`day01_image_aug_vae/`](day01_image_aug_vae/) | 이미지 Augmentation · Metadata · VAE | 완료 |
 | 2 | [`day02_generative_models/`](day02_generative_models/) | DCGAN · WGAN-GP · Diffusion 비교, Domain Gap 검수 | 완료 |
-| 3 | [`day03_detection_cutpaste/`](day03_detection_cutpaste/) | Cut-Paste + YOLO BBox 자동 생성 | 준비됨 |
+| 3 | [`day03_detection_cutpaste/`](day03_detection_cutpaste/) | Cut-Paste + YOLO BBox 자동 생성 | 완료 |
 | 4 | [`day04_3d_segmentation/`](day04_3d_segmentation/) | 3D Rendering + Segmentation (BlenderProc · YCB-V) | 준비됨 |
 | 5 | [`day05_keypoint_sequence/`](day05_keypoint_sequence/) | KTH Keypoint Sequence Augmentation + 성능 검증 | 준비됨 |
 
@@ -102,7 +102,35 @@ python scripts/06_synthetic_qa.py --dataset apple
 
 정리: [`day02_notes.md`](day02_generative_models/day02_notes.md) · [`challenge_notes.md`](day02_generative_models/reports/banana/challenge_notes.md) · 검수표 `reports/*/domain_gap_review.csv`
 
-## Day 03 ~ 05
+## Day 03 - Cut-Paste + YOLO BBox
+
+배경 JPG에 투명 객체 PNG를 붙여 합성 이미지, YOLO Label, 생성 이력(Metadata)을 함께 만들고 자동·수동으로 검수합니다.
+Class ID: `0 drill` · `1 fire_extinguisher` · `2 wet_floor_sign`
+
+`day03_detection_cutpaste/`에서 실행합니다. `--asset-set challenge`로 바꾸면 Mini Challenge입니다.
+
+```bash
+python scripts/00_check_day03.py --asset-set main
+python scripts/01_preview_assets.py --asset-set main
+python scripts/02_cutpaste_single.py --asset-set main --background bg_001.jpg --class-name drill --object drill_001.png --scale 0.18 --rotation 10 --x-ratio 0.50 --y-ratio 0.50
+python scripts/03_generate_cutpaste_dataset.py --asset-set main --tag baseline --count 120 --seed 42 --scale-min 0.08 --scale-max 0.22 --rotation 15
+python scripts/04_visualize_yolo_bbox.py --asset-set main --tag baseline --count 20
+python scripts/05_validate_yolo_labels.py --asset-set main --tag baseline
+python scripts/06_make_qa_report.py --asset-set main --tag baseline   # 빈 Human QA 표 (이미 있으면 덮어쓰지 않음)
+```
+
+| 항목 | main `baseline` | challenge `rot15` | challenge `rot30` |
+|---|---|---|---|
+| 원본 | 배경 20, 객체 15 | 배경 10, 객체 9 | 같음 |
+| 생성 (Class별) | 120 (40씩), Seed 42 | 90 (30씩), Seed 2026 | 90 (30씩), Rotation만 ±30° |
+| Automatic QA | 120 / 120 통과 | 90 / 90 통과 | 90 / 90 통과 |
+| Human QA (승인/검토/거절) | 20장: 1 / 3 / 16 | 15장: 2 / 2 / 11 | 15장: 2 / 0 / 13 |
+
+BBox는 모두 정확하지만 대부분 객체가 공중에 떠 있어 거절했습니다. ±30°는 서 있는 소화기·표지판이 넘어지는 모습이 되어 ±15°를 선택했습니다.
+
+정리: [`day03_notes.md`](day03_detection_cutpaste/day03_notes.md) · [`challenge_notes.md`](day03_detection_cutpaste/reports/challenge/challenge_notes.md) · Human QA 표 `reports/*/*_human_qa.csv`는 Git 제외
+
+## Day 04 ~ 05
 
 데이터 배치와 환경 준비, 데이터 확인 스크립트(`scripts/00_check_dayNN.py`)까지 되어 있습니다. 실습 코드는 수업 때 추가합니다.
 
