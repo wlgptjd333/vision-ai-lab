@@ -6,7 +6,7 @@
 
 - AI 추론 시작 버튼 → DRF 작업 등록(HTTP 202) → Redis → Celery Worker → FastAPI 실제 CPU 추론 → Django ORM → PostgreSQL → JS 폴링.
 - 정상 추론, 인위적 지연, 인위적 503 오류, DB 결과 이력, 요청 발생기, 컨테이너 헬스체크와 job_id 공통 로그.
-- Prometheus·Grafana 수집, `/metrics` 계측(M01~M06), 대시보드, Discord 알림은 이후 추가했습니다: `compose.override.yaml`, `monitoring/prometheus.yml`, `backend/jobs/metrics.py`, `ai/metrics.py`. 실험과 결과는 [docs/10_시스템모니터링및최적화보고서.md](docs/10_시스템모니터링및최적화보고서.md).
+- Prometheus·Grafana 수집, `/metrics` 계측(M01~M06), 대시보드, Discord 알림은 이후 추가했습니다: `compose.override.yaml`, `monitoring/prometheus.yml`, `backend/jobs/metrics.py`, `ai/metrics.py`, 대시보드·알림 규칙 `monitoring/grafana/`. 실험과 결과는 [docs/10_시스템모니터링및최적화보고서.md](docs/10_시스템모니터링및최적화보고서.md).
 - 회원가입/JWT, 관리자 페이지, 파일 업로드, Lakehouse, Kubernetes는 이 실습의 목적과 무관하여 제외합니다. 로컬 전용으로 인증도 생략했습니다. 외부 공개/EC2 배포용 코드가 아닙니다.
 
 ```mermaid

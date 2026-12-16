@@ -1,0 +1,59 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: ai-alert-10s
+      folder: AI Monitoring
+      interval: 10s
+      rules:
+        - uid: ag7eqxx3tvaioe
+          title: AI_Additional_Delay_High
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: prometheus
+              model:
+                editorMode: code
+                expr: |-
+                    sum(rate(lab_stage_duration_seconds_sum{job="ai",stage="ai_delay"}[1m]))
+                    /
+                    clamp_min(sum(rate(lab_stage_duration_seconds_count{job="ai",stage="ai_delay"}[1m])), 0.000001)
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: gt
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          annotations:
+            description: |-
+                최근 1분 평균 추가 지연시간이 1초를 초과했습니다.
+
+                Grafana에서 다음 항목을 확인하세요.
+
+                1. AI 처리·추가 지연시간
+                2. Redis 큐 길이
+                3. Worker 작업 대기시간
+                4. 전체 작업 완료시간
+
+                AI 파이프라인 모니터링 교육용 실험입니다.
+            summary: AI 검사 처리 지연 감지
+          isPaused: false
+          notification_settings:
+            receiver: discord-ai-alerts
+            group_wait: 5s
