@@ -1,0 +1,10 @@
+# load_test.py 실행 기록: 표준출력과 시작·종료 시각을 그대로 저장, 실행시간은 Python perf_counter로 측정
+$ date '+%Y-%m-%d %H:%M:%S %z'
+2026-12-16 12:05:50 +0900
+$ python3 scripts/load_test.py --count 1 --concurrency 1 --wait-seconds 180
+Accepted HTTP 202: 1/1, submit rate=48.80/s
+{'SUCCESS': 1} unfinished_or_unconfirmed= 0
+
+실행시간(perf_counter)	1.108s
+$ date '+%Y-%m-%d %H:%M:%S %z'
+2026-12-16 12:05:51 +0900

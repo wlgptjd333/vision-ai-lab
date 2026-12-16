@@ -1,0 +1,23 @@
+# load_test.py 실행 기록: 표준출력과 시작·종료 시각을 그대로 저장, 실행시간은 Python perf_counter로 측정
+# Discord 연결 전
+$ date '+%Y-%m-%d %H:%M:%S %z'
+2026-12-16 12:15:54 +0900
+$ python3 scripts/load_test.py --count 30 --concurrency 4 --delay-ms 2000 --wait-seconds 180
+Accepted HTTP 202: 30/30, submit rate=181.91/s
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+
+실행시간(perf_counter)	31.351s
+$ date '+%Y-%m-%d %H:%M:%S %z'
+2026-12-16 12:16:26 +0900
+
+# Discord 연결 후
+$ date '+%Y-%m-%d %H:%M:%S %z'
+2026-12-16 12:30:18 +0900
+$ python3 scripts/load_test.py --count 30 --concurrency 4 --delay-ms 2000 --wait-seconds 180
+Accepted HTTP 202: 30/30, submit rate=164.49/s
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+
+실행시간(perf_counter)	30.864s
+$ date '+%Y-%m-%d %H:%M:%S %z'
+2026-12-16 12:30:49 +0900
+
