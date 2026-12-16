@@ -24,6 +24,17 @@ services:
     depends_on:
       - prometheus
 
+  worker:
+    environment:
+      PROMETHEUS_MULTIPROC_DIR: /tmp/worker-prometheus
+    command:
+      - sh
+      - -c
+      - >-
+        mkdir -p /tmp/worker-prometheus &&
+        rm -f /tmp/worker-prometheus/*.db &&
+        exec celery -A config worker --loglevel=INFO --concurrency=$$CELERY_CONCURRENCY --hostname=worker@%h
+
 volumes:
   prometheus_data:
   grafana_data:
