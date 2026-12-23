@@ -1,4 +1,4 @@
-"""로컬 예제용 요청 발생기. 별도 패키지 설치 불필요. 202와 추론 성공을 구분."""
+"""로컬용 요청 발생기. 별도 패키지 설치 불필요. 202와 추론 성공을 구분."""
 import argparse
 import concurrent.futures
 import random
@@ -17,7 +17,7 @@ def main():
     p.add_argument("--wait-seconds", type=int, default=0, help="0이면 등록까지만 확인")
     a = p.parse_args()
     if not (1 <= a.count <= 500 and 1 <= a.concurrency <= 20 and 0 <= a.delay_ms <= 5000 and 0 <= a.error_rate <= 1 and 0 <= a.wait_seconds <= 600):
-        p.error("예제용 한도: count 1~500, concurrency 1~20, delay 0~5000, error-rate 0~1, wait 0~600")
+        p.error("허용 범위: count 1~500, concurrency 1~20, delay 0~5000, error-rate 0~1, wait 0~600")
     base = a.base.rstrip("/")
     def submit(i):
         try:

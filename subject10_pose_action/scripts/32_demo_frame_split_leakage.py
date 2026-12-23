@@ -133,7 +133,7 @@ def main() -> None:
     # Train과 Test 양쪽에 들어갈 수 있습니다.
     #
     # 이것은 잘못된 분할의 위험을 보여주기 위한
-    # 예제용 실험입니다.
+    # 실험입니다.
 
     train_df, test_df = (
         train_test_split(

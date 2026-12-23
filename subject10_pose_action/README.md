@@ -86,7 +86,7 @@ scripts/
 
 ### 다음 단계
 
-2단계에는 Keypoint 좌표와 Confidence를 자세히 읽고,
+2단계에서는 Keypoint 좌표와 Confidence를 자세히 읽고,
 촬영 조건에 따라 Pose 품질이 어떻게 달라지는지 분석합니다.
 
 ## Day 02 - Keypoint 좌표와 Pose 품질 분석
@@ -187,7 +187,7 @@ reports/day02/challenge/
 
 ### 다음 단계
 
-3단계에는 2단계에서 확인한 Keypoint를 이용하여
+3단계에서는 2단계에서 확인한 Keypoint를 이용하여
 관절각도와 정규화된 Frame Feature를 만듭니다.
 
 ## Day 03 - Joint Angle, Normalization & Frame Feature
@@ -232,7 +232,7 @@ scripts/11_check_day03_data.py ~ 18_video_frame_features.py
 | 18 영상 Feature | 60 Frame 중 60 Valid, 왼팔꿈치 140.14° → 115.62° |
 
 - 처음 받은 참고 자료의 `18_video_frame_features.py` 코드 칸에는 17번 코드가 잘못 들어가 있어서
-  참고 자료 설명·결과에 맞춰 직접 작성했었음. 11/19 수정 참고 자료의 18번 코드로 바꾸고 다시 실행 →
+  참고 자료 설명·결과에 맞춰 직접 작성했었음. 11/19에 수정된 참고 자료의 18번 코드로 바꾸고 다시 실행 →
   60 Frame·38개 Feature 값이 직접 작성본과 같음 (직접 작성본에만 있던 hip_center_x·y, shoulder_width 3열은 빠짐).
 - Arms Up 규칙(손목이 어깨보다 위)은 앉은 자세에서도 True가 나옴 →
   Feature 한두 개로 만든 규칙은 쉽게 오탐하므로 Sequence·학습 모델이 필요한 이유.
@@ -266,7 +266,7 @@ Far 사진은 같은 Frame을 50%로 줄여 만듦. 결과: [reports/day03/chall
 
 ### 다음 단계
 
-4단계에는 여러 Frame의 Feature를 시간 순서로 묶어 하나의 동작을 표현하는 **Sequence**로 확장한다.
+4단계에서는 여러 Frame의 Feature를 시간 순서로 묶어 하나의 동작을 표현하는 **Sequence**로 확장한다.
 
 ## Day 04 - Action Clip을 Sequence 데이터로 만들기
 
@@ -347,7 +347,7 @@ python scripts/40_evaluate_test.py          # Test 는 마지막에 한 번
 
 ### 다음 단계
 
-7단계에는 실시간 Frame 을 모아 Sliding Window 를 만들고 실시간 Action Recognition 으로 연결한다.
+7단계에서는 실시간 Frame 을 모아 Sliding Window 를 만들고 실시간 Action Recognition 으로 연결한다.
 
 ## 최종 프로젝트 실험 - Vision Action Platform
 

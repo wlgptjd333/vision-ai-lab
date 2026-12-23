@@ -1,6 +1,6 @@
 # FastAPI Sentiment
 
-Hugging Face 감정분석 모델을 FastAPI에 연결하는 교육 실험 (참고 자료 `FastAPI_HuggingFace/LLM` 02 → 04 → 06 → 06-20).
+Hugging Face 감정분석 모델을 FastAPI에 연결하는 실험 (참고 자료 `FastAPI_HuggingFace/LLM` 02 → 04 → 06 → 06-20).
 
 | 태그 | 내용 |
 |---|---|

@@ -211,7 +211,7 @@ ai_monitoring_lab/
 │   └── templates/index.html      # HTML/CSS/JS 단일 페이지
 └── scripts/
     ├── smoke_test.py             # 실제 통합 확인
-    └── load_test.py              # 예제용 트래픽 발생
+    └── load_test.py              # 실험용 트래픽 발생
 ```
 
 ### 설치 라이브러리

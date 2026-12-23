@@ -120,7 +120,7 @@ def parse_args():
         type=int,
         default=18,
         help=(
-            "기본 기본은 18개. "
+            "기본 구성은 18개. "
             "Challenge에서는 3을 사용합니다."
         ),
     )
@@ -877,7 +877,7 @@ def main() -> None:
     # 27번. 전체 Manifest CSV 저장 및 완료 메시지 출력
     # ====================================================
     # 전체 Clip의 결과를 keypoint_dataset_manifest.csv로 저장합니다.
-    # 한 행이 한 Clip을 대표합니다(기본 기본은 18행).
+    # 한 행이 한 Clip을 대표합니다(기본 구성은 18행).
     # Keypoint extraction: COMPLETE 메시지와 경로를 출력합니다.
     # 이후 27번 코드에서 자동 QA를 진행할 준비가 됩니다.
 

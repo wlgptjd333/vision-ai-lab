@@ -41,7 +41,7 @@
 
 > 참고 자료 설명(23.9)은 AUTO_PASS 13개를 UNREVIEWED 로 두어도 된다고 하지만, 참고 자료에 실린 28·29번 코드는
 > `human_decision == PASS` 만 승인합니다(그대로 두면 Approved 5개 → 30번에서 S01·S03 없음 오류).
-> 그래서 참고 자료 23.7("18개뿐이므로 교육 실험에서는 전체를 확인")대로 18개 모두 사람이 확인해 PASS 로 기록했습니다.
+> 그래서 참고 자료 23.7("18개뿐이므로 실험에서는 전체를 확인")대로 18개 모두 사람이 확인해 PASS 로 기록했습니다.
 > 판단 근거는 `data/day05/qa/keypoint_clip_review.csv` 의 `human_note` 에 있습니다.
 
 ## 5. Approved Dataset
@@ -73,7 +73,7 @@ Frame 을 무작위로 나누면 같은 사람·같은 영상의 Frame 이 Train
 
 ## 9. 현재 Dataset의 한계
 
-3 Subjects × 6 Actions × 1 Take = 18 Clips 의 최소 예제용 Dataset 입니다.
+3 Subjects × 6 Actions × 1 Take = 18 Clips 의 최소 Dataset 입니다.
 Pipeline 을 배우기에는 적절하지만 일반화 성능을 판단하기에는 작습니다.
 
 ## 10. Mini Challenge

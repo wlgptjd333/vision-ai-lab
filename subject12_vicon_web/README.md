@@ -92,7 +92,7 @@ JSON 형식: `fps 30`, `bone_count 73`, `frames[].joints[] = {name, x, y, z}` (T
 사람 박스 conf와 관절 conf를 정리합니다. subject10 2단계 `10_pose_video_quality.py`와 같은 흐름입니다.
 
 ```bash
-uv run python scripts/video_confidence.py "/mnt/c/Users/user1/Downloads/혜성" [--save-video] [--stride 2]
+uv run python scripts/video_confidence.py "<영상 폴더>" [--save-video] [--stride 2]
 ```
 
 | 결과 (`output/video_conf/`) | 내용 |
@@ -111,7 +111,7 @@ uv run python scripts/video_confidence.py "/mnt/c/Users/user1/Downloads/혜성" 
 17개 동작을 핸드폰으로 앞·옆에서 찍은 영상 35개(9번 동작은 앞 재촬영 1개 추가)를 COCO 17 Keypoint로 돌려 confidence를 정리합니다. subject10 2단계 `frame_quality.csv`와 같은 열을 씁니다.
 
 ```bash
-uv run python scripts/video_confidence.py "/mnt/c/Users/user1/Downloads/혜성" --save-video
+uv run python scripts/video_confidence.py "<영상 폴더>" --save-video
 ```
 
 - `output/video_conf/summary.csv`: 동작 번호(촬영 시각으로 앞·옆 짝), 검출률, 박스 conf, 관절 conf 평균, 0.5 이상 비율, 가장 나쁜 시점
