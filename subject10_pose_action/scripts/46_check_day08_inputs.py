@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT))
 
 
 # ==================================================
-# ④ 7일차 Runtime 검사·6일차 Feature 이름 함수 불러오기
+# ④ 7단계 Runtime 검사·6단계 Feature 이름 함수 불러오기
 # ==================================================
 # validate_runtime_values()는 Window·Confidence·안정화 설정을 검사합니다.
 # sequence_feature_names()는 Sequence Step에 따른 Feature 이름과 순서를 생성합니다.
@@ -48,17 +48,17 @@ from src.sequence_utils import (
 
 
 # ==================================================
-# ⑤ 8일차 SBU 실습 영상 폴더 지정
+# ⑤ 8단계 SBU 실험 영상 폴더 지정
 # ==================================================
-# 8일차 다중 인물 추적 실습에 사용할 MP4 세 개가 들어 있는 폴더입니다.
+# 8단계 다중 인물 추적 실험에 사용할 MP4 세 개가 들어 있는 폴더입니다.
 # 영상은 이후 인물 추적 실험의 입력 자료이며 Random Forest 정답 데이터는 아닙니다.
 
 VIDEO_DIR = ROOT / "data" / "day08" / "videos"
 
 # ==================================================
-# ⑥ 6일차 Random Forest 모델·Feature 목록 경로 지정
+# ⑥ 6단계 Random Forest 모델·Feature 목록 경로 지정
 # ==================================================
-# rf_action_baseline.joblib은 6일차에 학습한 Action 분류 모델입니다.
+# rf_action_baseline.joblib은 6단계에 학습한 Action 분류 모델입니다.
 # rf_feature_columns.json은 모델이 학습할 때 사용한 Feature 이름과 순서입니다.
 # 신뢰할 수 있는 출처의 joblib 파일만 불러와야 합니다.
 
@@ -77,10 +77,10 @@ FEATURE_LIST_PATH = (
 )
 
 # ==================================================
-# ⑦ 6일차 Training Info JSON 경로 지정
+# ⑦ 6단계 Training Info JSON 경로 지정
 # ==================================================
 # 학습 당시 Action Class, Feature 개수, Sequence Step 수를 기록한 파일입니다.
-# 8일차 환경과 6일차 모델의 입력 형식이 일치하는지 검사할 때 사용합니다.
+# 8단계 환경과 6단계 모델의 입력 형식이 일치하는지 검사할 때 사용합니다.
 
 TRAIN_INFO_PATH = (
     ROOT
@@ -90,7 +90,7 @@ TRAIN_INFO_PATH = (
 )
 
 # ==================================================
-# ⑧ 7일차 및 8일차 설정 JSON 경로 지정
+# ⑧ 7단계 및 8단계 설정 JSON 경로 지정
 # ==================================================
 # day07_realtime.json은 Window·Confidence·Stabilization 설정입니다.
 # day08_multi_person.json은 다중 인물 추적의 Tracker 설정입니다.
@@ -108,7 +108,7 @@ DAY08_CONFIG_PATH = (
 )
 
 # ==================================================
-# ⑨ 8일차 입력 점검 결과 CSV 저장 경로 지정
+# ⑨ 8단계 입력 점검 결과 CSV 저장 경로 지정
 # ==================================================
 # SBU 영상의 FPS, Frame 수, 해상도, 영상 길이 등을 표로 기록합니다.
 # 출력 위치는 reports/day08/tables/day08_input_check.csv입니다.
@@ -122,11 +122,11 @@ OUTPUT_PATH = (
 )
 
 # ==================================================
-# ⑩ 필수 SBU 영상 3개와 실습 역할 정의
+# ⑩ 필수 SBU 영상 3개와 실험 역할 정의
 # ==================================================
 # shaking_hands는 기본 추적, hugging은 가림(Occlusion),
 # kicking_challenge는 빠른 상호작용 추적 점검에 사용합니다.
-# 코드는 파일명과 실습 역할만 정의하며 실제 Tracking은 수행하지 않습니다.
+# 코드는 파일명과 실험 역할만 정의하며 실제 Tracking은 수행하지 않습니다.
 
 EXPECTED_VIDEOS = {
     "01_sbu_shaking_hands.mp4": "BASIC_TRACKING",
@@ -135,7 +135,7 @@ EXPECTED_VIDEOS = {
 }
 
 # ==================================================
-# ⑪ 6일차 Baseline이 학습한 Action 6개 정의
+# ⑪ 6단계 Baseline이 학습한 Action 6개 정의
 # ==================================================
 # 기존 Random Forest가 분류하는 bend_return 등 6개 Class입니다.
 # SBU 영상의 shaking_hands·hugging·kicking은 이 분류 Class와 다릅니다.
@@ -163,7 +163,7 @@ REQUIRED_TRAIN_INFO_KEYS = {
 }
 
 # ==================================================
-# ⑬ 7일차 실시간 설정의 필수 항목 정의
+# ⑬ 7단계 실시간 설정의 필수 항목 정의
 # ==================================================
 # Window 크기·충족 비율·유효 Feature 수·예측 주기·Confidence·
 # 안정화 Buffer와 최소 투표 수 등 8개 설정을 지정합니다.
@@ -184,7 +184,7 @@ REQUIRED_DAY07_KEYS = {
 # ⑭ 공통 JSON 파일 읽기 함수
 # ==================================================
 # 지정된 JSON 파일을 UTF-8로 열어 Python 데이터로 변환합니다.
-# 6일차 학습 정보 및 7·8일차 설정을 읽을 때 재사용합니다.
+# 6단계 학습 정보 및 7·8단계 설정을 읽을 때 재사용합니다.
 
 def load_json(path: Path):
     with path.open(
@@ -195,7 +195,7 @@ def load_json(path: Path):
 
 
 # ==================================================
-# ⑮ 7일차 Runtime 설정 검증 함수 및 누락 검사
+# ⑮ 7단계 Runtime 설정 검증 함수 및 누락 검사
 # ==================================================
 # REQUIRED_DAY07_KEYS와 설정 JSON의 Key를 비교합니다.
 # 누락된 항목이 있으면 이름을 표시하고 RuntimeError로 중단합니다.
@@ -288,7 +288,7 @@ def validate_day07_config(
     # ⑲ 최소 유효 Feature 개수 검사
     # ==================================================
     # min_valid_features는 최소 몇 개의 유효 Feature가 필요한지 정합니다.
-    # 2보다 작으면 실습 조건에 맞지 않으므로 중단합니다.
+    # 2보다 작으면 실험 조건에 맞지 않으므로 중단합니다.
     #
     if int(
         config[
@@ -433,7 +433,7 @@ def read_video_info(path: Path) -> dict:
 # ==================================================
 # ㉘ main 시작 및 반드시 존재해야 할 5개 파일 지정
 # ==================================================
-# 6일차 모델·Feature 목록·학습 정보와 7·8일차 설정의
+# 6단계 모델·Feature 목록·학습 정보와 7·8단계 설정의
 # 총 5개 필수 파일을 목록으로 만듭니다.
 
 def main() -> None:
@@ -461,7 +461,7 @@ def main() -> None:
     # ㉚ 학습 정보·Feature 목록·설정 JSON 및 모델 불러오기
     # ==================================================
     # 세 가지 JSON과 day08 설정을 읽습니다.
-    # joblib.load()로 6일차 Random Forest Baseline 모델을 불러옵니다.
+    # joblib.load()로 6단계 Random Forest Baseline 모델을 불러옵니다.
     # 이 단계에서 모델 학습이나 Tracking을 새로 실행하지 않습니다.
     #
     training_info = load_json(
@@ -503,17 +503,17 @@ def main() -> None:
         )
 
     # ==================================================
-    # ㉜ 7일차 Runtime 설정 검증 함수 실행
+    # ㉜ 7단계 Runtime 설정 검증 함수 실행
     # ==================================================
     # 앞에서 작성한 validate_day07_config()를 호출합니다.
-    # 8일차에서도 사용하는 기존 Window·Confidence 설정의 기본 조건을 확인합니다.
+    # 8단계에서도 사용하는 기존 Window·Confidence 설정의 기본 조건을 확인합니다.
     #
     validate_day07_config(
         day07_config
     )
 
     # ==================================================
-    # ㉝ 6일차 Sequence Step 수 확인
+    # ㉝ 6단계 Sequence Step 수 확인
     # ==================================================
     # training_info의 sequence_steps를 정수로 읽습니다.
     # 2 미만이면 시간 Sequence로 사용할 수 없으므로 중단합니다.
@@ -577,7 +577,7 @@ def main() -> None:
         != expected_columns
     ):
         raise RuntimeError(
-            "6일차 Feature Column 순서와 "
+            "6단계 Feature Column 순서와 "
             "현재 sequence_utils.py가 "
             "다릅니다."
         )
@@ -618,7 +618,7 @@ def main() -> None:
     ):
         raise RuntimeError(
             "Random Forest 입력 Feature 수가 "
-            "6일차 설정과 다릅니다."
+            "6단계 설정과 다릅니다."
         )
 
     # ==================================================
@@ -651,12 +651,12 @@ def main() -> None:
         != EXPECTED_ACTIONS
     ):
         raise RuntimeError(
-            "6일차 Action Class가 "
+            "6단계 Action Class가 "
             "현재 A001~A006과 다릅니다."
         )
 
     # ==================================================
-    # ㊴ 8일차 ByteTrack Tracker 설정 확인
+    # ㊴ 8단계 ByteTrack Tracker 설정 확인
     # ==================================================
     # day08_multi_person.json의 tracker가 bytetrack.yaml인지 검사합니다.
     # 다른 Tracker가 지정되면 RuntimeError를 발생시킵니다.
@@ -669,7 +669,7 @@ def main() -> None:
         != "bytetrack.yaml"
     ):
         raise RuntimeError(
-            "8일차 기본 실습 Tracker는 "
+            "8단계 기본 단계 Tracker는 "
             "bytetrack.yaml입니다."
         )
 
@@ -694,7 +694,7 @@ def main() -> None:
     # ㊶ 영상 결과 목록 생성 및 필수 SBU 파일 순회
     # ==================================================
     # rows에 영상별 검사 결과를 하나씩 추가할 예정입니다.
-    # EXPECTED_VIDEOS의 3개 파일명과 실습 역할을 순서대로 확인합니다.
+    # EXPECTED_VIDEOS의 3개 파일명과 실험 역할을 순서대로 확인합니다.
     #
     rows = []
 
@@ -737,7 +737,7 @@ def main() -> None:
         # ㊹ 영상별 결과 행 추가 및 활용 목적 구분
         # ==================================================
         # video, role, FPS, Frame 수, 너비, 높이, 길이를 기록합니다.
-        # use_for_tracking=1은 추적 실습 입력이라는 뜻입니다.
+        # use_for_tracking=1은 추적 실험 입력이라는 뜻입니다.
         # use_as_rf_ground_truth=0은 RF 6개 Action의 정답으로 사용하지 않는다는 뜻입니다.
         #
         rows.append(

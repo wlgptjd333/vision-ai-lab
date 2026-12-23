@@ -44,9 +44,9 @@ PREDICTION_PATH = (
 
 
 # ==================================================
-# ④ 5일차 Validation Split 경로 설정
+# ④ 5단계 Validation Split 경로 설정
 # ==================================================
-# 5일차 30번 코드에서 생성한 val.csv를 읽습니다.
+# 5단계 30번 코드에서 생성한 val.csv를 읽습니다.
 #
 # 이 파일의 clip_id, video_path, keypoint_csv를 활용하여
 # 예측 결과를 원본 MP4와 Keypoint CSV 경로에 연결합니다.
@@ -92,9 +92,9 @@ def main() -> None:
     )
 
     # ==============================================
-    # ⑦ 5일차 Validation Manifest 읽기
+    # ⑦ 5단계 Validation Manifest 읽기
     # ==============================================
-    # 5일차 val.csv를 DataFrame으로 읽습니다.
+    # 5단계 val.csv를 DataFrame으로 읽습니다.
     #
     # 이 표에는 Clip을 식별하는 clip_id와
     # 원본 영상·Keypoint 파일 경로가 들어 있어

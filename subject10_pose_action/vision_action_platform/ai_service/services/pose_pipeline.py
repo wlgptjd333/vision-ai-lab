@@ -1,10 +1,10 @@
 """영상 → YOLO Pose + ByteTrack → 사람(Track ID)별 Frame Feature 목록.
 
-Frame 하나의 Feature 는 수업 코드(src/multi_person_utils.feature_from_keypoints)를 그대로 쓴다.
+Frame 하나의 Feature 는 참고 코드 (src/multi_person_utils.feature_from_keypoints)를 그대로 쓴다.
   38개 = 어깨 폭으로 정규화한 17관절 x,y (34) + 팔꿈치·무릎 각도 (4)
-어깨 폭 정규화가 안 되거나 값에 NaN 이 있으면 None → 그 Frame 은 '무효'로 센다 (8일차와 같음).
+어깨 폭 정규화가 안 되거나 값에 NaN 이 있으면 None → 그 Frame 은 '무효'로 센다 (8단계와 같음).
 
-6일차 학습 영상은 한 명씩 찍었지만, 서비스에서는 8일차처럼 ByteTrack 으로
+6단계 학습 영상은 한 명씩 찍었지만, 서비스에서는 8단계처럼 ByteTrack 으로
 사람마다 Track ID 를 붙여 사람별로 따로 모은다.
 """
 from __future__ import annotations

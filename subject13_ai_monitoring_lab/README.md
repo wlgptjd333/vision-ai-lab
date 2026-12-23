@@ -1,13 +1,13 @@
-# AI Monitoring Lab — 모니터링 수업용 미니 플랫폼
+# AI Monitoring Lab
 
-> 배추 프로젝트 11단계(Docker Compose)까지 완성된 상태를 대신하는 독립 실습 프로젝트입니다. 12단계(Prometheus/Grafana)를 시작할 때 이 프로젝트를 사용합니다. 실제 배추 검사 모델이 아니라 공개 이미지 분류 모델입니다.
+> 배추 프로젝트 11단계(Docker Compose)까지 완성된 상태를 대신하는 독립 실험 프로젝트입니다. 12단계(Prometheus/Grafana)를 시작할 때 이 프로젝트를 사용합니다. 실제 배추 검사 모델이 아니라 공개 이미지 분류 모델입니다.
 
 ## 1. 무엇이 구현되어 있는가?
 
 - AI 추론 시작 버튼 → DRF 작업 등록(HTTP 202) → Redis → Celery Worker → FastAPI 실제 CPU 추론 → Django ORM → PostgreSQL → JS 폴링.
 - 정상 추론, 인위적 지연, 인위적 503 오류, DB 결과 이력, 요청 발생기, 컨테이너 헬스체크와 job_id 공통 로그.
 - Prometheus·Grafana 수집, `/metrics` 계측(M01~M06), 대시보드, Discord 알림은 이후 추가했습니다: `compose.override.yaml`, `monitoring/prometheus.yml`, `backend/jobs/metrics.py`, `ai/metrics.py`, 대시보드·알림 규칙 `monitoring/grafana/`. 실험과 결과는 [docs/10_시스템모니터링및최적화보고서.md](docs/10_시스템모니터링및최적화보고서.md).
-- 회원가입/JWT, 관리자 페이지, 파일 업로드, Lakehouse, Kubernetes는 이 실습의 목적과 무관하여 제외합니다. 로컬 전용으로 인증도 생략했습니다. 외부 공개/EC2 배포용 코드가 아닙니다.
+- 회원가입/JWT, 관리자 페이지, 파일 업로드, Lakehouse, Kubernetes는 이 실험의 목적과 무관하여 제외합니다. 로컬 전용으로 인증도 생략했습니다. 외부 공개/EC2 배포용 코드가 아닙니다.
 
 ```mermaid
 flowchart LR
@@ -70,7 +70,7 @@ docker compose ps
 
 | 확인 대상 | 주소 |
 |---|---|
-| 실습 화면 | http://localhost:8000/ |
+| 실험 화면 | http://localhost:8000/ |
 | DRF 최근 20건 JSON | http://localhost:8000/api/jobs/ |
 | Django + DB + Redis 상태 | http://localhost:8000/health/ |
 | FastAPI Swagger | http://localhost:8001/docs |
@@ -97,7 +97,7 @@ curl http://localhost:8000/api/jobs/실제_UUID/
 docker compose logs -f backend worker ai
 ```
 
-### 강사 사전 통합 테스트 (실제 모델 / Redis / Celery / PostgreSQL)
+### 참고 자료 사전 통합 테스트 (실제 모델 / Redis / Celery / PostgreSQL)
 
 ```bash
 python3 scripts/smoke_test.py
@@ -142,13 +142,13 @@ docker compose stop worker
 # 재개: 대기 중 메시지를 소비
 docker compose start worker
 
-# AI 서버 정지: Worker가 추론 호출에 실패 (새 요청으로 실습)
+# AI 서버 정지: Worker가 추론 호출에 실패 (새 요청으로 실험)
 docker compose stop ai
 # 복구: health가 돌아온 후 새 요청
 docker compose start ai
 ```
 
-실패한 작업은 자동 재시도하지 않습니다. 오류/재시도 관찰을 단순화하기 위한 설계입니다. 강제 종료 시 진행 중인 작업이 RUNNING으로 남을 수 있습니다. 트랜잭셔널 아웃박스, 작업 회수/복구, 인증과 운영 보안은 구현하지 않았습니다. 수업용으로 새 요청을 만들어 비교합니다.
+실패한 작업은 자동 재시도하지 않습니다. 오류/재시도 관찰을 단순화하기 위한 설계입니다. 강제 종료 시 진행 중인 작업이 RUNNING으로 남을 수 있습니다. 트랜잭셔널 아웃박스, 작업 회수/복구, 인증과 운영 보안은 구현하지 않았습니다. 예제용으로 새 요청을 만들어 비교합니다.
 
 ## 6. PostgreSQL 확인
 
@@ -211,7 +211,7 @@ ai_monitoring_lab/
 │   └── templates/index.html      # HTML/CSS/JS 단일 페이지
 └── scripts/
     ├── smoke_test.py             # 실제 통합 확인
-    └── load_test.py              # 수업용 트래픽 발생
+    └── load_test.py              # 예제용 트래픽 발생
 ```
 
 ### 설치 라이브러리
@@ -264,4 +264,4 @@ docker compose down -v
 
 ## 9. 제작 시 검증 범위
 
-코드 및 설정 정적 검증은 `VALIDATION.md`에 기록했습니다. 제작 환경에 Docker 엔진이 없고 Hugging Face 파일 직접 다운로드가 불가능했으므로 실제 5개 서비스 통합 기동, 모델 가중치 로딩 및 PostgreSQL 테스트는 실행하지 못했습니다. 강사 PC에서 3절과 4절의 smoke test를 먼저 실행해야 합니다. 실습용 코드이며 운영 서비스 수준의 장애 복구/보안은 제공하지 않습니다.
+코드 및 설정 정적 검증은 `VALIDATION.md`에 기록했습니다. 제작 환경에 Docker 엔진이 없고 Hugging Face 파일 직접 다운로드가 불가능했으므로 실제 5개 서비스 통합 기동, 모델 가중치 로딩 및 PostgreSQL 테스트는 실행하지 못했습니다. 참고 자료 PC에서 3절과 4절의 smoke test를 먼저 실행해야 합니다. 실험용 코드이며 운영 서비스 수준의 장애 복구/보안은 제공하지 않습니다.

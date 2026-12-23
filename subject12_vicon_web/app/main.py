@@ -1,7 +1,7 @@
-"""교과12 VICON 웹 연동 — FastAPI 서버
+"""subject12 VICON 웹 연동 — FastAPI 서버
 
-1일차: GLB 17개를 Three.js로 재생하고, 프레임별 3D 관절 좌표 JSON을 output/json/에 저장
-2일차: app/pose_api.py — 웹캠 YOLO Pose와 VICON 기준 동작을 관절각도로 비교
+1단계: GLB 17개를 Three.js로 재생하고, 프레임별 3D 관절 좌표 JSON을 output/json/에 저장
+2단계: app/pose_api.py — 웹캠 YOLO Pose와 VICON 기준 동작을 관절각도로 비교
 
 실행:
     uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
@@ -22,8 +22,8 @@ from fastapi.staticfiles import StaticFiles
 BASE_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = BASE_DIR / "assets"          # Unreal에서 Export한 GLB
 STATIC_DIR = BASE_DIR / "static"          # index.html, compare.html, viewer.js
-JSON_DIR = BASE_DIR / "output" / "json"   # 1일차 결과: 3D 관절 JSON
-RESULTS_DIR = BASE_DIR / "output" / "results"  # 2일차 결과: 비교 점수
+JSON_DIR = BASE_DIR / "output" / "json"   # 1단계 결과: 3D 관절 JSON
+RESULTS_DIR = BASE_DIR / "output" / "results"  # 2단계 결과: 비교 점수
 
 for d in (ASSETS_DIR, JSON_DIR, RESULTS_DIR):
     d.mkdir(parents=True, exist_ok=True)
@@ -62,13 +62,13 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 @app.get("/")
 def index():
-    """1일차: GLB 재생 + 3D JSON 추출 화면"""
+    """1단계: GLB 재생 + 3D JSON 추출 화면"""
     return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
 
 
 @app.get("/compare")
 def compare_page():
-    """2일차: 웹캠 따라하기 비교 화면"""
+    """2단계: 웹캠 따라하기 비교 화면"""
     return FileResponse(STATIC_DIR / "compare.html", media_type="text/html")
 
 
@@ -134,16 +134,16 @@ async def save_json(request: Request):
 def get_json(name: str):
     path = json_path(name)
     if not path.is_file():
-        raise HTTPException(404, f"{name}의 3D JSON이 아직 없습니다. 1일차 화면에서 먼저 추출하세요.")
+        raise HTTPException(404, f"{name}의 3D JSON이 아직 없습니다. 1단계 화면에서 먼저 추출하세요.")
     return FileResponse(path, media_type="application/json", filename=path.name)
 
 
 # -------------------------------------
-# 6. 2일차 API 연결 (YOLO Pose · 비교)
+# 6. 2단계 API 연결 (YOLO Pose · 비교)
 # -------------------------------------
 
 try:
     from app.pose_api import router as pose_router
     app.include_router(pose_router)
-except ImportError as e:  # 1일차 패키지만 설치한 경우에도 서버는 뜨게
-    print(f"[2일차 API 비활성화] {e} — `uv sync`로 ultralytics를 설치하세요.")
+except ImportError as e:  # 1단계 패키지만 설치한 경우에도 서버는 뜨게
+    print(f"[2단계 API 비활성화] {e} — `uv sync`로 ultralytics를 설치하세요.")

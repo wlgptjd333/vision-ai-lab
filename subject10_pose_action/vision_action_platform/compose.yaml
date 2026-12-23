@@ -1,5 +1,5 @@
 name: vision-action-platform
-# 서비스 5개: django · fastapi · celery · redis · postgres (교과10 기본 6개 Action 실습 버전)
+# 서비스 5개: django · fastapi · celery · redis · postgres (subject10 기본 6개 Action 실험 버전)
 # 실행: cp .env.example .env (값 수정) → docker compose up -d --build
 # 서비스끼리는 localhost 가 아니라 서비스 이름(postgres, redis, fastapi)으로 부른다.
 

@@ -49,10 +49,10 @@ from src.realtime_utils import (
 
 
 # ==========================================================
-# ④ 7일차·8일차 설정과 6일차 모델·로그 경로 지정
+# ④ 7단계·8단계 설정과 6단계 모델·로그 경로 지정
 # ==========================================================
-# 7일차 JSON은 Window·Confidence·안정화 기준을, 8일차 JSON은 Tracker와 Lost Timeout을 담습니다.
-# 6일차 학습 정보와 Random Forest 모델은 재학습하지 않고 불러옵니다.
+# 7단계 JSON은 Window·Confidence·안정화 기준을, 8단계 JSON은 Tracker와 Lost Timeout을 담습니다.
+# 6단계 학습 정보와 Random Forest 모델은 재학습하지 않고 불러옵니다.
 # 결과 로그는 기본적으로 reports/day08/ip_webcam 폴더에 저장됩니다.
 DAY07_CONFIG_PATH = (
     ROOT / "configs" / "day07_realtime.json"
@@ -117,7 +117,7 @@ def parse_args():
 # ⑦ JSON 설정을 읽는 공통 함수 작성
 # ==========================================================
 # 전달받은 JSON 파일을 UTF-8로 열고 Python 딕셔너리 등으로 변환합니다.
-# 이 함수로 7일차·8일차 설정과 6일차 학습 정보를 읽습니다.
+# 이 함수로 7단계·8단계 설정과 6단계 학습 정보를 읽습니다.
 def load_json(path: Path):
     with path.open("r", encoding="utf-8") as file:
         return json.load(file)
@@ -476,7 +476,7 @@ def main() -> None:
     # ==========================================================
     # ⑳ 프로젝트·Runtime·Tracking 설정과 학습 정보 읽기
     # ==========================================================
-    # 프로젝트 설정, 7일차 Runtime JSON, 8일차 Tracking JSON, 6일차 Training Info를 읽습니다.
+    # 프로젝트 설정, 7단계 Runtime JSON, 8단계 Tracking JSON, 6단계 Training Info를 읽습니다.
     # Track ID 관리와 Action 추론은 이 설정값들을 공유합니다.
     project_config = load_config()
     day07_config = load_json(DAY07_CONFIG_PATH)
@@ -505,7 +505,7 @@ def main() -> None:
     )
 
     # ==========================================================
-    # ㉒ 7일차 실시간 설정값 유효성 검사
+    # ㉒ 7단계 실시간 설정값 유효성 검사
     # ==========================================================
     # Window 길이, Confidence Threshold, 안정화 Buffer, 최소 투표 수가 허용 범위인지 공통 함수로 확인합니다.
     # 잘못된 설정을 그대로 추론에 사용하지 않도록 합니다.
@@ -519,10 +519,10 @@ def main() -> None:
     )
 
     # ==========================================================
-    # ㉓ CPU·GPU 선택 및 6일차 Action 모델 불러오기
+    # ㉓ CPU·GPU 선택 및 6단계 Action 모델 불러오기
     # ==========================================================
     # 프로젝트의 device 설정으로 실행 장치를 선택합니다.
-    # joblib.load()는 6일차에 저장한 Random Forest 모델을 메모리로 불러옵니다.
+    # joblib.load()는 6단계에 저장한 Random Forest 모델을 메모리로 불러옵니다.
     # joblib은 신뢰할 수 있는 모델 파일에만 사용해야 합니다.
     device = resolve_device(
         project_config["device"]
@@ -540,7 +540,7 @@ def main() -> None:
 
     if int(action_model.n_features_in_) != expected_features:
         raise RuntimeError(
-            "6일차 모델 Feature 수와 "
+            "6단계 모델 Feature 수와 "
             "현재 sequence_steps가 다릅니다."
         )
 

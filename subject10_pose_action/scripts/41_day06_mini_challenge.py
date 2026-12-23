@@ -1,12 +1,12 @@
-"""6일차 Mini Challenge — 한 가지 조건만 바꾸기 (Sequence Step 30 → 15) + Random Forest 난수 민감도.
+"""6단계 Mini Challenge — 한 가지 조건만 바꾸기 (Sequence Step 30 → 15) + Random Forest 난수 민감도.
 
-수업 PART 7 규칙
-  - 5일차 본수업 18개 Approved Dataset 사용, Test(S03)는 쓰지 않음
+PART 7 규칙
+  - 5단계 기본 18개 Approved Dataset 사용, Test(S03)는 쓰지 않음
   - Train S01 → Validation S02 로만 비교
   - 바꾸는 것은 Sequence Step 하나 (나머지 설정은 configs/day06_baseline.json 그대로)
 
 추가로 확인한 것
-  - 교재 Baseline 은 Validation 0.6667 인데 이 PC 결과는 0.5000 → Train 이 6개뿐이라
+  - 참고 자료 Baseline 은 Validation 0.6667 인데 이 PC 결과는 0.5000 → Train 이 6개뿐이라
     Random Forest 난수(random_state)만 바꿔도 결과가 흔들리는지 확인 (Baseline 30 Step 그대로)
 
 출력 (reports/day06/challenge/)

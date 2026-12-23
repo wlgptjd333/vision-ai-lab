@@ -1,6 +1,6 @@
 # product-review-service
 
-상품 리뷰 서비스 실습 — **Django + DRF 서비스 서버(backend)** 와 **FastAPI AI 서버(ai-server)** 를 나눠서 만든다.
+상품 리뷰 서비스 실험 — **Django + DRF 서비스 서버(backend)** 와 **FastAPI AI 서버(ai-server)** 를 나눠서 만든다.
 
 ```
 Users → Clients → Backend Server (Django·DRF) ─┬→ Static File (static/·media/)

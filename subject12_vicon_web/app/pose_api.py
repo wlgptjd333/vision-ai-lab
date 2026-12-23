@@ -1,4 +1,4 @@
-"""2일차 API: 웹캠 프레임 → YOLO Pose → 관절각도, VICON 기준 동작과 비교
+"""2단계 API: 웹캠 프레임 → YOLO Pose → 관절각도, VICON 기준 동작과 비교
 
 브라우저(Windows Chrome)가 웹캠을 켜고 JPEG 프레임을 보내므로
 WSL에 웹캠(/dev/video0)을 연결하지 않아도 됩니다.
@@ -82,7 +82,7 @@ async def pose(request: Request):
 
 
 # -------------------------------------
-# 2. VICON 기준 동작 각도 (1일차 JSON 사용)
+# 2. VICON 기준 동작 각도 (1단계 JSON 사용)
 # -------------------------------------
 
 _ref_cache: dict[str, tuple[float, dict]] = {}
@@ -91,7 +91,7 @@ _ref_cache: dict[str, tuple[float, dict]] = {}
 def load_reference(name: str) -> dict:
     path = json_path(name)
     if not path.is_file():
-        raise HTTPException(404, f"{name}의 3D JSON이 없습니다. 1일차 화면(/)에서 먼저 추출하세요.")
+        raise HTTPException(404, f"{name}의 3D JSON이 없습니다. 1단계 화면(/)에서 먼저 추출하세요.")
     mtime = path.stat().st_mtime
     cached = _ref_cache.get(name)
     if cached and cached[0] == mtime:

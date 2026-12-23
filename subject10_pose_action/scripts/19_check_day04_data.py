@@ -20,7 +20,7 @@ import cv2
 # 현재 Python 파일의 상위 프로젝트 폴더입니다.
 #
 # VIDEO_DIR:
-# 4일차에 사용할 MP4 파일이 저장된 폴더입니다.
+# 4단계에 사용할 MP4 파일이 저장된 폴더입니다.
 #
 # OUTPUT_PATH:
 # 검사 결과를 저장할 CSV 파일의 경로입니다.
@@ -344,7 +344,7 @@ def main() -> None:
 
     if errors:
         raise RuntimeError(
-            "4일차 입력 동영상을 "
+            "4단계 입력 동영상을 "
             "다시 확인하세요: "
             + ", ".join(errors)
         )
@@ -404,7 +404,7 @@ def main() -> None:
     # CSV 파일이 저장된 위치입니다.
     #
     # Day04 video data: READY
-    # 4일차 입력 동영상의 기본 검사가
+    # 4단계 입력 동영상의 기본 검사가
     # 모두 완료되었다는 의미입니다.
 
     print()
