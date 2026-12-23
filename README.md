@@ -13,7 +13,7 @@
 | [**Pose Action Recognition**](subject10_pose_action/) | 관절 시퀀스로 동작을 분류하는 데이터 검수, 사람 단위 분할, 실시간 추론 | YOLO Pose, scikit-learn, OpenCV |
 | [**Synthetic Data**](subject11_synthetic_data/) | 적은 데이터를 늘리는 방법 비교: 증강, VAE, GAN, Diffusion, Cut-Paste | PyTorch, Diffusers, YOLO |
 | [**Machine Vision**](subject09_machinevision/) | 규칙 기반 외관 검사부터 이상 탐지와 모델 서빙까지 | OpenCV, PyTorch, FastAPI |
-| [**Kimchi Inspection**](subject07_08_labeling/) | 조각김치 이물 검출 팀 프로젝트. 라벨링 도구와 데이터 검수 | YOLO11, Python |
+| [**Kimchi Inspection**](subject07_08_labeling/) | 조각김치 이물 검출 팀 프로젝트 링크와 맡은 부분 | YOLO11, Django |
 | [Django Tutorial](django_tutorial/) | Django 공식 튜토리얼 구현 | Django |
 
 ## 측정으로 병목 찾기
