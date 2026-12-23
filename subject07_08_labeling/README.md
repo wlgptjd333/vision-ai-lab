@@ -11,4 +11,4 @@
 
 - 라벨 무결성 검증과 폴더 탐색 기능 개발, 사진 350장 검수
 - 모델 개선 실험: 라벨 보정, 합성 데이터, 모델 결합 비교
-- 검사 서비스의 DB와 REST API 구현 참여
+- 검사 서비스: DB와 REST API, Docker 구성, Prometheus·Grafana 모니터링, CI
