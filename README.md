@@ -14,7 +14,7 @@
 | 11/20~ | [`product_review_service/`](product_review_service/README.md) | 상품 리뷰 서비스: Django·DRF 서비스 서버 + FastAPI AI 서버 분리 (1~24단계: DRF·JWT·템플릿, PostgreSQL, 크롤링, e5 임베딩 유사도 분석, Celery·Redis 비동기, Docker Compose, WebSocket, pgvector, Soft Delete) |
 | 11/23~ | [`django_tutorial/`](django_tutorial/README.md) | Django 공식 튜토리얼 polls 따라하기 (Part1~3: 모델·admin·뷰·템플릿·CSS) + movies 실습 |
 | 12/1~ | [`subject11_synthetic_data/`](subject11_synthetic_data/README.md) | 합성데이터 생성·보강 (1일차: Augmentation·Metadata·VAE, 2일차: DCGAN·WGAN-GP·Diffusion 비교·Domain Gap 검수, Apple Red 1 / Banana 1, 3일차: Cut-Paste로 Detection 이미지·YOLO BBox 자동 생성, Automatic·Human QA, Rotation ±15°/±30° 비교, uv 프로젝트) |
-| 12/16~ | [`subject13_ai_monitoring_lab/`](subject13_ai_monitoring_lab/docs/10_시스템모니터링및최적화보고서.md) | AI 서빙 파이프라인 모니터링: Django·Celery·Redis·FastAPI(MobileNetV2 ONNX)·PostgreSQL에 Prometheus 계측(M01~M06)·Grafana 대시보드, 부하 실험 A~D로 Worker 대기 병목 분석, Grafana → Discord 지연 알림(Firing·Resolved) |
+| 12/16~ | [`subject13_ai_monitoring_lab/`](subject13_ai_monitoring_lab/docs/10_시스템모니터링및최적화보고서.md) | AI 서빙 파이프라인 모니터링: Django·Celery·Redis·FastAPI(MobileNetV2 ONNX)·PostgreSQL에 Prometheus 계측(M01~M06)·Grafana 대시보드, 부하 실험 A~D로 Worker 대기 병목 분석, Grafana → Discord 지연 알림(Firing·Resolved). [Kubernetes(Minikube) 배포](subject13_ai_monitoring_lab/docs/12_서비스배포및운영보고서.md)로 자동 복구·HPA 확인, Worker 확장으로 평균 대기 14.16초 → 6.57초 |
 
 ## 따로 있던 저장소에서 합친 폴더
 
