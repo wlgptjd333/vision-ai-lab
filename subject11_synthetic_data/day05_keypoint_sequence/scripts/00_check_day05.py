@@ -115,7 +115,7 @@ def check_asset_set(
 
     if classes != expected_classes:
         raise RuntimeError(
-            "classes.txt가 수업 기준과 다릅니다.\n"
+            "classes.txt가 기준과 다릅니다.\n"
             f"현재: {classes}\n"
             f"기준: {expected_classes}"
         )
@@ -139,7 +139,7 @@ def check_asset_set(
         if len(videos) != expected["count"]:
             raise RuntimeError(
                 f"{asset_set}/{split} 수가 "
-                "수업 기준과 다릅니다.\n"
+                "기준과 다릅니다.\n"
                 f"기대: {expected['count']}\n"
                 f"현재: {len(videos)}"
             )
@@ -168,7 +168,7 @@ def check_asset_set(
         if subjects != expected["subjects"]:
             raise RuntimeError(
                 f"{asset_set}/{split} Subject가 "
-                "수업 기준과 다릅니다.\n"
+                "기준과 다릅니다.\n"
                 f"현재: {sorted(subjects)}"
             )
 
@@ -179,13 +179,13 @@ def check_asset_set(
         }:
             raise RuntimeError(
                 f"{asset_set}/{split} Action 구성이 "
-                "수업 기준과 다릅니다."
+                "기준과 다릅니다."
             )
 
         if takes != {"T01", "T02"}:
             raise RuntimeError(
                 f"{asset_set}/{split} T ID가 "
-                "수업 기준과 다릅니다."
+                "기준과 다릅니다."
             )
 
         split_subjects[split] = subjects

@@ -1,6 +1,6 @@
 # Day 08 Tracking Cases
 
-> 47번(YOLO Pose + ByteTrack, `bytetrack.yaml`) → 48번 → 51번 실행 결과. 수치는 교재 실행 결과와 모두 같음.
+> 47번(YOLO Pose + ByteTrack, `bytetrack.yaml`) → 48번 → 51번 실행 결과. 수치는 참고 자료 실행 결과와 모두 같음.
 > 결과영상은 `reports/day08/tracking/*_tracked.mp4` (Git 제외). 아래 "결과영상 확인"은 해당 Frame을 직접 캡처해서 본 내용.
 
 ## 1. Shaking Hands

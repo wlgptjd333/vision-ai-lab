@@ -103,7 +103,7 @@ def main() -> None:
     # ⑩ 입력 Tracking CSV 파일의 존재 여부 확인
     # ====================================================
     # 파일이 없으면 FileNotFoundError로 실행을 중단합니다.
-    # 실습 전에 47번 Tracking Log가 생성되었는지 확인합니다.
+    # 실험 전에 47번 Tracking Log가 생성되었는지 확인합니다.
 
     if not log_path.exists():
         raise FileNotFoundError(log_path)
@@ -257,7 +257,7 @@ def main() -> None:
         )
 
     # ====================================================
-    # ㉓ 입력 파일명에서 실습 Scenario 이름 추출
+    # ㉓ 입력 파일명에서 실험 Scenario 이름 추출
     # ====================================================
     # 확장자를 제거한 파일명에서 _tracking을 삭제합니다.
     # 예: 01_sbu_shaking_hands_tracking.csv → 01_sbu_shaking_hands
@@ -398,7 +398,7 @@ def main() -> None:
     # ㉝ 두 결과 CSV의 저장 경로 출력
     # ====================================================
     # 영상 전체 요약과 ID별 요약 CSV의 위치를 출력합니다.
-    # 실습 결과를 쉽게 찾아 확인할 수 있습니다.
+    # 실험 결과를 쉽게 찾아 확인할 수 있습니다.
 
     print(f"Saved: {summary_path}")
     print(f"Saved: {id_path}")

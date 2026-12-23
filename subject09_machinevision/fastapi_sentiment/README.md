@@ -1,6 +1,6 @@
 # FastAPI Sentiment
 
-Hugging Face 감정분석 모델을 FastAPI에 연결하는 교육 실습 (교재 `FastAPI_HuggingFace/LLM` 02 → 04 → 06 → 06-20).
+Hugging Face 감정분석 모델을 FastAPI에 연결하는 실험 (참고 자료 `FastAPI_HuggingFace/LLM` 02 → 04 → 06 → 06-20).
 
 | 태그 | 내용 |
 |---|---|
@@ -42,7 +42,7 @@ cd ~/fastapi_sentiment && source .venv/bin/activate && python -m uvicorn main:ap
 DATABASE_URL=sqlite:////tmp/test_sentiment.db python -m pytest -q
 ```
 
-테스트는 DB에 글을 쓰고 지운다. 그냥 돌리면 `.env`의 PostgreSQL 실습 데이터에 섞이므로 위처럼 임시 SQLite로 돌린다.
+테스트는 DB에 글을 쓰고 지운다. 그냥 돌리면 `.env`의 PostgreSQL 실험 데이터에 섞이므로 위처럼 임시 SQLite로 돌린다.
 
 ## DB 확인
 

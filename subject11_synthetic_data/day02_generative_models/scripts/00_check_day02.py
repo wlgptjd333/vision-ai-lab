@@ -143,14 +143,14 @@ def main() -> None:
 
     if not train_dir.exists():
         raise RuntimeError(
-            f"1일차 Train 폴더가 없습니다: {train_dir}"
+            f"1단계 Train 폴더가 없습니다: {train_dir}"
         )
 
     image_files = list_images(train_dir)
 
     if not image_files:
         raise RuntimeError(
-            f"1일차 Train 이미지가 없습니다: {train_dir}"
+            f"1단계 Train 이미지가 없습니다: {train_dir}"
         )
 
     unreadable = []

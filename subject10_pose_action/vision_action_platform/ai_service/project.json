@@ -1,5 +1,5 @@
 {
-  "description": "AI 추론 서버 설정. 6일차 RF(6개 Action), 7일차 창 준비 규칙(0.8·0.6·10), 8일차 ByteTrack. 창 길이·불확실 기준은 README 4장 참고.",
+  "description": "AI 추론 서버 설정. 6단계 RF(6개 Action), 7단계 창 준비 규칙(0.8·0.6·10), 8단계 ByteTrack. 창 길이·불확실 기준은 README 4장 참고.",
   "pose_model": "models/yolo11n-pose.pt",
   "rf_model": "models/rf_action_baseline.joblib",
   "feature_columns": "models/rf_feature_columns.json",

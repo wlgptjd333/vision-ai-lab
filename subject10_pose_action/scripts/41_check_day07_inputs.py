@@ -7,7 +7,7 @@ from __future__ import annotations
 # json은 설정과 학습 정보를 읽습니다.
 # sys와 Path는 프로젝트 경로를 관리합니다.
 # cv2는 MP4의 FPS·Frame 수·첫 Frame을 확인합니다.
-# joblib은 6일차 학습 모델을 불러옵니다.
+# joblib은 6단계 학습 모델을 불러옵니다.
 
 import csv
 import json
@@ -34,10 +34,10 @@ sys.path.insert(
 
 
 # =================================================
-# ③ 6일차 Feature 이름 생성 함수 가져오기
+# ③ 6단계 Feature 이름 생성 함수 가져오기
 # =================================================
 # sequence_feature_names()는 Step 수에 맞는 Feature 컬럼 이름을 생성합니다.
-# 7일차 실행 환경과 6일차 학습 당시 Feature 이름·순서가
+# 7단계 실행 환경과 6단계 학습 당시 Feature 이름·순서가
 # 완전히 일치하는지 검사할 때 사용합니다.
 
 from src.sequence_utils import (
@@ -46,7 +46,7 @@ from src.sequence_utils import (
 
 
 # =================================================
-# ④ 6일차 학습 모델 및 기록 파일 경로 지정
+# ④ 6단계 학습 모델 및 기록 파일 경로 지정
 # =================================================
 # MODEL_PATH: 35번 코드에서 저장한 Random Forest 모델입니다.
 # FEATURE_LIST_PATH: 학습에 사용한 Feature 이름·순서 JSON입니다.
@@ -75,7 +75,7 @@ TRAIN_INFO_PATH = (
 )
 
 # =================================================
-# ⑤ 프로젝트 및 7일차 실시간 설정 경로 지정
+# ⑤ 프로젝트 및 7단계 실시간 설정 경로 지정
 # =================================================
 # project.json: 프로젝트 설정 파일입니다. 이 코드에서는 존재 여부만 확인합니다.
 # day07_realtime.json: Window 길이, 최소 충족 비율,
@@ -135,7 +135,7 @@ EXPECTED_ACTIONS = {
 # =================================================
 # ⑧ 학습 정보 JSON의 필수 Key 지정
 # =================================================
-# 7일차 연결에 꼭 필요한 학습 정보는 다음 세 가지입니다.
+# 7단계 연결에 꼭 필요한 학습 정보는 다음 세 가지입니다.
 # classes: 학습한 Action 이름 목록
 # feature_count: 학습 모델의 Feature 수
 # sequence_steps: 동작을 표현한 시간 Step 수
@@ -424,7 +424,7 @@ def read_video_info(
 # =================================================
 # ⑳ main() 시작 및 필수 파일 5개 존재 확인
 # =================================================
-# 6일차 모델·Feature 목록·학습 정보, project.json,
+# 6단계 모델·Feature 목록·학습 정보, project.json,
 # day07_realtime.json이 모두 존재하는지 확인합니다.
 # 하나라도 없다면 FileNotFoundError가 발생합니다.
 
@@ -472,7 +472,7 @@ def main() -> None:
     # =================================================
     # classes·feature_count·sequence_steps가 모두 있는지 검사합니다.
     # 빠진 값이 있다면 오류 메시지를 보여주고
-    # 6일차 최종 35번 모델 학습 코드를 다시 실행하도록 안내합니다.
+    # 6단계 최종 35번 모델 학습 코드를 다시 실행하도록 안내합니다.
 
     missing_train_info = (
         REQUIRED_TRAIN_INFO_KEYS
@@ -482,13 +482,13 @@ def main() -> None:
     if missing_train_info:
         raise RuntimeError(
             "rf_training_info.json에 "
-            "7일차에 필요한 정보가 없습니다: "
+            "7단계에 필요한 정보가 없습니다: "
             + ", ".join(
                 sorted(
                     missing_train_info
                 )
             )
-            + "\n6일차 최종 수정본의 "
+            + "\n6단계 최종 수정본의 "
             "35_train_rf_baseline.py를 "
             "다시 실행하세요."
         )
@@ -534,7 +534,7 @@ def main() -> None:
         != expected_feature_columns
     ):
         raise RuntimeError(
-            "6일차 모델의 Feature Column과 "
+            "6단계 모델의 Feature Column과 "
             "현재 sequence_utils.py의 "
             "Feature 순서가 다릅니다."
         )
@@ -599,7 +599,7 @@ def main() -> None:
     ):
         raise RuntimeError(
             "Random Forest 입력 Feature 수가 "
-            "6일차 설정과 다릅니다."
+            "6단계 설정과 다릅니다."
         )
 
     # =================================================
@@ -607,7 +607,7 @@ def main() -> None:
     # =================================================
     # 학습 모델과 Training Info의 Action Class를 집합으로 만들고
     # EXPECTED_ACTIONS에 등록된 6개 Label 집합과 비교합니다.
-    # 정확히 같지 않으면 7일차와 연결할 수 없으므로 중단합니다.
+    # 정확히 같지 않으면 7단계와 연결할 수 없으므로 중단합니다.
 
     model_classes = set(
         map(
@@ -636,7 +636,7 @@ def main() -> None:
         != expected_classes
     ):
         raise RuntimeError(
-            "6일차 모델 또는 Training Info의 "
+            "6단계 모델 또는 Training Info의 "
             "Action Class가 A001~A006과 "
             "일치하지 않습니다."
         )
@@ -729,7 +729,7 @@ def main() -> None:
         # =================================================
         # Action ID·Label·상대경로·존재·FPS·Frame 수·길이·
         # 필요 Warm-up 시간·runtime_ready를 rows에 저장합니다.
-        # 비교 결과는 후속 저장영상 실습의 영상 선택에 활용합니다.
+        # 비교 결과는 후속 저장영상 실험의 영상 선택에 활용합니다.
 
         rows.append(
             {
@@ -823,7 +823,7 @@ def main() -> None:
     # =================================================
     # runtime_ready_count가 6보다 작으면 WARNING을 출력합니다.
     # day07_input_check.csv에서 runtime_ready=1인 영상을
-    # 첫 저장영상 실습에 선택하도록 안내합니다.
+    # 첫 저장영상 실험에 선택하도록 안내합니다.
     # 경고만 출력하며 RuntimeError로 종료하지는 않습니다.
 
     if runtime_ready_count < 6:
@@ -836,7 +836,7 @@ def main() -> None:
         print(
             "day07_input_check.csv에서 "
             "runtime_ready=1인 영상을 "
-            "저장영상 첫 실습에 사용하세요."
+            "저장영상 첫 실험에 사용하세요."
         )
 
     # =================================================

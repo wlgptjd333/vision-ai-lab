@@ -353,7 +353,7 @@ def main() -> None:
 
     if missing or unexpected:
         raise RuntimeError(
-            "5일차 MP4 파일명과 "
+            "5단계 MP4 파일명과 "
             "폴더 구조를 다시 확인하세요."
         )
 
@@ -550,13 +550,13 @@ def main() -> None:
             )
 
         raise RuntimeError(
-            "5일차 입력 영상을 "
+            "5단계 입력 영상을 "
             "다시 확인하세요."
         )
 
     if len(rows) != 18:
         raise RuntimeError(
-            "5일차 기본 데이터는 "
+            "5단계 기본 데이터는 "
             f"18개여야 합니다. "
             f"현재 {len(rows)}개입니다."
         )
@@ -611,10 +611,10 @@ def main() -> None:
     # CSV 파일 저장 경로입니다.
     #
     # Day05 video data: READY:
-    # 5일차 입력 영상의 기본 검사가
+    # 5단계 입력 영상의 기본 검사가
     # 정상적으로 완료되었다는 의미입니다.
     #
-    # 이후 26번 Keypoint 추출 실습으로 진행합니다.
+    # 이후 26번 Keypoint 추출 실험으로 진행합니다.
 
     print()
     print(

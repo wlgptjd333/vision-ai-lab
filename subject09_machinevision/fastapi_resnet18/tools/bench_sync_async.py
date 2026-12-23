@@ -1,4 +1,4 @@
-"""동기·비동기 처리 결과와 속도 비교 (교재 02의 13절 비교 규칙을 따른 측정 스크립트, 교재 외 추가 파일).
+"""동기·비동기 처리 결과와 속도 비교 (참고 자료 02의 13절 비교 규칙을 따른 측정 스크립트, 참고 자료 외 추가 파일).
 
 실행 전: docker compose up -d, Celery Worker, uvicorn 서버가 모두 켜져 있어야 한다.
 예: python tools/bench_sync_async.py --images dataset/test --count 10

@@ -73,7 +73,7 @@ from src.pose_utils import (
 # → 오른팔을 올린 이미지 경로
 #
 # 옵션을 지정하지 않으면
-# 3일차에 준비한 기본 이미지를 사용합니다.
+# 3단계에 준비한 기본 이미지를 사용합니다.
 
 def parse_args():
     parser = argparse.ArgumentParser()

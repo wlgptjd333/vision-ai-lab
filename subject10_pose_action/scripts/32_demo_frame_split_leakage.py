@@ -7,7 +7,7 @@ from __future__ import annotations
 # Path: 폴더와 파일 경로를 다룹니다.
 # Pandas: 18개 CSV를 읽고 하나의 표로 합칩니다.
 # train_test_split: 표의 Row를 무작위로 나눕니다.
-# 이 실습은 모델을 학습하지 않고 분리의 위험을 확인합니다.
+# 이 실험은 모델을 학습하지 않고 분리의 위험을 확인합니다.
 
 from pathlib import Path
 
@@ -42,7 +42,7 @@ def main() -> None:
     # ==============================================
     # rglob("*.csv"): 하위 폴더를 포함하여 CSV를 찾습니다.
     # sorted(): 검색한 경로를 정렬합니다.
-    # 이번 기본 실습의 입력은 3명 × 6개 Action = 18개입니다.
+    # 이번 기본 단계의 입력은 3명 × 6개 Action = 18개입니다.
     # 파일이 18개가 아니라면 오류를 발생시켜 중단합니다.
 
     csv_paths = sorted(
@@ -133,7 +133,7 @@ def main() -> None:
     # Train과 Test 양쪽에 들어갈 수 있습니다.
     #
     # 이것은 잘못된 분할의 위험을 보여주기 위한
-    # 교육용 실험입니다.
+    # 실험입니다.
 
     train_df, test_df = (
         train_test_split(

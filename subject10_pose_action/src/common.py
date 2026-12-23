@@ -34,7 +34,7 @@ def resolve_device(requested: str):
     return "cpu"
 
 
-# ⑤ 1일차에 필요한 폴더 생성
+# ⑤ 1단계에 필요한 폴더 생성
 def ensure_day01_dirs() -> None:
     """필요한 폴더가 없으면 생성합니다."""
 

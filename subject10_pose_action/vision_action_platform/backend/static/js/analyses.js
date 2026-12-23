@@ -1,7 +1,7 @@
 /* 분석 화면 (index.html · detail.html)
  * 흐름: AI 분석 시작 → POST /api/analyses/ (작업 ID 즉시 받음) → /status/ 를 2초마다 조회
  *       → 완료되면 상세 GET 으로 사람별 결과 표시 → 최근 이력 새로고침
- * 구성: Config · Util · Data(API) · View · Handlers · Init · Entry (수업 DRF 문제의 JS 구조와 같음)
+ * 구성: Config · Util · Data(API) · View · Handlers · Init · Entry
  */
 (function () {
   "use strict";

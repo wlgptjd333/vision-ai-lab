@@ -4,7 +4,7 @@ from __future__ import annotations
 # ==================================================
 # ① 필요한 라이브러리 가져오기
 # ==================================================
-# json: 6일차 Baseline 설정 파일을 읽습니다.
+# json: 6단계 Baseline 설정 파일을 읽습니다.
 # sys : 프로젝트 내부 src 모듈을 불러옵니다.
 # Path: 입력·출력 파일의 경로를 관리합니다.
 # pandas: Split CSV와 Keypoint CSV를 읽고 저장합니다.
@@ -63,15 +63,15 @@ from src.sequence_utils import (
 # ④ 설정 파일·입력 Split·출력 Sequence 경로 설정
 # ==================================================
 # CONFIG_PATH:
-# 6일차의 Sequence Step 및 최소 Frame 수를
+# 6단계의 Sequence Step 및 최소 Frame 수를
 # 지정하는 JSON 설정 파일입니다.
 #
 # SPLIT_DIR:
-# 5일차에서 만든 Train / Validation / Test
+# 5단계에서 만든 Train / Validation / Test
 # Split CSV가 저장된 폴더입니다.
 #
 # OUTPUT_DIR:
-# 변환된 6일차 Sequence CSV를 저장하는 폴더입니다.
+# 변환된 6단계 Sequence CSV를 저장하는 폴더입니다.
 
 CONFIG_PATH = (
     ROOT
@@ -97,7 +97,7 @@ OUTPUT_DIR = (
 # ==================================================
 # ⑤ 반드시 포함해야 하는 6개 Action ID 정의
 # ==================================================
-# 이번 기본 수업에서 사용하는 Action은 6개입니다.
+# 이번 기본 설정에서 사용하는 Action은 6개입니다.
 #
 # A001 ~ A006
 #
@@ -118,7 +118,7 @@ EXPECTED_ACTIONS = {
 
 
 # ==================================================
-# ⑥ 6일차 Baseline 설정 JSON 읽기
+# ⑥ 6단계 Baseline 설정 JSON 읽기
 # ==================================================
 # load_day06_config()는 설정 파일을 읽는 함수입니다.
 #
@@ -126,11 +126,11 @@ EXPECTED_ACTIONS = {
 #
 # sequence_steps:
 # Clip 하나를 변환할 시간 Step 수입니다.
-# 기본 수업에서는 30을 사용합니다.
+# 기본 설정에서는 30을 사용합니다.
 #
 # min_valid_frames:
 # Sequence 생성에 필요한 최소 유효 Frame 수입니다.
-# 기본 수업에서는 10을 사용합니다.
+# 기본 설정에서는 10을 사용합니다.
 #
 # json.load()로 내용을 딕셔너리로 변환합니다.
 
@@ -296,7 +296,7 @@ def build_split_dataset(
         # 먼저 Clip의 Keypoint CSV를 읽습니다.
         #
         # build_frame_feature_matrix():
-        # 5일차 원본 관절 좌표를 읽고
+        # 5단계 원본 관절 좌표를 읽고
         # 각 유효 Frame을 38-D Feature로 변환합니다.
         #
         # 38-D 구성:
@@ -582,7 +582,7 @@ def build_split_dataset(
     # ==============================================
     # rows를 Pandas DataFrame으로 변환합니다.
     #
-    # 이번 기본 수업에서는 각 Subject가
+    # 여기서는 각 Subject가
     # 6개의 Action을 수행했습니다.
     #
     # 따라서 Train, Validation, Test 각각
@@ -695,7 +695,7 @@ def build_split_dataset(
 # ==================================================
 # 프로그램의 전체 실행을 관리하는 함수입니다.
 #
-# 먼저 6일차 Baseline 설정을 읽습니다.
+# 먼저 6단계 Baseline 설정을 읽습니다.
 #
 # 다음 순서로 Split을 처리합니다.
 #

@@ -120,7 +120,7 @@ def parse_args():
         type=int,
         default=18,
         help=(
-            "기본 본수업은 18개. "
+            "기본 구성은 18개. "
             "Challenge에서는 3을 사용합니다."
         ),
     )
@@ -590,7 +590,7 @@ def process_clip(
             # y_norm = y_px / 영상 Height 입니다.
             # _conf는 모델이 제공한 관절 신뢰도입니다.
             # 관절마다 5개 수치를 행에 기록합니다.
-            # 주의: 이미지 기준 정규화는 3일차의 몸 중심 정규화와 다릅니다.
+            # 주의: 이미지 기준 정규화는 3단계의 몸 중심 정규화와 다릅니다.
 
             for index, name in enumerate(
                 COCO_KEYPOINT_NAMES
@@ -877,7 +877,7 @@ def main() -> None:
     # 27번. 전체 Manifest CSV 저장 및 완료 메시지 출력
     # ====================================================
     # 전체 Clip의 결과를 keypoint_dataset_manifest.csv로 저장합니다.
-    # 한 행이 한 Clip을 대표합니다(기본 본수업은 18행).
+    # 한 행이 한 Clip을 대표합니다(기본 구성은 18행).
     # Keypoint extraction: COMPLETE 메시지와 경로를 출력합니다.
     # 이후 27번 코드에서 자동 QA를 진행할 준비가 됩니다.
 
