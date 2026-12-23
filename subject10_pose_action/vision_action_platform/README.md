@@ -1,6 +1,6 @@
-# Vision Action Platform (subject10 최종 프로젝트 — 기본 6개 Action 실험 버전)
+# Vision Action Platform
 
-영상 속 **사람마다 subject10 기본 6개 동작 중 무엇에 가까운지** 예측해 기록·조회하는 웹 서비스입니다.
+영상 속 **사람마다 6개 동작 중 무엇에 가까운지** 예측해 기록·조회하는 웹 서비스입니다.
 1~8단계에 만든 모델과 코드(6단계 Random Forest, 7단계 창 규칙, 8단계 ByteTrack)를 그대로 가져와 Django·DRF·Celery·FastAPI·Docker 로 연결했습니다.
 
 > 같은 서비스를 **3팀이 직접 찍은 17개 동작 데이터**로 바꾼 버전은 [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service) 에 있습니다.

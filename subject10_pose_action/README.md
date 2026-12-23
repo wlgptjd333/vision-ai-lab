@@ -1,6 +1,6 @@
-# Subject 10 - Pose Estimation & Action Analysis
+# Pose Action Recognition
 
-subject10 자세추정 이론·실험 프로젝트입니다.
+사람의 관절 좌표를 시퀀스로 모아 동작을 분류합니다. 데이터 검수, 사람 단위 분할, 학습, 실시간 추론, 웹 서비스까지 단계별로 다룹니다.
 
 ## 실행 준비
 
