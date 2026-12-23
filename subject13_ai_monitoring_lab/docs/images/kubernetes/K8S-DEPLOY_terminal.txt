@@ -1,0 +1,104 @@
+# K8S 배포 확인 2026-12-23 15:35:53
+v1.39.0
+Client Version: v1.37.0
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+NAME                STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+ai-monitoring-k8s   Ready    control-plane   2m51s   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+CPU 0 MEM 8589934592
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ai           1/1     1            1           2m1s
+deployment.apps/backend      1/1     1            1           107s
+deployment.apps/grafana      1/1     1            1           96s
+deployment.apps/postgres     1/1     1            1           2m24s
+deployment.apps/prometheus   1/1     1            1           96s
+deployment.apps/redis        1/1     1            1           2m23s
+deployment.apps/worker       1/1     1            1           103s
+
+NAME                              READY   STATUS      RESTARTS   AGE
+pod/ai-898b95958-7ck58            1/1     Running     0          2m1s
+pod/backend-6c9f4544b8-kppck      1/1     Running     0          107s
+pod/grafana-55866ddc79-dhkg8      1/1     Running     0          96s
+pod/migrate-8jgwb                 0/1     Completed   0          115s
+pod/postgres-6cb5778b74-rtfg8     1/1     Running     0          2m24s
+pod/prometheus-57659bc98d-dpf9x   1/1     Running     0          96s
+pod/redis-75d5b7487c-8f8d7        1/1     Running     0          2m23s
+pod/worker-dc68444c8-nptql        1/1     Running     0          103s
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/ai           ClusterIP   10.108.139.167   <none>        8001/TCP   2m1s
+service/ai-metrics   ClusterIP   None             <none>        8001/TCP   2m1s
+service/backend      ClusterIP   10.96.154.91     <none>        8000/TCP   107s
+service/grafana      ClusterIP   10.96.180.170    <none>        3000/TCP   96s
+service/postgres     ClusterIP   10.96.201.186    <none>        5432/TCP   2m24s
+service/prometheus   ClusterIP   10.107.116.170   <none>        9090/TCP   96s
+service/redis        ClusterIP   10.111.202.9     <none>        6379/TCP   2m23s
+service/worker       ClusterIP   None             <none>        9101/TCP   103s
+
+NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/grafana-data      Bound    pvc-1a6712d6-0cee-4c16-a668-34f6615d2a61   1Gi        RWO            standard       <unset>                 2m24s
+persistentvolumeclaim/hf-cache          Bound    pvc-cf04218a-e154-43f4-a239-d9dbbc7fc5db   1Gi        RWO            standard       <unset>                 2m24s
+persistentvolumeclaim/pg-data           Bound    pvc-ec54d341-7a07-4b2b-ba2d-e7e4f47ef8bc   2Gi        RWO            standard       <unset>                 2m24s
+persistentvolumeclaim/prometheus-data   Bound    pvc-781bd031-06b4-4852-b850-2e458b90a592   2Gi        RWO            standard       <unset>                 2m24s
+persistentvolumeclaim/redis-data        Bound    pvc-a3536a6a-9eb0-4a21-b1eb-c1d753cefb7c   1Gi        RWO            standard       <unset>                 2m24s
+
+NAME                STATUS     COMPLETIONS   DURATION   AGE
+job.batch/migrate   Complete   1/1           7s         115s
+{
+  "id": "d4285220-d4df-4208-ac35-dd1b4476616e",
+  "sample": "rocket",
+  "delay_ms": 0,
+  "force_error": false,
+  "status": "SUCCESS",
+  "label": "space shuttle",
+  "confidence": 0.2772383987903595,
+  "inference_ms": 23.005,
+  "ai_total_ms": 23.457,
+  "queue_ms": 38.442,
+  "total_ms": 103.502,
+  "error": "",
+  "created_at": "2026-12-23T15:35:54.826270+09:00",
+  "started_at": "2026-12-23T15:35:54.864712+09:00",
+  "finished_at": "2026-12-23T15:35:54.929772+09:00"
+}
+{
+  "id": "f866f794-bd79-4690-a8d7-efefdb61c383",
+  "sample": "astronaut",
+  "delay_ms": 2000,
+  "force_error": false,
+  "status": "SUCCESS",
+  "label": "bobsleigh",
+  "confidence": 0.22699718177318573,
+  "inference_ms": 11.163,
+  "ai_total_ms": 2011.572,
+  "queue_ms": 6.335,
+  "total_ms": 2034.366,
+  "error": "",
+  "created_at": "2026-12-23T15:35:55.406981+09:00",
+  "started_at": "2026-12-23T15:35:55.413316+09:00",
+  "finished_at": "2026-12-23T15:35:57.441347+09:00"
+}
+{
+  "id": "a076951e-a6e1-4595-b316-c960cb33b98a",
+  "sample": "rocket",
+  "delay_ms": 0,
+  "force_error": true,
+  "status": "FAILURE",
+  "label": "",
+  "confidence": null,
+  "inference_ms": null,
+  "ai_total_ms": null,
+  "queue_ms": 6.268,
+  "total_ms": 24.27,
+  "error": "503 Server Error: Service Unavailable for url: http://ai:8001/predict",
+  "created_at": "2026-12-23T15:35:57.501947+09:00",
+  "started_at": "2026-12-23T15:35:57.508215+09:00",
+  "finished_at": "2026-12-23T15:35:57.526217+09:00"
+}
+PASS: normal, delayed, failed jobs saved and retrieved from PostgreSQL
+ai 10.244.0.5:8001 up
+backend backend:8000 up
+pipeline backend:8000 up
+prometheus localhost:9090 up
+worker 10.244.0.8:9101 up
+Terminated                 python3 scripts/setup_grafana_k8s.py < /dev/null
