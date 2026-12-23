@@ -51,7 +51,7 @@ groups:
                 3. Worker 작업 대기시간
                 4. 전체 작업 완료시간
 
-                AI 파이프라인 모니터링 교육용 실험입니다.
+                AI 파이프라인 모니터링 예제용 실험입니다.
             summary: AI 검사 처리 지연 감지
           isPaused: false
           notification_settings:

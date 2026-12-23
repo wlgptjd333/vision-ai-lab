@@ -4,7 +4,7 @@ from __future__ import annotations
 # ==================================================
 # ① 모델 학습과 파일 저장에 필요한 라이브러리 가져오기
 # ==================================================
-# json   : 6일차 설정과 학습 정보를 JSON으로 읽고 저장합니다.
+# json   : 6단계 설정과 학습 정보를 JSON으로 읽고 저장합니다.
 # Path   : 프로젝트 안의 파일과 폴더 경로를 관리합니다.
 # joblib : 학습된 Random Forest 모델을 파일로 저장합니다.
 # pandas : 34번 코드에서 생성한 Train Sequence CSV를 읽습니다.
@@ -42,7 +42,7 @@ CONFIG_PATH = (
 # ③ Train Sequence CSV 입력 파일 경로 지정
 # ==================================================
 # 34번 코드에서 만든 train.csv를 사용합니다.
-# 이번 기본 수업에서는 S01의 6개 Action Clip이 들어 있습니다.
+# 여기서는 S01의 6개 Action Clip이 들어 있습니다.
 # 각 Clip은 30 Step × 38 Feature = 1,140개 숫자로
 # 표현되며 CSV에서 Clip 하나가 한 행입니다.
 # Validation(S02)과 Test(S03)는 여기서 사용하지 않습니다.
@@ -174,7 +174,7 @@ def main() -> None:
     # ⑩ Train에 정확히 6개 Clip이 있는지 확인
     # ==============================================
     # len(train)은 CSV의 데이터 행 수를 뜻합니다.
-    # 이번 기본 수업은 S01의 6개 Action, 총 6개 Clip로
+    # 여기서는 S01의 6개 Action, 총 6개 Clip로
     # 학습하므로 행 수가 6이 아니면 중단합니다.
     # 주의: 행 수만 확인하며 Subject가 S01인지 또는
     # Clip ID가 중복되었는지 여기서 다시 검사하지 않습니다.
@@ -252,7 +252,7 @@ def main() -> None:
     # X_train은 모델이 보고 학습하는 숫자 데이터입니다.
     # train[columns]에서 1,140개 Feature만 선택합니다.
     # to_numpy(dtype=float)로 NumPy 숫자 배열을 만듭니다.
-    # 기본 수업의 입력 형태: (6, 1140)
+    # 기본 설정의 입력 형태: (6, 1140)
     # = 6개 Clip 각각에 1,140개 Sequence Feature
 
     X_train = (
@@ -268,7 +268,7 @@ def main() -> None:
     # y_train은 모델이 맞혀야 하는 정답입니다.
     # 각 Clip의 action_label을 읽어 문자열 배열로 만듭니다.
     # 예: bend_return, ..., wave
-    # 기본 수업의 정답 배열 길이는 6입니다.
+    # 기본 설정의 정답 배열 길이는 6입니다.
     # X_train의 각 행과 y_train의 각 값은 같은 Clip입니다.
 
     y_train = (

@@ -1,7 +1,7 @@
 # Day 03 Mini Challenge
 
 ## 1. 입력 데이터
-- Background: 10장 (본 실습과 다른 배경: 석양 언덕, 골목, 빌딩 올려다보기, 벚꽃, 계곡, 비 오는 도로, 구름 위 항공사진, 수술실 등)
+- Background: 10장 (본 단계와 다른 배경: 석양 언덕, 골목, 빌딩 올려다보기, 벚꽃, 계곡, 비 오는 도로, 구름 위 항공사진, 수술실 등)
 - Object: 9장 (Class별 3장)
 - Class ID: `0 drill` · `1 fire_extinguisher` · `2 wet_floor_sign` (`classes.txt` 줄 순서). 입력 검사 `READY`
 

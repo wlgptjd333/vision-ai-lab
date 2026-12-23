@@ -72,7 +72,7 @@ def main() -> None:
 
     if len(objects) != expected["object_count"]:
         raise RuntimeError(
-            "Object Mapping 수가 수업 기준과 다릅니다."
+            "Object Mapping 수가 기준과 다릅니다."
         )
 
     if not (
@@ -127,7 +127,7 @@ def main() -> None:
         ):
             raise RuntimeError(
                 f"{class_name} Real Reference 수가 "
-                "수업 기준과 다릅니다.\n"
+                "기준과 다릅니다.\n"
                 f"기대: {expected['real_per_class']}\n"
                 f"현재: {len(real_files)}"
             )

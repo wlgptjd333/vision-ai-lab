@@ -4,7 +4,7 @@
 ## 1. Apple 데이터
 
 - Dataset: Apple Red 1
-- 사용 데이터: 1일차 Train 재사용 (419장)
+- 사용 데이터: 1단계 Train 재사용 (419장)
 - GAN 학습: Train만 사용
 - Validation / Test: GAN 학습에 사용하지 않음
 

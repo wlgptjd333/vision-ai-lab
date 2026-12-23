@@ -1,4 +1,4 @@
-// 1일차·2일차 공통: GLB 불러오기 / 재생 / 3D 관절 좌표 추출
+// 1단계·2단계 공통: GLB 불러오기 / 재생 / 3D 관절 좌표 추출
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";

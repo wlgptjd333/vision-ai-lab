@@ -5,12 +5,12 @@ from pathlib import Path
 import cv2
 
 
-# ② 프로젝트 경로 및 2일차 이미지 폴더 지정
+# ② 프로젝트 경로 및 2단계 이미지 폴더 지정
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_DIR = ROOT / "data" / "day02" / "images"
 
 
-# ③ 2일차 실습에 필요한 이미지 6장 지정
+# ③ 2단계 실험에 필요한 이미지 6장 지정
 REQUIRED_IMAGES = [
     "front.jpg",
     "arms_up.jpg",
@@ -72,7 +72,7 @@ def main() -> None:
 
         # 하나라도 문제가 있으면 오류 발생
         raise RuntimeError(
-            "2일차 입력 이미지를 다시 확인하세요."
+            "2단계 입력 이미지를 다시 확인하세요."
         )
 
     # ⑦ 모든 이미지가 정상이면 준비 완료 출력

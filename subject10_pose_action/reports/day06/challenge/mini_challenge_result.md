@@ -38,12 +38,12 @@
 |---|---|---:|---|
 | walk_turn_walk | leg_raise_lower | 0.21 | 걷는 중 한쪽 다리가 앞으로 나간 Frame 이 많아 다리 들기와 비슷 |
 | drink_return | wave | 0.23 | 물병을 든 팔을 입 높이로 올림 — 손을 머리 위로 드는 wave 와 팔 모양이 비슷 |
-| wave | drink_return | 0.22 | 반대 방향으로 같은 혼동 (교재에서는 맞힌 Clip) |
+| wave | drink_return | 0.22 | 반대 방향으로 같은 혼동 (참고 자료에서는 맞힌 Clip) |
 
-## 6. 본수업 Feature 비교 결과
+## 6. 기본 Feature 비교 결과
 
-- Static VS Sequence: Static 0.6667 / Sequence 0.5000 (교재는 둘 다 0.6667)
-- Coordinates + Angles VS Coordinates Only: 0.5000 / 1.0000 (교재 0.6667 / 1.0000)
+- Static VS Sequence: Static 0.6667 / Sequence 0.5000 (참고 자료는 둘 다 0.6667)
+- Coordinates + Angles VS Coordinates Only: 0.5000 / 1.0000 (참고 자료 0.6667 / 1.0000)
 - 결과를 일반화하면 안 되는 이유: Validation 이 6개라 1개 = 16.7%p 이고,
   Random Forest 의 `random_state` 만 0~19 로 바꿔도 Baseline Validation 이 0.50~1.00 (평균 0.78)로 흔들림
   → 실험 사이 차이가 이 변동보다 작음

@@ -1,6 +1,6 @@
 # Subject 10 - Pose Estimation & Action Analysis
 
-교과 10 자세추정 이론·실습 프로젝트입니다.
+subject10 자세추정 이론·실험 프로젝트입니다.
 
 ## 실행 준비
 
@@ -12,7 +12,7 @@ source .venv/bin/activate
 
 ## 데이터 (Git에 올리지 않음)
 
-강사님 저장소 [handgonpo/Vision_AI_Class](https://github.com/handgonpo/Vision_AI_Class)의 `교과10 자세추정/10일 수업/` 아래 `N일차 데이터/`에서 받아 넣습니다.
+참고 자료 저장소 [handgonpo/Vision_AI_Class](https://github.com/handgonpo/Vision_AI_Class)의 `교과10 자세추정/10일 수업/` 아래 `N일차 데이터/`에서 받아 넣습니다.
 
 | 위치 | 넣을 파일 |
 |---|---|
@@ -21,7 +21,7 @@ source .venv/bin/activate
 | `data/day02/images/` | `front.jpg` `arms_up.jpg` `side.jpg` `partial_body.jpg` `occlusion.jpg` `distance_far.jpg` |
 | `data/day02/videos/` | `pose_quality_demo.mp4` (= day01 영상 복사본) |
 | `data/day04/videos/` | `4일차 데이터/` 의 6개 MP4 |
-| `data/day05/videos/S01~S03/` | `5일차 데이터/S01~S03/` 의 18개 MP4 (`S01_A001_T01.mp4` …) — 6일차도 이 데이터 사용 |
+| `data/day05/videos/S01~S03/` | `5일차 데이터/S01~S03/` 의 18개 MP4 (`S01_A001_T01.mp4` …) — 6단계도 이 데이터 사용 |
 
 `yolo11n-pose.pt`는 첫 실행 때 Ultralytics가 자동으로 받습니다.
 
@@ -84,23 +84,23 @@ scripts/
 - `reports/day01/pose_demo_output.mp4`
 - IP Webcam 촬영 이미지 Pose 결과
 
-### 다음 수업
+### 다음 단계
 
-2일차에는 Keypoint 좌표와 Confidence를 자세히 읽고,
+2단계에는 Keypoint 좌표와 Confidence를 자세히 읽고,
 촬영 조건에 따라 Pose 품질이 어떻게 달라지는지 분석합니다.
 
 ## Day 02 - Keypoint 좌표와 Pose 품질 분석
 
 ### 오늘 사용한 입력
 
-- 강사가 준비한 조건별 이미지 6장
+- 제공된비한 조건별 이미지 6장
   - `front.jpg`
   - `arms_up.jpg`
   - `side.jpg`
   - `partial_body.jpg`
   - `occlusion.jpg`
   - `distance_far.jpg`
-- 1일차에서 사용한 실제 MP4
+- 1단계에서 사용한 실제 MP4
 - Team Mini Challenge 직접 촬영 이미지
 
 ### 오늘 학습한 내용
@@ -117,7 +117,7 @@ scripts/
 - 불안정한 Frame을 숫자로 찾고 실제 영상과 연결
 - 촬영 조건 하나를 바꾸어 Pose 품질 비교
 
-### 실제 실습에서 확인한 결과
+### 실제 실험에서 확인한 결과
 
 `09_compare_pose_images.py` 실행 결과 (yolo11n-pose, RTX 3060):
 
@@ -185,9 +185,9 @@ reports/day02/challenge/
 └── challenge_notes.md
 ```
 
-### 다음 수업
+### 다음 단계
 
-3일차에는 2일차에서 확인한 Keypoint를 이용하여
+3단계에는 2단계에서 확인한 Keypoint를 이용하여
 관절각도와 정규화된 Frame Feature를 만듭니다.
 
 ## Day 03 - Joint Angle, Normalization & Frame Feature
@@ -231,8 +231,8 @@ scripts/11_check_day03_data.py ~ 18_video_frame_features.py
 | 17 Arms Up | person_a True / **sit_pose도 True (오탐)** |
 | 18 영상 Feature | 60 Frame 중 60 Valid, 왼팔꿈치 140.14° → 115.62° |
 
-- 처음 받은 교재의 `18_video_frame_features.py` 코드 칸에는 17번 코드가 잘못 들어가 있어서
-  교재 설명·결과에 맞춰 직접 작성했었음. 11/19 수정 교재의 18번 코드로 바꾸고 다시 실행 →
+- 처음 받은 참고 자료의 `18_video_frame_features.py` 코드 칸에는 17번 코드가 잘못 들어가 있어서
+  참고 자료 설명·결과에 맞춰 직접 작성했었음. 11/19 수정 참고 자료의 18번 코드로 바꾸고 다시 실행 →
   60 Frame·38개 Feature 값이 직접 작성본과 같음 (직접 작성본에만 있던 hip_center_x·y, shoulder_width 3열은 빠짐).
 - Arms Up 규칙(손목이 어깨보다 위)은 앉은 자세에서도 True가 나옴 →
   Feature 한두 개로 만든 규칙은 쉽게 오탐하므로 Sequence·학습 모델이 필요한 이유.
@@ -260,13 +260,13 @@ Far 사진은 같은 Frame을 50%로 줄여 만듦. 결과: [reports/day03/chall
 
 ### 팀 프로젝트 (3팀, 무인 상점 이상행동)
 
-4일차 STEP 1~5(Manifest, 영상 검사, 136개 Sequence, 몸 크기 정규화, QA 요약)를 여기서 시작했고,
+4단계 STEP 1~5(Manifest, 영상 검사, 136개 Sequence, 몸 크기 정규화, QA 요약)를 여기서 시작했고,
 2026-11-17 별도 저장소로 옮겼습니다 (지금은 [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service) 의 [training/](https://github.com/wlgptjd333/store-anomaly-service/tree/main/training)).
 이전 기록은 커밋 `b3d6c32`, `3e0e9a5`에 있습니다.
 
-### 다음 수업
+### 다음 단계
 
-4일차에는 여러 Frame의 Feature를 시간 순서로 묶어 하나의 동작을 표현하는 **Sequence**로 확장한다.
+4단계에는 여러 Frame의 Feature를 시간 순서로 묶어 하나의 동작을 표현하는 **Sequence**로 확장한다.
 
 ## Day 04 - Action Clip을 Sequence 데이터로 만들기
 
@@ -277,7 +277,7 @@ Frame마다 38-D Feature로 바꾸고 시간 순서로 묶어 동작 하나 = Se
 |---|---|
 | 영상 | 6개, 25fps, 85~266 Frame |
 | Pose 성공 | 6개 모두 100%, 평균 Confidence 0.89~0.97 |
-| Frame 간 Feature 변화 평균 | 0.10~0.22, **walk_turn_walk 만 17.48** (교재 17.18) |
+| Frame 간 Feature 변화 평균 | 0.10~0.22, **walk_turn_walk 만 17.48** (참고 자료 17.18) |
 
 - walk_turn_walk 는 몸을 돌리는 순간 어깨가 겹쳐 어깨 폭이 0 에 가까워지고, 그걸로 나눈 정규화 값이 튑니다.
   3팀 측면 영상에서 본 현상과 같아서, 3팀은 몸 크기 정규화를 따로 만들었습니다.
@@ -285,7 +285,7 @@ Frame마다 38-D Feature로 바꾸고 시간 순서로 묶어 동작 하나 = Se
 
 ## Day 05 - 18개 Action Clip을 Keypoint Dataset으로 만들고 Subject-wise Split
 
-강사님 제공 18개 MP4(3명 × 6동작)를 원본 Keypoint Dataset → 자동 QA → Human QA → Approved → 사람 단위 Split 으로 처리했습니다.
+제공된 18개 MP4(3명 × 6동작)를 원본 Keypoint Dataset → 자동 QA → Human QA → Approved → 사람 단위 Split 으로 처리했습니다.
 요약: [reports/day05/day05_summary.md](reports/day05/day05_summary.md)
 
 ```text
@@ -296,21 +296,21 @@ Frame마다 38-D Feature로 바꾸고 시간 순서로 묶어 동작 하나 = Se
 
 | 항목 | 결과 |
 |---|---|
-| 자동 QA | AUTO_PASS 13 · CHECK 5 (S02 A001~A005, 교재와 같음) |
+| 자동 QA | AUTO_PASS 13 · CHECK 5 (S02 A001~A005, 참고 자료와 같음) |
 | CHECK 원인 | 오른쪽 옷걸이의 외투를 사람으로 검출 (conf 0.26~0.72) → 실제 1명, 동작 정상 |
 | Human QA | 18개 모두 장면 확인 후 PASS (근거는 `human_note`) |
 | Split | Train S01 · Validation S02 · Test S03 (각 6개, 6동작 모두) |
 | Leakage | Subject·Clip 겹침 없음 / Frame 무작위 분할은 18개 Clip 모두 겹침 |
 
-- 교재 설명은 AUTO_PASS 를 UNREVIEWED 로 둬도 된다고 하지만, 교재 28·29번 코드는 PASS 만 승인합니다.
-  그래서 교재 23.7 대로 18개 전부 사람이 확인해 PASS 로 기록했습니다.
+- 참고 자료 설명은 AUTO_PASS 를 UNREVIEWED 로 둬도 된다고 하지만, 참고 자료 28·29번 코드는 PASS 만 승인합니다.
+  그래서 참고 자료 23.7 대로 18개 전부 사람이 확인해 PASS 로 기록했습니다.
 
 ## Day 06 - Action Recognition Baseline 성능평가
 
 길이가 다른 Clip 을 30단계로 보간해 30 × 38 = 1,140개 Feature 로 만들고 Random Forest 로 6개 동작을 분류했습니다.
 요약: [reports/day06/day06_summary.md](reports/day06/day06_summary.md) · Mini Challenge: [reports/day06/challenge/mini_challenge_result.md](reports/day06/challenge/mini_challenge_result.md)
 
-| 실험 | Validation S02 (이 PC) | 교재 |
+| 실험 | Validation S02 (이 PC) | 참고 자료 |
 |---|---:|---:|
 | Baseline (30 Step, 좌표 + 각도) | 0.5000 (3/6) | 0.6667 |
 | Static (가운데 Frame 1개) | 0.6667 | 0.6667 |
@@ -319,8 +319,8 @@ Frame마다 38-D Feature로 바꾸고 시간 순서로 묶어 동작 하나 = Se
 | **Test S03 (마지막 1회)** | **1.0000 (6/6)** | — |
 
 - 오분류는 walk_turn_walk → leg_raise_lower, drink_return ↔ wave (팔을 머리 높이로 올리는 동작끼리). 확신도 0.21~0.23.
-- **교재와 다른 이유:** Train 이 6개뿐이라 Random Forest 난수(`random_state`)만 0~19 로 바꿔도
-  Validation 이 0.50~1.00 (평균 0.78) 으로 흔들립니다. 교재 0.67 과 이 PC 0.50 모두 이 범위 안입니다.
+- **참고 자료와 다른 이유:** Train 이 6개뿐이라 Random Forest 난수(`random_state`)만 0~19 로 바꿔도
+  Validation 이 0.50~1.00 (평균 0.78) 으로 흔들립니다. 참고 자료 0.67 과 이 PC 0.50 모두 이 범위 안입니다.
 - 그래서 Static·각도 제외·15 Step 이 "낫다"고 결론 내리지 않고 Baseline 설정을 유지했습니다.
   같은 비교를 3팀 170개 영상으로 하면 Sequence 가 Static 보다 분명히 높습니다(74% vs 57%).
 
@@ -336,24 +336,24 @@ python scripts/41_day06_mini_challenge.py   # Mini Challenge + 난수 민감도 
 python scripts/40_evaluate_test.py          # Test 는 마지막에 한 번
 ```
 
-### 4~6일차 모델 학습 파이프라인
+### 4~6단계 모델 학습 파이프라인
 
-![4~6일차 Action Recognition 학습 파이프라인](docs/day04-06_training_pipeline.png)
+![4~6단계 Action Recognition 학습 파이프라인](docs/day04-06_training_pipeline.png)
 
 앞 단계의 출력이 다음 단계의 입력이 되는 순서대로 그렸습니다 (26 → 29 → 30 → 31 → 34 → 35 → 36 → 40).
 29번은 27·28 QA 결과표에서 PASS만 골라 학습 목록을 만들고, 31번은 split 겹침을 검사해 문제가 있으면 멈춥니다.
 27·28 QA, 25·33 입력 확인, 32 데모, 37~39 비교 실험, 41 Mini Challenge 는 학습 데이터를 만들거나 바꾸지 않아서 뺐습니다.
 원본은 draw.io 로 열 수 있습니다: [docs/day04-06_training_pipeline.drawio](docs/day04-06_training_pipeline.drawio)
 
-### 다음 수업
+### 다음 단계
 
-7일차에는 실시간 Frame 을 모아 Sliding Window 를 만들고 실시간 Action Recognition 으로 연결한다.
+7단계에는 실시간 Frame 을 모아 Sliding Window 를 만들고 실시간 Action Recognition 으로 연결한다.
 
-## 최종 프로젝트 실습 - Vision Action Platform
+## 최종 프로젝트 실험 - Vision Action Platform
 
-6일차 모델(6개 Action)을 Django·DRF·Celery·FastAPI·PostgreSQL·Docker Compose 웹 서비스로 연결한 실습 버전입니다.
+6단계 모델(6개 Action)을 Django·DRF·Celery·FastAPI·PostgreSQL·Docker Compose 웹 서비스로 연결한 실험 버전입니다.
 → [vision_action_platform/README.md](vision_action_platform/README.md)
 
 - 영상 업로드 / IP Webcam → 사람(Track ID)별 동작·Confidence → DB 저장 → 관리자 대시보드
-- Test S03 6개 모두 일치. Confidence 가 6일차 오프라인 평가와 같아서 학습과 같은 계산임을 확인
+- Test S03 6개 모두 일치. Confidence 가 6단계 오프라인 평가와 같아서 학습과 같은 계산임을 확인
 - 같은 서비스를 3팀 촬영 데이터(17개 동작)로 바꾼 버전: [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service)

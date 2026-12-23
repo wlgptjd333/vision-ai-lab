@@ -34,5 +34,5 @@ node_modules/
 # Docker 관련 파일 제외 (사용할 경우)
 docker-compose.override.yml
 
-# 교재의 "**/migrations/*.py 제외" 3줄은 뺐습니다.
+# 참고 자료의 "**/migrations/*.py 제외" 3줄은 뺐습니다.
 # 마이그레이션 파일은 모델 구조 이력이라 Git 에 올리는 것이 Django 공식 권장입니다.

@@ -3,7 +3,7 @@
 ## 1. 데이터
 
 - Banana Train 수: 417장 (100 x 100)
-- 사용한 데이터: 1일차 Banana Train 재사용 (Validation·Test는 사용하지 않음)
+- 사용한 데이터: 1단계 Banana Train 재사용 (Validation·Test는 사용하지 않음)
 
 ## 2. DCGAN
 

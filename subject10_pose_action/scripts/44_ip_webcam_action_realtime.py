@@ -71,10 +71,10 @@ from src.realtime_utils import (
 
 
 # ======================================================
-# ⑤ 7일차 설정·6일차 모델·출력 폴더 경로 지정
+# ⑤ 7단계 설정·6단계 모델·출력 폴더 경로 지정
 # ======================================================
 # day07_realtime.json은 Window와 예측 주기 등의 설정입니다.
-# rf_training_info.json은 6일차 학습 시 사용한 Sequence 길이를 담습니다.
+# rf_training_info.json은 6단계 학습 시 사용한 Sequence 길이를 담습니다.
 # rf_action_baseline.joblib은 학습 완료된 Random Forest 모델입니다.
 # 결과는 기본적으로 reports/day07/ip_webcam 폴더에 CSV로 기록됩니다.
 # 이 프로그램은 결과 MP4가 아니라 런타임 CSV를 저장합니다.
@@ -209,7 +209,7 @@ def parse_args():
 # ======================================================
 # 전달받은 경로를 UTF-8 형식으로 열어 설정을 읽습니다.
 # json.load()가 Python 딕셔너리 형태로 변환합니다.
-# 7일차 설정과 학습 정보를 이 함수로 불러옵니다.
+# 7단계 설정과 학습 정보를 이 함수로 불러옵니다.
 
 def load_json(
     path: Path,
@@ -257,7 +257,7 @@ def read_frame_with_retry(
 # main()은 실시간 Action Recognition을 실행하는 중심 함수입니다.
 # parse_args()로 터미널 옵션을 읽습니다.
 # src.common의 load_config()로 프로젝트 설정을 읽습니다.
-# day07_realtime.json과 6일차 Training Info를 읽습니다.
+# day07_realtime.json과 6단계 Training Info를 읽습니다.
 
 def main() -> None:
     args = parse_args()
@@ -273,8 +273,8 @@ def main() -> None:
     # ======================================================
     # ⑬ 학습 당시 Sequence Step 수와 Window 길이 결정
     # ======================================================
-    # sequence_steps는 6일차 학습 모델에 맞는 시간 Step 수입니다.
-    # 기본 수업에서는 30 Step을 사용합니다.
+    # sequence_steps는 6단계 학습 모델에 맞는 시간 Step 수입니다.
+    # 기본 설정에서는 30 Step을 사용합니다.
     # window_seconds는 최근 몇 초의 움직임을 모을지 정합니다.
     # --window-seconds 옵션이 있으면 그 값을, 없으면 JSON 값을 사용합니다.
     # Window 길이(초)와 Sequence Step 수(개)는 서로 다른 개념입니다.
@@ -394,7 +394,7 @@ def main() -> None:
     # ======================================================
     # --keep-buffer-on-target 입력 여부를 bool로 보관합니다.
     # resolve_device()는 프로젝트 설정에 따라 CPU/GPU를 선택합니다.
-    # joblib.load()는 6일차 Random Forest 모델을 복원합니다.
+    # joblib.load()는 6단계 Random Forest 모델을 복원합니다.
     # 주의: 신뢰할 수 없는 joblib 파일은 불러오지 않습니다.
 
     keep_buffer_on_target = bool(
@@ -643,7 +643,7 @@ def main() -> None:
         # ㉗ Pose를 Frame Feature로 바꾸고 시간 Buffer에 추가
         # ======================================================
         # frame_feature_from_pose()는 현재 Pose를 모델 입력용 Frame Feature로 만듭니다.
-        # 6일차 수업의 기본 구성은 38-D Feature입니다.
+        # 6단계 기본 구성은 38-D Feature입니다.
         # feature_buffer.append(elapsed, feature)는 생성한 값을 시각과 함께 보관합니다.
         # Pose를 제대로 얻지 못한 경우의 처리 방식은 공통 함수 구현을 따릅니다.
 

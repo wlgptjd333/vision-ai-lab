@@ -31,8 +31,8 @@ from sklearn.metrics import (
 # ② 프로젝트 ROOT와 S02 Validation 입력 경로 지정
 # ==================================================
 # scripts 폴더의 상위인 프로젝트 ROOT를 찾습니다.
-# VAL_PATH는 34번 코드가 만든 6일차 val.csv 경로입니다.
-# 기본 수업에서는 S02의 6개 Action Clip이 저장되어 있습니다.
+# VAL_PATH는 34번 코드가 만든 6단계 val.csv 경로입니다.
+# 기본 설정에서는 S02의 6개 Action Clip이 저장되어 있습니다.
 # S01은 Train, S02는 Validation, S03은 Test입니다.
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -368,7 +368,7 @@ def main() -> None:
     # validation_predictions.csv로 예측 결과를 저장합니다.
     # index=False로 Pandas 인덱스는 저장하지 않습니다.
     # utf-8-sig는 Excel에서 한글을 읽기 쉽게 하는 인코딩입니다.
-    # 저장한 CSV는 37번 오분류 분석 실습의 입력으로 사용됩니다.
+    # 저장한 CSV는 37번 오분류 분석 실험의 입력으로 사용됩니다.
 
     prediction_df.to_csv(
         PREDICTION_PATH,
