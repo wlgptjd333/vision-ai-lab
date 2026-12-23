@@ -1,0 +1,59 @@
+# K8S-F  2026-12-23 15:42:18
+
+$ k scale deployment/worker deployment/ai --replicas=2
+deployment.apps/worker scaled
+deployment.apps/ai scaled
+Waiting for deployment "worker" rollout to finish: 1 of 2 updated replicas are available...
+deployment "worker" successfully rolled out
+deployment "ai" successfully rolled out
+
+$ k get deployments worker ai
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+worker   2/2     2            2           8m14s
+ai       2/2     2            2           8m32s
+
+$ k get pods -l app in (ai,worker)
+NAME                     READY   STATUS    RESTARTS   AGE
+ai-898b95958-6kgs9       1/1     Running   0          30s
+ai-898b95958-m9pw7       1/1     Running   0          6s
+worker-dc68444c8-fdxwr   1/1     Running   0          6s
+worker-dc68444c8-nptql   1/1     Running   0          8m14s
+ai 10.244.0.11:8001 up
+ai 10.244.0.13:8001 up
+backend backend:8000 up
+pipeline backend:8000 up
+prometheus localhost:9090 up
+worker 10.244.0.8:9101 up
+worker 10.244.0.12:9101 up
+Target 7 / UP 7
+
+$ python3 scripts/load_test.py --base http://localhost:18000 --count 4 --concurrency 4 --delay-ms 0 --wait-seconds 300
+Accepted HTTP 202: 4/4, submit rate=41.14/s
+{'SUCCESS': 4} unfinished_or_unconfirmed= 0
+ status  | n | wait_avg_s | wait_max_s | infer_ms | total_s 
+---------+---+------------+------------+----------+---------
+ SUCCESS | 4 |       0.03 |       0.04 |    21.77 |    0.12
+(1 row)
+
+Redis 큐: [0, 0, 0] 최대 0
+
+$ k scale deployment/worker deployment/ai --replicas=1
+deployment.apps/worker scaled
+deployment.apps/ai scaled
+
+$ k get deployments worker ai
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+worker   1/1     1            1           8m49s
+ai       1/1     1            1           9m7s
+
+$ k get pods -l app in (ai,worker)
+NAME                     READY   STATUS    RESTARTS   AGE
+ai-898b95958-6kgs9       1/1     Running   0          65s
+worker-dc68444c8-nptql   1/1     Running   0          8m49s
+ai 10.244.0.11:8001 up
+backend backend:8000 up
+pipeline backend:8000 up
+prometheus localhost:9090 up
+worker 10.244.0.8:9101 up
+Target 5 / UP 5
+# 끝 2026-12-23 15:43:06
