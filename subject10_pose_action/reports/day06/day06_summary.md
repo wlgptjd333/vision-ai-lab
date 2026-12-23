@@ -119,7 +119,7 @@ Test 결과를 본 뒤 조건을 다시 변경하지 않은 이유:
 
 ## 10. 현재 Dataset의 한계
 
-- 3 Subjects × 6 Actions × 1 Take 의 작은 예제용 Dataset 입니다.
+- 3 Subjects × 6 Actions × 1 Take 의 작은 Dataset 입니다.
 - Action 당 Subject 별 Clip 이 1개뿐이라 1개 = 16.7%p 입니다.
 - 현재 Accuracy 를 현업 성능으로 해석하지 않습니다.
 

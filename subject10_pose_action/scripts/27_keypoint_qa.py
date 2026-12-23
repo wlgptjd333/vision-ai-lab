@@ -506,7 +506,7 @@ def inspect_keypoint_csv(
     # 4. low_critical_ratio > 0.20
     #
     # AUTO_PASS:
-    # 예제용 자동 QA 기준을 통과한 상태입니다.
+    # 자동 QA 기준을 통과한 상태입니다.
     #
     # CHECK:
     # 사람이 확인해야 할 가능성이 있는 상태입니다.
