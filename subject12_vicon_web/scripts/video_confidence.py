@@ -109,7 +109,7 @@ def process(path, model, out, stride, save_video, device):
     if writer:
         writer.release()
 
-    # 프레임별 CSV (교과10 2일차 frame_quality.csv 열 + 관절 17개 conf)
+    # 프레임별 CSV (frame_quality.csv 열 + 관절 17개 conf)
     worst = None  # (low_count, mean) 가 가장 나쁜 프레임
     with open(out / "frames" / f"{path.stem}.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)

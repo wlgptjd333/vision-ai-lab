@@ -3,7 +3,7 @@
 6일차 35번 스크립트가 저장한 세 파일 + Action 목록 CSV 를 읽고, 서로 맞는지 먼저 확인한다
 (틀리면 서버가 '준비 안 됨'으로 뜨고 이유를 /health 에 보여 준다).
   - Joblib 의 n_features_in_ == Feature 순서 JSON 길이 == 학습 정보 feature_count (1,140)
-  - Feature 순서 == t00~t29 × 수업 Frame Feature 38개 (sequence_utils.FRAME_FEATURE_NAMES)
+  - Feature 순서 == t00~t29 × 기본 Frame Feature 38개 (sequence_utils.FRAME_FEATURE_NAMES)
   - Joblib 의 classes_ == 학습 정보 classes (순서까지), 모두 action_classes.csv 에 있음
 """
 from __future__ import annotations
@@ -75,7 +75,7 @@ def _check(model, columns: list[str], info: dict, actions: dict) -> None:
                          f"학습 정보 {info['feature_count']}개가 서로 다릅니다.")
     expected = [f"t{i:02d}_{f}" for i in range(steps) for f in FRAME_FEATURE_NAMES]
     if columns != expected:
-        raise ValueError("Feature 순서 JSON 이 수업 Frame Feature(38개) × 30단계 순서와 다릅니다.")
+        raise ValueError("Feature 순서 JSON 이 기본 Frame Feature(38개) × 30단계 순서와 다릅니다.")
     if [str(c) for c in model.classes_] != info["classes"]:
         raise ValueError("모델 classes_ 와 학습 정보 classes 가 다릅니다.")
     missing = [c for c in info["classes"] if c not in actions]

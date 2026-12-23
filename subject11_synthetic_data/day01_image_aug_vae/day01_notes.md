@@ -1,6 +1,6 @@
 # Subject 11 - Day 01
 
-## 1. 본 실습 데이터
+## 1. 기본 데이터
 
 - Dataset: Fruits-360
 - Class: Apple Red 1
@@ -36,7 +36,7 @@ Validation으로 Epoch를 비교하고, Test는 마지막에 한 번만 확인 (
 | 10 | 32 | 0.0091 | 0.0085 |
 | 100 | 32 | 0.0026 | 0.0027 |
 
-- Epoch: 10 (수업 기준 조건), 100은 비교 실험
+- Epoch: 10 (기본 조건), 100은 비교 실험
 - Latent: 32
 - Train Loss 특징: 1 → 10 Epoch에서 크게 감소하고, 100 Epoch까지 계속 조금씩 감소
 - Validation Loss 특징: Train Loss와 거의 같은 수준으로 함께 감소 → 100 Epoch에서도 과적합 징후는 보이지 않음

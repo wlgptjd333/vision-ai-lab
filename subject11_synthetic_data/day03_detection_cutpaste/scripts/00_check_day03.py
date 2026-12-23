@@ -81,7 +81,7 @@ def main() -> None:
     if classes != EXPECTED_CLASSES:
         raise RuntimeError(
             "classes.txt 순서가 "
-            "수업 기준과 다릅니다.\n"
+            "기준과 다릅니다.\n"
             f"현재: {classes}\n"
             f"기준: {EXPECTED_CLASSES}"
         )
@@ -163,7 +163,7 @@ def main() -> None:
         ):
             raise RuntimeError(
                 f"{class_name} 수가 "
-                "수업 기준과 다릅니다.\n"
+                "기준과 다릅니다.\n"
                 f"기대: "
                 f"{expected['objects_per_class']}\n"
                 f"현재: {len(object_files)}"

@@ -1,4 +1,4 @@
-"""모델이 예측하는 교과10 기본 6개 Action (subject10_pose_action configs/action_classes.csv 와 같은 번호).
+"""모델이 예측하는 기본 6개 Action (subject10_pose_action configs/action_classes.csv 와 같은 번호).
 
 AI 서버의 models/action_classes.csv 와 같은 목록이다. Django 는 화면 표시·예상 동작 선택·대시보드 집계에만 쓴다.
 """

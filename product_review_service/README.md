@@ -1,6 +1,6 @@
 # product-review-service
 
-상품 리뷰 서비스 실습 — **Django + DRF 서비스 서버(backend)** 와 **FastAPI AI 서버(ai-server)** 를 나눠서 만든다.
+상품 리뷰 서비스 — **Django + DRF 서비스 서버(backend)** 와 **FastAPI AI 서버(ai-server)** 를 나눴습니다.
 
 ```
 Users → Clients → Backend Server (Django·DRF) ─┬→ Static File (static/·media/)
@@ -32,7 +32,7 @@ ML    → Clients → ML Server (FastAPI)  ←── ai_gateway가 HTTP로 호�
 | 23~24 | pgvector 유사도 검색, Soft Delete·크롤링 윤리 | ✅ |
 | 25~30 | CI · 배포 · 모니터링 · K8s | 진행 예정 |
 
-진도·명령어·노트와 다른 점은 [HANDOFF.md](HANDOFF.md)에 있습니다.
+작업 기록과 명령어는 [HANDOFF.md](HANDOFF.md)에 있습니다.
 
 ## 실행 (WSL Ubuntu)
 

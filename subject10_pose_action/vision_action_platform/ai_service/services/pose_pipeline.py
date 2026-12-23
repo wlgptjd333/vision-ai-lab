@@ -1,6 +1,6 @@
 """영상 → YOLO Pose + ByteTrack → 사람(Track ID)별 Frame Feature 목록.
 
-Frame 하나의 Feature 는 수업 코드(src/multi_person_utils.feature_from_keypoints)를 그대로 쓴다.
+Frame 하나의 Feature 는 예제 코드(src/multi_person_utils.feature_from_keypoints)를 그대로 쓴다.
   38개 = 어깨 폭으로 정규화한 17관절 x,y (34) + 팔꿈치·무릎 각도 (4)
 어깨 폭 정규화가 안 되거나 값에 NaN 이 있으면 None → 그 Frame 은 '무효'로 센다 (8일차와 같음).
 

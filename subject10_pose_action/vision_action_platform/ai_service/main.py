@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Vision Action API",
-              description="교과10 기본 6개 Action — YOLO Pose + ByteTrack + Random Forest (6일차 모델)",
+              description="기본 6개 Action — YOLO Pose + ByteTrack + Random Forest (기본 모델)",
               version="1.0.0", lifespan=lifespan)
 app.include_router(predictions.router)
 

@@ -1,6 +1,6 @@
 from django.http import HttpResponse
 
-# 실습해보기_Part1: DB 없이 파이썬 코드에 영화 데이터를 직접 쓰고, HttpResponse 로 HTML 을 돌려준다
+# DB 없이 파이썬 코드에 영화 데이터를 직접 쓰고, HttpResponse 로 HTML 을 돌려준다
 MOVIES = [
     {"title": "인터스텔라", "genre": "SF, 드라마",
      "description": "우주를 배경으로 한 아버지의 위대한 사랑과 모험 이야기."},

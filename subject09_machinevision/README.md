@@ -1,8 +1,10 @@
-# 교과 9 — OpenCV 규칙 기반 머신비전 (2026-10-23 ~ 11-05)
+# 규칙 기반 비전과 모델 서빙
 
-| 폴더 | 내용 |
-|---|---|
-| [`rule_based/`](rule_based/README.md) | 10일 수업 실습: ROI·전처리·Morphology·특징점·Calibration·OCR·Anomaly·Few-shot·MLOps·서비스 |
-| [`fastapi_sentiment/`](fastapi_sentiment/README.md) | FastAPI + Hugging Face 감정분석, SQLAlchemy·Redis·Celery·PostgreSQL |
-| [`fastapi_resnet18/`](fastapi_resnet18/README.md) | FastAPI + ResNet-18 이미지 분류, Redis·Celery 동기·비동기 비교 |
-| [`eval_beans_resnet18/`](eval_beans_resnet18/README.md) | 평가과제: 콩잎 3클래스 Fine-tuning + 동기·비동기 서빙 → 별도 저장소 [bean-leaf-disease-api](https://github.com/wlgptjd333/bean-leaf-disease-api) |
+| 폴더 | 내용 | 별도 저장소 |
+|---|---|---|
+| [`rule_based/`](rule_based/README.md) | ROI · 특징점 · OCR · 이상 탐지 · 검사 대시보드 | [machine-vision-pipeline](https://github.com/wlgptjd333/machine-vision-pipeline) |
+| [`fastapi_sentiment/`](fastapi_sentiment/README.md) | Hugging Face 감정 분석 서빙 | [fastapi-sentiment-api](https://github.com/wlgptjd333/fastapi-sentiment-api) |
+| [`fastapi_resnet18/`](fastapi_resnet18/README.md) | ResNet-18 이미지 분류, 동기 · 비동기 비교 | — |
+| [`eval_beans_resnet18/`](eval_beans_resnet18/README.md) | 콩잎 질병 분류 | [bean-leaf-disease-api](https://github.com/wlgptjd333/bean-leaf-disease-api) |
+
+최신 코드와 문서는 별도 저장소에 있습니다. 이 폴더는 초기 기록입니다.

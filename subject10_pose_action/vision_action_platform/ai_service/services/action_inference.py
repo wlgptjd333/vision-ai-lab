@@ -12,7 +12,7 @@
   - 평균 확률 1위가 0.25 미만이면 '판단 불확실'. 7일차 0.55를 그대로 쓰면 6개 Clip으로 학습한 이 모델은
     모든 결과가 불확실이 된다 (최고 0.37). 0.25는 Val(S02)에서 정했다: 맞힌 3개 0.30~0.32, 틀린 3개 0.21~0.23.
 
-30단계 변환은 수업 코드 src/sequence_utils.resample_sequence 를 그대로 쓴다 (학습 34번과 같은 함수).
+30단계 변환은 예제 코드 src/sequence_utils.resample_sequence 를 그대로 쓴다 (학습 34번과 같은 함수).
 """
 from __future__ import annotations
 

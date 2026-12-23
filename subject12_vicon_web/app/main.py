@@ -1,4 +1,4 @@
-"""교과12 VICON 웹 연동 — FastAPI 서버
+"""VICON 웹 뷰어 — FastAPI 서버
 
 1일차: GLB 17개를 Three.js로 재생하고, 프레임별 3D 관절 좌표 JSON을 output/json/에 저장
 2일차: app/pose_api.py — 웹캠 YOLO Pose와 VICON 기준 동작을 관절각도로 비교

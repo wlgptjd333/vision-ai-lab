@@ -1,7 +1,7 @@
 [project]
 name = "djangotutorial"
 version = "0.1.0"
-description = "Django 공식 튜토리얼 실습 (polls) + 실습해보기_Part1 (movies)"
+description = "Django 공식 튜토리얼 (polls) + movies 앱"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

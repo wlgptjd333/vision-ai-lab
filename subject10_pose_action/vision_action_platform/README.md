@@ -1,10 +1,10 @@
-# Vision Action Platform (교과10 최종 프로젝트 — 기본 6개 Action 실습 버전)
+# Vision Action Platform
 
-영상 속 **사람마다 교과10 기본 6개 동작 중 무엇에 가까운지** 예측해 기록·조회하는 웹 서비스입니다.
-1~8일차에 만든 모델과 코드(6일차 Random Forest, 7일차 창 규칙, 8일차 ByteTrack)를 그대로 가져와 Django·DRF·Celery·FastAPI·Docker 로 연결했습니다.
+영상 속 **사람마다 기본 6개 동작 중 무엇에 가까운지** 예측해 기록·조회하는 웹 서비스입니다.
+앞 단계에서 만든 모델과 코드(Day 6 Random Forest, Day 7 창 규칙, Day 8 ByteTrack)를 그대로 가져와 Django·DRF·Celery·FastAPI·Docker 로 연결했습니다.
 
-> 같은 서비스를 **3팀이 직접 찍은 17개 동작 데이터**로 바꾼 버전은 [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service) 에 있습니다.
-> 이 폴더는 수업 순서대로 "먼저 수업 모델로 실습"한 버전이라, 모델과 창 설정만 다르고 웹 구조는 같습니다.
+> 같은 서비스를 **직접 찍은 17개 동작 데이터**로 바꾼 버전은 [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service) 에 있습니다.
+> 이 폴더는 기본 모델로 먼저 만든 버전이라, 모델과 창 설정만 다르고 웹 구조는 같습니다.
 
 ## 1. 프로젝트 소개
 
@@ -55,11 +55,11 @@ docker compose exec django python manage.py createsuperuser
 
 포트를 8100·8101 로 둔 이유: 우리 데이터 버전(8000·8001)과 동시에 띄워 비교하려고. 컨테이너 안 포트는 같습니다(8000·8001).
 
-**모델 파일 위치** — `ai_service/models/` (6일차 `artifacts/day06/` 를 그대로 복사)
+**모델 파일 위치** — `ai_service/models/` (Day 6 `artifacts/day06/` 를 그대로 복사)
 
 | 파일 | 내용 | Git |
 |---|---|---|
-| `rf_action_baseline.joblib` | 6일차 Random Forest (6 Class, 300그루, 0.4 MB) | 포함 |
+| `rf_action_baseline.joblib` | Day 6 Random Forest (6 Class, 300그루, 0.4 MB) | 포함 |
 | `rf_feature_columns.json` | 입력 1,140개 Feature 이름·순서 (`t00_nose_x` … `t29_right_knee_angle`) | 포함 |
 | `rf_training_info.json` | Class 이름, 30단계, 최소 유효 Frame 10, 학습 Clip 6개(S01) | 포함 |
 | `action_classes.csv` | Class label → A001~A006 · 설명 (`configs/action_classes.csv` 복사) | 포함 |
@@ -200,47 +200,47 @@ sequenceDiagram
 | 요청 접수·권한·작업 등록 | `backend/analyses/views.py`, `serializers.py`, `permissions.py` |
 | 백그라운드 처리 | `backend/analyses/tasks.py`, `camera_capture.py`, `services.py` |
 | 추론 API | `ai_service/main.py`, `routers/predictions.py` |
-| 영상 → 사람별 Feature | `ai_service/services/pose_pipeline.py` → `src/multi_person_utils.feature_from_keypoints` (8일차) |
-| 30단계 변환·예측 | `ai_service/services/action_inference.py` → `src/sequence_utils.resample_sequence` (6일차) |
+| 영상 → 사람별 Feature | `ai_service/services/pose_pipeline.py` → `src/multi_person_utils.feature_from_keypoints` (Day 8) |
+| 30단계 변환·예측 | `ai_service/services/action_inference.py` → `src/sequence_utils.resample_sequence` (Day 6) |
 | 모델 로드·검사 | `ai_service/services/model_loader.py` |
 | 대시보드 집계·차트 | `backend/analyses/page_views.py`, `backend/static/js/dashboard.js` |
 
 ## 6. 사용한 모델과 입력 형식
 
-**6개 Action 모델 재사용** — 1~8일차 코드에서 가져온 것과 서비스에서 새로 정한 것을 나눴습니다.
+**6개 Action 모델 재사용** — Day 1~8 코드에서 가져온 것과 서비스에서 새로 정한 것을 나눴습니다.
 
 | 단계 | 내용 | 출처 |
 |---|---|---|
-| Pose | `yolo11n-pose.pt`, imgsz 640, 사람 conf 0.25 | 1~3일차 |
-| 추적 | ByteTrack (`bytetrack.yaml`) — 사람마다 `track_id` | 8일차 `configs/day08_multi_person.json` |
+| Pose | `yolo11n-pose.pt`, imgsz 640, 사람 conf 0.25 | Day 1~3 |
+| 추적 | ByteTrack (`bytetrack.yaml`) — 사람마다 `track_id` | Day 8 `configs/day08_multi_person.json` |
 | Frame Feature 38개 | 어깨 폭으로 정규화한 17관절 x,y (34) + 팔꿈치·무릎 각도 4 | `src/multi_person_utils.feature_from_keypoints` 그대로 |
 | Sequence | 유효 Frame 을 시간 0~1 로 펴서 30단계로 보간 → 30 × 38 = **1,140** | `src/sequence_utils.resample_sequence` 그대로 |
-| 창 준비 규칙 | 창 시간 ≥ 창 길이 × 0.8 · 유효 Frame 비율 ≥ 0.6 · 유효 Frame ≥ 10 | 7일차 `configs/day07_realtime.json` |
+| 창 준비 규칙 | 창 시간 ≥ 창 길이 × 0.8 · 유효 Frame 비율 ≥ 0.6 · 유효 Frame ≥ 10 | Day 7 `configs/day07_realtime.json` |
 | 창 길이 | 12초 (사람이 12초 이하로 보이면 전체가 창 1개), 더 길면 4초씩 밀며 확률 평균 | **서비스에서 새로 정함** (아래) |
 | 판단 불확실 | 평균 확률 1위 < 0.25 | **서비스에서 새로 정함** (아래) |
-| 모델 | Random Forest 300그루, 6 Class, S01 6개 Clip 으로 학습 | 6일차 `artifacts/day06/` |
+| 모델 | Random Forest 300그루, 6 Class, S01 6개 Clip 으로 학습 | Day 6 `artifacts/day06/` |
 
-`src/` 의 5개 파일(`pose_utils`, `feature_utils`, `sequence_utils`, `realtime_utils`, `multi_person_utils`)은 수업 저장소에서 그대로 복사했습니다.
+`src/` 의 5개 파일(`pose_utils`, `feature_utils`, `sequence_utils`, `realtime_utils`, `multi_person_utils`)은 예제 저장소에서 그대로 복사했습니다.
 서버가 시작할 때 `model_loader.py` 가 Joblib 입력 수(1,140) · Feature 순서(`t00~t29 × 38`) · Class 순서 · Action 목록을 서로 맞춰 보고, 틀리면 `/health` 에 이유를 띄웁니다.
 
-**학습과 같은 계산인지 확인** — 6일차 오프라인 평가(`data/day06/sequences/test.csv`)와 서비스 결과를 Test 영상(S03) 6개로 비교했습니다.
+**학습과 같은 계산인지 확인** — Day 6 오프라인 평가(`data/day06/sequences/test.csv`)와 서비스 결과를 Test 영상(S03) 6개로 비교했습니다.
 창이 학습 모양(Clip 전체)과 같을 때 6개 모두 **예측과 Confidence 가 소수 둘째 자리까지 같았습니다** (예: A002 0.37, A006 0.33).
 
-**창 길이를 7일차 5초가 아니라 12초로 한 이유**
+**창 길이를 Day 7 5초가 아니라 12초로 한 이유**
 
 | 창 | Test S03 정답 | 틀린 것 |
 |---|---|---|
-| 7일차 5초 창 (1초씩 이동) | 4 / 6 | A003 (10.7초 영상 → A004), A004 (5.4초 → A006) |
+| Day 7 5초 창 (1초씩 이동) | 4 / 6 | A003 (10.7초 영상 → A004), A004 (5.4초 → A006) |
 | 12초 창 (짧은 영상은 전체 1개) | **6 / 6** | 없음 |
 
-- 6일차 모델은 **Clip 전체**(2.5~10.7초)를 30단계로 펴서 학습했습니다. 5초 창은 그보다 긴 동작(걷고 돌아서 걷기)을 잘라 다른 모양이 됩니다.
-- 7일차 5초 창은 웹캠에서 "지금 하는 동작"을 계속 보여 주는 용도였고, 이 서비스는 업로드된 영상 한 편의 결과를 내므로 학습과 같은 모양을 택했습니다.
+- Day 6 모델은 **Clip 전체**(2.5~10.7초)를 30단계로 펴서 학습했습니다. 5초 창은 그보다 긴 동작(걷고 돌아서 걷기)을 잘라 다른 모양이 됩니다.
+- Day 7 5초 창은 웹캠에서 "지금 하는 동작"을 계속 보여 주는 용도였고, 이 서비스는 업로드된 영상 한 편의 결과를 내므로 학습과 같은 모양을 택했습니다.
 - 12초는 가장 긴 학습·검증·Test Clip(10.7초)보다 조금 긴 값입니다. 60초 영상처럼 긴 입력은 12초 창 여러 개의 평균이 됩니다.
 
-**판단 불확실 기준을 7일차 0.55 가 아니라 0.25 로 한 이유**
+**판단 불확실 기준을 Day 7 0.55 가 아니라 0.25 로 한 이유**
 
 - 6개 Clip 으로만 학습한 모델이라 확률이 낮게 나옵니다. Test 6개 중 가장 높은 Confidence 가 0.37 이라, 0.55 를 쓰면 **모든 결과가 불확실**이 됩니다.
-- 기준은 Test 가 아니라 Validation(S02)에서 정했습니다: 6일차 오프라인 평가에서 맞힌 3개가 0.30~0.32, 틀린 3개가 0.21~0.23 → 사이 값 0.25.
+- 기준은 Test 가 아니라 Validation(S02)에서 정했습니다: Day 6 오프라인 평가에서 맞힌 3개가 0.30~0.32, 틀린 3개가 0.21~0.23 → 사이 값 0.25.
 - 무작위로 고르면 1/6 ≈ 0.17 이므로, 0.25 는 "무작위보다 조금 나은" 정도의 약한 기준입니다. 결과는 참고용입니다.
 
 **입력 영상**: mp4·mov·avi·mkv·webm, 100 MB 이하, 처음 60초까지. 60fps 는 30fps 로 줄여 처리.
@@ -306,7 +306,7 @@ FastAPI `POST /predict/video` 응답 (발췌, Test `S03_A004_T01.mp4`):
 | T01 모델 불러오기 | `GET /health` — 파일 4개 교차 확인 | 6 Class · 1,140 Feature (30 × 38) · ready |
 | T02 영상 업로드 | `scripts/e2e_check.py` (Docker, 세션 로그인 → API), Test S03 6개 | PENDING → STARTED → SUCCESS, **6개 모두 일치** (A005 는 23% 로 불확실 표시) |
 | T03 IP Webcam | 휴대폰 IP Webcam 앱으로 8초 수집 | 시연 때 확인 예정 (연결 실패 처리는 단위 테스트로 확인) |
-| T04 사람별 결과 | S02 다리 들기(뒤에 다른 사람), 8일차 SBU 포옹(2명) | 작업 1건에 Track 별로 따로 저장 (3개 / 2개) |
+| T04 사람별 결과 | S02 다리 들기(뒤에 다른 사람), Day 8 SBU 포옹(2명) | 작업 1건에 Track 별로 따로 저장 (3개 / 2개) |
 | T05 비동기 | 업로드 POST 응답 시간 | 0.02~0.1초에 202 + 작업 ID (분석은 1~10초 뒤 완료) |
 | T06 영구 저장 | 새로고침·상세 재조회 | 같은 결과 |
 | T07 CRUD 권한 | 회원 B 가 A 의 작업 조회/수정/삭제 | 404 / 404 / 404, B 목록 0건. A 의 PATCH 는 제목·메모만, PUT 405 |
@@ -320,8 +320,8 @@ Django 단위 테스트 18개(`backend/accounts/tests.py`, `backend/analyses/tes
 
 | 증상 | 확인한 곳 | 바꾼 것 | 확인 |
 |---|---|---|---|
-| 7일차 5초 창으로 Test 6개 중 2개 틀림 | 틀린 2개가 5초보다 긴 영상, 6일차 오프라인 평가는 6/6 | 창을 학습 Clip 모양에 맞춰 12초로 (위 6장) | 6/6, Confidence 오프라인과 같음 |
-| 7일차 기준 0.55 로는 결과가 전부 `판단 불확실` | Test 최고 Confidence 0.37 | Validation 맞힘/틀림 사이 값 0.25 | Test 6개 중 1개만 불확실 |
+| Day 7 5초 창으로 Test 6개 중 2개 틀림 | 틀린 2개가 5초보다 긴 영상, Day 6 오프라인 평가는 6/6 | 창을 학습 Clip 모양에 맞춰 12초로 (위 6장) | 6/6, Confidence 오프라인과 같음 |
+| Day 7 기준 0.55 로는 결과가 전부 `판단 불확실` | Test 최고 Confidence 0.37 | Validation 맞힘/틀림 사이 값 0.25 | Test 6개 중 1개만 불확실 |
 | `docker` 명령이 WSL 에서 안 됨 | Docker Desktop 이 꺼져 있었음 | Docker Desktop 실행 | 엔진 29.8 정상 |
 
 ## 폴더 구조
@@ -339,7 +339,7 @@ vision_action_platform/
 ├── ai_service/             FastAPI
 │   ├── main.py routers/ services/
 │   ├── src/                [복사] pose_utils · feature_utils · sequence_utils · realtime_utils · multi_person_utils
-│   ├── models/             6일차 Joblib · Feature 순서 · 학습 정보 · Action 목록
+│   ├── models/             Day 6 Joblib · Feature 순서 · 학습 정보 · Action 목록
 │   └── Dockerfile
 ├── scripts/                e2e_check.py (Docker 통합 확인) · capture_screens.py (README 캡처)
 └── docs/images/            README 캡처 (얼굴·비밀번호·카메라 주소 없음)
@@ -347,7 +347,7 @@ vision_action_platform/
 
 ## 한계
 
-- 모델이 **S01 한 사람의 6개 Clip** 으로만 학습됐습니다. Validation(S02) 은 6일차 평가에서 6개 중 3개만 맞혔고, Test(S03) 6/6 도 6개뿐이라 정확도 근거로는 약합니다.
+- 모델이 **S01 한 사람의 6개 Clip** 으로만 학습됐습니다. Validation(S02) 은 Day 6 평가에서 6개 중 3개만 맞혔고, Test(S03) 6/6 도 6개뿐이라 정확도 근거로는 약합니다.
   더 많은 사람·반복 촬영이 필요하고, 그 방향으로 3팀 데이터(5명 × 17동작)로 바꾼 것이 [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service) 입니다.
 - ByteTrack 이 같은 사람에게 새 ID 를 붙이면 한 사람이 두 줄로 나옵니다 (S02 예시 #1·#5). 위치가 겹치는 Track 을 이어 붙이는 처리는 하지 않았습니다.
 - 6개 중 하나를 반드시 고르는 구조라 "아무 동작 안 함"이나 학습하지 않은 동작(SBU 포옹 등)도 가장 가까운 동작으로 답합니다. `판단 불확실` 표시와 상위 3개 확률로 함께 판단합니다.
