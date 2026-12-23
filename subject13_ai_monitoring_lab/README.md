@@ -1,8 +1,8 @@
 # AI Monitoring Lab
 
-> 배추 프로젝트 11단계(Docker Compose)까지 완성된 상태를 대신하는 독립 실험 프로젝트입니다. 12단계(Prometheus/Grafana)를 시작할 때 이 프로젝트를 사용합니다. 실제 배추 검사 모델이 아니라 공개 이미지 분류 모델입니다.
+비동기 AI 추론 파이프라인에 지표를 심고, 지연과 오류를 일부러 넣어 병목을 찾는 프로젝트입니다. 모델은 공개 이미지 분류 모델(MobileNetV2)을 씁니다.
 
-## 1. 무엇이 구현되어 있는가?
+## 1. 구현 범위
 
 - AI 추론 시작 버튼 → DRF 작업 등록(HTTP 202) → Redis → Celery Worker → FastAPI 실제 CPU 추론 → Django ORM → PostgreSQL → JS 폴링.
 - 정상 추론, 인위적 지연, 인위적 503 오류, DB 결과 이력, 요청 발생기, 컨테이너 헬스체크와 job_id 공통 로그.

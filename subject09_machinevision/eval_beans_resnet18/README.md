@@ -1,4 +1,4 @@
-# subject09 — 콩잎 질병 분류
+# 콩잎 질병 분류
 
 별도 저장소에서 진행합니다: [bean-leaf-disease-api](https://github.com/wlgptjd333/bean-leaf-disease-api)
 

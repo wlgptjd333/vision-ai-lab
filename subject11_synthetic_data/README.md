@@ -1,7 +1,6 @@
-# Subject 11 - Synthetic Data
+# Synthetic Data
 
-subject11 합성데이터 생성·보강 실험 프로젝트입니다.
-서로 다른 합성 · 보강 방법 5가지를 다루고, 모든 단계가 루트의 `.venv` 하나를 같이 씁니다.
+적은 데이터를 늘리는 합성 · 보강 방법 5가지를 비교합니다. 모든 단계가 루트의 `.venv` 하나를 같이 씁니다.
 
 > 이어서 작업할 때 필요한 것(현재 진도, 매번 입력하는 명령어)은 [HANDOFF.md](HANDOFF.md)에 있습니다.
 
@@ -10,8 +9,8 @@ subject11 합성데이터 생성·보강 실험 프로젝트입니다.
 | 1 | [`day01_image_aug_vae/`](day01_image_aug_vae/) | 이미지 Augmentation · Metadata · VAE | 완료 |
 | 2 | [`day02_generative_models/`](day02_generative_models/) | DCGAN · WGAN-GP · Diffusion 비교, Domain Gap 검수 | 완료 |
 | 3 | [`day03_detection_cutpaste/`](day03_detection_cutpaste/) | Cut-Paste + YOLO BBox 자동 생성 | 완료 |
-| 4 | [`day04_3d_segmentation/`](day04_3d_segmentation/) | 3D Rendering + Segmentation (BlenderProc · YCB-V) | 준비됨 |
-| 5 | [`day05_keypoint_sequence/`](day05_keypoint_sequence/) | KTH Keypoint Sequence Augmentation + 성능 검증 | 준비됨 |
+| 4 | [`day04_3d_segmentation/`](day04_3d_segmentation/) | 3D Rendering + Segmentation (BlenderProc · YCB-V) | 예정 |
+| 5 | [`day05_keypoint_sequence/`](day05_keypoint_sequence/) | KTH Keypoint Sequence Augmentation + 성능 검증 | 예정 |
 
 ---
 

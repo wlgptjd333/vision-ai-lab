@@ -1,11 +1,11 @@
-# djangotutorial (Django 공식 튜토리얼 polls 따라하기)
+# Django Tutorial
 
-참고 자료 `03 Django 기본 & 데이터베이스 구축` Django1~3을 따라 만든 프로젝트입니다.
+Django 공식 튜토리얼(polls)을 구현하고 `movies` 앱으로 확장했습니다.
 
 | 단계 | 내용 |
 |---|---|
 | 설치 | uv 프로젝트(Python 3.12), Django 6.1.3, django-extensions |
-| Part1 | `polls` 앱, 첫 뷰와 URL 연결 / 실험: `movies` 앱 |
+| Part1 | `polls` 앱, 첫 뷰와 URL 연결 / 확장: `movies` 앱 |
 | Part2 | `Question`·`Choice` 모델, 마이그레이션, admin 등록, 한국어·서울 시간대 |
 | Part3 | index·detail·results·vote 뷰, 템플릿 분리(`base`·`header`·`footer`), `static/polls/*.css` |
 
