@@ -1,0 +1,28 @@
+# K8S-E  2026-12-23 15:41:54
+
+$ k get pods -l app=ai
+NAME                 READY   STATUS    RESTARTS   AGE
+ai-898b95958-7ck58   1/1     Running   0          8m1s
+
+$ k delete pod/ai-898b95958-7ck58 --wait=false
+pod "ai-898b95958-7ck58" deleted from ai-lab namespace
+새 Pod Ready: ai-898b95958-6kgs9 (6.1초)
+
+$ k get pods -l app=ai
+NAME                 READY   STATUS    RESTARTS   AGE
+ai-898b95958-6kgs9   1/1     Running   0          6s
+
+$ python3 scripts/load_test.py --base http://localhost:18000 --count 1 --concurrency 4 --delay-ms 0 --wait-seconds 300
+Accepted HTTP 202: 1/1, submit rate=35.46/s
+{'SUCCESS': 1} unfinished_or_unconfirmed= 0
+ status  | n | wait_avg_s | wait_max_s | infer_ms | total_s 
+---------+---+------------+------------+----------+---------
+ SUCCESS | 1 |       0.01 |       0.01 |    12.35 |    0.04
+(1 row)
+
+Redis 큐: [0, 0, 0] 최대 0
+
+$ k get events --field-selector reason=Killing
+LAST SEEN   TYPE     REASON    OBJECT                   MESSAGE
+23s         Normal   Killing   pod/ai-898b95958-7ck58   Stopping container ai
+# 끝 2026-12-23 15:42:18

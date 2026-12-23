@@ -1,13 +1,47 @@
-# AI Monitoring Lab — 모니터링 수업용 미니 플랫폼
+# AI Monitoring Lab — AI 추론 파이프라인 모니터링
 
-> 배추 프로젝트 11단계(Docker Compose)까지 완성된 상태를 대신하는 독립 실습 프로젝트입니다. 12단계(Prometheus/Grafana)를 시작할 때 이 프로젝트를 사용합니다. 실제 배추 검사 모델이 아니라 공개 이미지 분류 모델입니다.
+검사 요청이 몰리거나 AI가 느려질 때 **어디서 밀리는지 찾고, 관리자가 바로 알게 하는** 미니 플랫폼입니다. 결과가 늦게 나온다는 사실만으로는 대기열, Worker, AI 계산 중 무엇이 원인인지 알 수 없어서 구간마다 시간을 재도록 만들었습니다. 배추 검사 모델이 아니라 공개 이미지 분류 모델(MobileNetV2)을 씁니다.
+
+## 핵심 결과
+
+| 질문 | 측정 결과 | 근거 |
+|---|---|---|
+| AI가 2초 느려지면 어디가 밀리나 | AI 계산은 약 12ms 그대로, 작업 대기가 최고 26.2초·큐 24건. Worker 슬롯 2개가 묶인 것이 원인 | [10번 문서 3장](docs/10_시스템모니터링및최적화보고서.md) |
+| 일부 요청이 실패하면 나머지는 | 30건 중 13건 강제 실패, 나머지는 평소와 비슷한 속도로 처리, 미완료 0건 | [10번 문서 3장](docs/10_시스템모니터링및최적화보고서.md) |
+| 지연을 관리자가 알 수 있나 | 시작 12초 뒤 알림 상태로 바뀌고 Discord로 발생·해제 메시지 수신 | [10번 문서 4장](docs/10_시스템모니터링및최적화보고서.md) |
+| Worker를 늘리면 대기가 줄어드나 | Kubernetes에서 Worker 1 → 2개로 평균 대기 14.16초 → 6.57초 (54% 감소) | [12번 문서 5장](docs/12_서비스배포및운영보고서.md) |
+| AI 서버가 사라지면 | 6.1초 만에 새 Pod가 준비되고 다음 검사 성공 (작업이 없을 때 삭제한 결과) | [12번 문서 5장](docs/12_서비스배포및운영보고서.md) |
+
+아직 안 한 것: AWS EC2, CI/CD. 시연 영상도 아직 없습니다.
+
+![지연 알림이 발생한 구간의 Grafana 그래프](docs/images/monitoring/C-ALERT_grafana.png)
+
+| 영역 | 기술 |
+|---|---|
+| 서비스 | Django·DRF, Celery, Redis, PostgreSQL, FastAPI |
+| AI | MobileNetV2 ONNX, ONNX Runtime (CPU) |
+| 모니터링 | Prometheus, Grafana, Discord 알림 |
+| 실행 환경 | Docker Compose, Kubernetes(Minikube) |
+
+기본 검사 서비스는 예제 코드로 시작했고, 이 저장소에서 추가한 부분은 구간별 지표(M01~M06), Prometheus·Grafana 구성, 부하 실험과 병목 분석, Discord 알림, Kubernetes 설정과 실행 스크립트입니다.
+
+## 상세 문서
+
+| 문서 | 내용 |
+|---|---|
+| [07 공통개발규약](docs/07_공통개발규약.md) | 지표·실험 ID·배포 기록 규칙 |
+| [10 시스템모니터링및최적화보고서](docs/10_시스템모니터링및최적화보고서.md) | 구성, 기준선, 병목, 알림 |
+| [12 서비스배포및운영보고서](docs/12_서비스배포및운영보고서.md) | Docker·Kubernetes 배포, 실험 계획과 결과 |
+
+모델 학습과 장비 연동은 이 프로젝트의 범위가 아니어서 08·09·11번 문서는 없습니다.
 
 ## 1. 무엇이 구현되어 있는가?
 
 - AI 추론 시작 버튼 → DRF 작업 등록(HTTP 202) → Redis → Celery Worker → FastAPI 실제 CPU 추론 → Django ORM → PostgreSQL → JS 폴링.
 - 정상 추론, 인위적 지연, 인위적 503 오류, DB 결과 이력, 요청 발생기, 컨테이너 헬스체크와 job_id 공통 로그.
 - Prometheus·Grafana 수집, `/metrics` 계측(M01~M06), 대시보드, Discord 알림은 이후 추가했습니다: `compose.override.yaml`, `monitoring/prometheus.yml`, `backend/jobs/metrics.py`, `ai/metrics.py`, 대시보드·알림 규칙 `monitoring/grafana/`. 실험과 결과는 [docs/10_시스템모니터링및최적화보고서.md](docs/10_시스템모니터링및최적화보고서.md).
-- 회원가입/JWT, 관리자 페이지, 파일 업로드, Lakehouse, Kubernetes는 이 실습의 목적과 무관하여 제외합니다. 로컬 전용으로 인증도 생략했습니다. 외부 공개/EC2 배포용 코드가 아닙니다.
+- Kubernetes 배포 설정은 `k8s-monitoring/`에 있습니다. 실행 방법은 [10. Kubernetes 실행](#10-kubernetes-실행), 상세는 [docs/12_서비스배포및운영보고서.md](docs/12_서비스배포및운영보고서.md).
+- 회원가입/JWT, 관리자 페이지, 파일 업로드, Lakehouse는 이 실습의 목적과 무관하여 제외합니다. 로컬 전용으로 인증도 생략했습니다. 외부 공개/EC2 배포용 코드가 아닙니다.
 
 ```mermaid
 flowchart LR
@@ -97,7 +131,7 @@ curl http://localhost:8000/api/jobs/실제_UUID/
 docker compose logs -f backend worker ai
 ```
 
-### 강사 사전 통합 테스트 (실제 모델 / Redis / Celery / PostgreSQL)
+### 통합 테스트 (실제 모델 / Redis / Celery / PostgreSQL)
 
 ```bash
 python3 scripts/smoke_test.py
@@ -148,7 +182,7 @@ docker compose stop ai
 docker compose start ai
 ```
 
-실패한 작업은 자동 재시도하지 않습니다. 오류/재시도 관찰을 단순화하기 위한 설계입니다. 강제 종료 시 진행 중인 작업이 RUNNING으로 남을 수 있습니다. 트랜잭셔널 아웃박스, 작업 회수/복구, 인증과 운영 보안은 구현하지 않았습니다. 수업용으로 새 요청을 만들어 비교합니다.
+실패한 작업은 자동 재시도하지 않습니다. 오류/재시도 관찰을 단순화하기 위한 설계입니다. 강제 종료 시 진행 중인 작업이 RUNNING으로 남을 수 있습니다. 트랜잭셔널 아웃박스, 작업 회수/복구, 인증과 운영 보안은 구현하지 않았습니다. 비교할 때는 새 요청을 만듭니다.
 
 ## 6. PostgreSQL 확인
 
@@ -185,7 +219,11 @@ DBeaver 연결: Host `localhost`, Port `5433`, Database `monitoring_lab`, User `
 
 ```text
 ai_monitoring_lab/
-├── compose.yaml                  # 5개 컨테이너 연결
+├── compose.yaml                  # 서비스 5개
+├── compose.override.yaml         # Prometheus·Grafana 추가 (총 7개)
+├── monitoring/                   # 수집 설정, 대시보드·알림 규칙
+├── k8s-monitoring/               # Kubernetes 설정 12개
+├── docs/                         # 규약·보고서·증명 자료
 ├── env.sample                    # cp env.sample .env
 ├── README.md                     # 이 안내서
 ├── ai/
@@ -211,7 +249,7 @@ ai_monitoring_lab/
 │   └── templates/index.html      # HTML/CSS/JS 단일 페이지
 └── scripts/
     ├── smoke_test.py             # 실제 통합 확인
-    └── load_test.py              # 수업용 트래픽 발생
+    └── load_test.py              # 부하 요청 발생
 ```
 
 ### 설치 라이브러리
@@ -262,6 +300,29 @@ docker compose down -v
 | worker unhealthy/PENDING 지속 | `docker compose logs --tail=100 worker`; `docker compose exec worker celery -A config inspect ping` |
 | FAILURE | 화면 error 필드 및 동일 job_id로 worker/ai 로그 확인 |
 
-## 9. 제작 시 검증 범위
+## 9. 검증 범위
 
-코드 및 설정 정적 검증은 `VALIDATION.md`에 기록했습니다. 제작 환경에 Docker 엔진이 없고 Hugging Face 파일 직접 다운로드가 불가능했으므로 실제 5개 서비스 통합 기동, 모델 가중치 로딩 및 PostgreSQL 테스트는 실행하지 못했습니다. 강사 PC에서 3절과 4절의 smoke test를 먼저 실행해야 합니다. 실습용 코드이며 운영 서비스 수준의 장애 복구/보안은 제공하지 않습니다.
+- Docker Compose 7개 서비스 실행, 통합 테스트 통과, Prometheus 수집 대상 5개 UP, Discord 알림 발생·해제까지 확인했습니다 ([10번 문서](docs/10_시스템모니터링및최적화보고서.md)).
+- Kubernetes는 단일 노드 Minikube에서 배포와 복구·확장 실험을 1회씩 확인했습니다. ([12번 문서](docs/12_서비스배포및운영보고서.md)).
+- 로컬 실행용 코드입니다. 인증, 작업 자동 재시도, 외부 공개용 보안은 없습니다.
+
+## 10. Kubernetes 실행
+
+Docker Desktop, minikube, 여유 RAM 8GiB가 필요합니다. Compose 서비스는 `docker compose stop`으로 먼저 정지합니다.
+
+```bash
+./scripts/deploy_k8s.sh                 # 최초 1회: 클러스터 생성, 이미지 전달, 순서대로 배포
+./scripts/start_k8s.sh                  # 켜기 + 포트포워딩 (재부팅 뒤에도 이 명령)
+python3 scripts/setup_grafana_k8s.py    # 최초 1회: 데이터 소스·대시보드·Discord 알림 등록
+python3 scripts/smoke_test.py --base http://localhost:18000 --ai http://localhost:18001
+./scripts/stop_k8s.sh                   # 끄기 (데이터 유지)
+```
+
+| 서비스 | 주소 |
+|---|---|
+| Django | http://localhost:18000 |
+| FastAPI | http://localhost:18001/docs |
+| Prometheus | http://localhost:19090/targets |
+| Grafana | http://localhost:13000 (admin / `01-config.yaml`의 초기 비밀번호) |
+
+Kubernetes의 DB·Grafana는 Compose와 별개의 새 저장공간을 씁니다. `11-hpa.yaml`은 HPA 실험 때만 적용합니다.
