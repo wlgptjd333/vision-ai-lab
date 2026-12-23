@@ -59,7 +59,7 @@ def parse_video_name(path: Path) -> dict[str, str]:
 
     if match is None:
         raise ValueError(
-            f"수업용 파일명 형식이 아닙니다: {path.name}"
+            f"정해진 파일명 형식이 아닙니다: {path.name}"
         )
 
     return match.groupdict()

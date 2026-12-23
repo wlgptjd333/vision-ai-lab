@@ -1,14 +1,14 @@
 # 동기 vs 비동기 처리 결과·속도 비교
 
-> 교재: `FastAPI_HuggingFace/Vision/02_FastAPI_ResNet18_Redis_Celery_동기비동기.md` 13절 비교 규칙
-> 측정 스크립트: `tools/bench_sync_async.py` (교재 외 추가) · 원자료: `reports/sync_async_requests.csv`, `reports/sync_async_summary.json`, `reports/async_job_timing.csv`
+> 참고 자료: `FastAPI_HuggingFace/Vision/02_FastAPI_ResNet18_Redis_Celery_동기비동기.md` 13절 비교 규칙
+> 측정 스크립트: `tools/bench_sync_async.py` (참고 자료 외 추가) · 원자료: `reports/sync_async_requests.csv`, `reports/sync_async_summary.json`, `reports/async_job_timing.csv`
 
 ## 측정 조건
 
 | 항목 | 값 |
 |---|---|
 | 모델 | `microsoft/resnet-18` 원본 (ImageNet 1,000종, Fine-tuning 전) |
-| 추론 장치 | CPU (`hf_model.py`의 `device=-1`, 교재 그대로) |
+| 추론 장치 | CPU (`hf_model.py`의 `device=-1`, 참고 자료 그대로) |
 | 이미지 | 콩잎 Test 사진 10장 (3클래스를 번갈아 선택, 500×500 JPG) |
 | 워밍업 | 서버·워커 각각 1회 요청 후 측정 (측정에서 제외) |
 | 반복 | 같은 10장을 캐시 MISS 1회 → 캐시 HIT 1회, 동기·비동기 각각 |
@@ -34,7 +34,7 @@
 
 읽는 법:
 
-- **비동기의 HTTP 응답(7.5)은 "접수"까지의 시간이다.** 동기의 22.8은 "결과"까지의 시간이다. 둘을 나눠서 "비동기가 3배 빠르다"고 말하면 안 된다 (교재 13절)
+- **비동기의 HTTP 응답(7.5)은 "접수"까지의 시간이다.** 동기의 22.8은 "결과"까지의 시간이다. 둘을 나눠서 "비동기가 3배 빠르다"고 말하면 안 된다 (참고 자료 13절)
 - 비동기로 결과를 받기까지는 63ms로 **동기보다 오래 걸렸다.** 파일 저장, DB 기록, Redis 큐, Worker, 다시 DB 조회 단계가 더 있기 때문이다
 - 스크립트의 63ms는 0.05초마다 확인한 값이라 **확인 간격만큼 늦게 잡힌다.** DB에 남은 접수→완료 시간(30.4ms)이 실제 처리 시간에 더 가깝다. 브라우저 화면(1초 간격)에서는 결과가 약 1초 뒤에 보인다
 - 모델 추론 시간은 두 방식이 비슷했다(17.5 vs 19.5). **처리 방식이 AI 추론을 빠르게 하지는 않는다**
@@ -68,7 +68,7 @@
 ## 한계
 
 - 원본 모델, CPU 추론으로 측정했다. Fine-tuning 모델이나 GPU, 더 큰 모델이면 숫자가 달라진다
-- 10장 1회씩만 측정했다. 교재 권장(5~10회 반복)에 맞추려면 묶음을 반복해야 한다
+- 10장 1회씩만 측정했다. 참고 자료 권장(5~10회 반복)에 맞추려면 묶음을 반복해야 한다
 - 비동기 "결과 받기까지"는 상태 확인 간격의 영향을 받는다
 - Worker 수를 늘린 비교(`--concurrency` 증가)는 하지 않았다
 - 이 숫자는 이 PC 한 대 기준이다

@@ -1,6 +1,6 @@
-# 교과 11 · 3일차 실습 결과
+# subject11 · 3단계 실험 결과
 
-## 본 실습 (`main`)
+## 본 단계 (`main`)
 
 - 원본: 배경 JPG **20장**, 투명 객체 PNG **15장** (`drill`·`fire_extinguisher`·`wet_floor_sign`, 각 5장). 입력 검사 `READY`
 - 한 장 합성: `bg_001.jpg` + `drill_001.png` (Scale 0.18, Rotation 10°, 중앙) → Pixel BBox `[692, 284, 927, 796]`, YOLO `0 0.499691 0.500000 0.145062 0.474074` (노트와 같은 값)

@@ -36,7 +36,7 @@ from sklearn.metrics import (
 # TEST_PATH:
 # 34번 코드에서 만든 Test Sequence CSV입니다.
 #
-# 기본 수업에서는 S03의 6개 Action Clip이 들어 있습니다.
+# 기본 설정에서는 S03의 6개 Action Clip이 들어 있습니다.
 # S03은 학습과 Validation에 사용하지 않은 사람입니다.
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,7 +168,7 @@ def main() -> None:
     # load_feature_columns()를 호출하여
     # 학습 당시의 Feature 컬럼 목록도 가져옵니다.
     #
-    # 기본 수업:
+    # 기본 설정:
     # S03의 6개 Clip
     # Clip당 1,140개 Sequence Feature
 
@@ -273,7 +273,7 @@ def main() -> None:
     # predict_proba():
     # 각 Clip의 Action Class별 예측확률을 반환합니다.
     #
-    # 기본 수업:
+    # 기본 설정:
     # 6개 Clip × 6개 Class = (6, 6)
     #
     # 반환 배열의 Class 순서는 model.classes_와 같습니다.
@@ -437,7 +437,7 @@ def main() -> None:
     # 개별 영상 식별자
     #
     # subject:
-    # 촬영한 사람, 기본 수업에서는 S03
+    # 촬영한 사람, 기본 설정에서는 S03
     #
     # true_label:
     # 실제 Action

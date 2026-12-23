@@ -35,7 +35,7 @@
 
 모델 학습과 장비 연동은 이 프로젝트의 범위가 아니어서 08·09·11번 문서는 없습니다.
 
-## 1. 무엇이 구현되어 있는가?
+## 1. 구현 범위
 
 - AI 추론 시작 버튼 → DRF 작업 등록(HTTP 202) → Redis → Celery Worker → FastAPI 실제 CPU 추론 → Django ORM → PostgreSQL → JS 폴링.
 - 정상 추론, 인위적 지연, 인위적 503 오류, DB 결과 이력, 요청 발생기, 컨테이너 헬스체크와 job_id 공통 로그.
@@ -104,7 +104,7 @@ docker compose ps
 
 | 확인 대상 | 주소 |
 |---|---|
-| 실습 화면 | http://localhost:8000/ |
+| 실험 화면 | http://localhost:8000/ |
 | DRF 최근 20건 JSON | http://localhost:8000/api/jobs/ |
 | Django + DB + Redis 상태 | http://localhost:8000/health/ |
 | FastAPI Swagger | http://localhost:8001/docs |
@@ -176,7 +176,7 @@ docker compose stop worker
 # 재개: 대기 중 메시지를 소비
 docker compose start worker
 
-# AI 서버 정지: Worker가 추론 호출에 실패 (새 요청으로 실습)
+# AI 서버 정지: Worker가 추론 호출에 실패 (새 요청으로 실험)
 docker compose stop ai
 # 복구: health가 돌아온 후 새 요청
 docker compose start ai
@@ -303,7 +303,7 @@ docker compose down -v
 ## 9. 검증 범위
 
 - Docker Compose 7개 서비스 실행, 통합 테스트 통과, Prometheus 수집 대상 5개 UP, Discord 알림 발생·해제까지 확인했습니다 ([10번 문서](docs/10_시스템모니터링및최적화보고서.md)).
-- Kubernetes는 단일 노드 Minikube에서 배포와 복구·확장 실험을 1회씩 확인했습니다. ([12번 문서](docs/12_서비스배포및운영보고서.md)).
+- Kubernetes는 단일 노드 Minikube에서 배포와 복구·확장 실험을 1회씩 확인했습니다 ([12번 문서](docs/12_서비스배포및운영보고서.md)).
 - 로컬 실행용 코드입니다. 인증, 작업 자동 재시도, 외부 공개용 보안은 없습니다.
 
 ## 10. Kubernetes 실행

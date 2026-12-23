@@ -81,7 +81,7 @@ CONFIG_PATH = (
 
 
 # ==================================================
-# ⑤ Static 비교용 5일차 Train·Validation 경로 지정
+# ⑤ Static 비교용 5단계 Train·Validation 경로 지정
 # ==================================================
 # TRAIN_SPLIT:
 # S01의 승인 Clip 6개가 기록된 Manifest입니다.
@@ -112,7 +112,7 @@ VAL_SPLIT = (
 
 
 # ==================================================
-# ⑥ Sequence 비교용 6일차 Train·Validation 경로 지정
+# ⑥ Sequence 비교용 6단계 Train·Validation 경로 지정
 # ==================================================
 # 34번 코드에서 생성한 Sequence Dataset을 사용합니다.
 #
@@ -257,7 +257,7 @@ def make_model(
 # ==================================================
 # ⑪ Static Dataset 생성 함수와 Split Manifest 읽기
 # ==================================================
-# build_static_dataset()은 5일차 Split CSV를 입력받습니다.
+# build_static_dataset()은 5단계 Split CSV를 입력받습니다.
 #
 # 해당 Manifest에는 각 Clip의 ID, Action 정답,
 # Keypoint CSV 경로 등이 기록되어 있습니다.
@@ -390,7 +390,7 @@ def build_static_dataset(
     # np.asarray(y):
     # Action 정답 목록을 NumPy 배열로 바꿉니다.
     #
-    # 기본 수업:
+    # 기본 설정:
     # X.shape = (6, 38)
     # y의 길이 = 6
     #
@@ -440,7 +440,7 @@ def sequence_xy(
     # to_numpy(dtype=float):
     # 모델 입력용 숫자 배열로 바꿉니다.
     #
-    # 기본 수업:
+    # 기본 설정:
     # X.shape = (6,1140)
     # y의 길이 = 6
     #
@@ -566,7 +566,7 @@ def main() -> None:
     # ==============================================
     # ㉓ 실험 A: Static Train·Validation 데이터 생성
     # ==============================================
-    # 5일차 Split Manifest를 읽습니다.
+    # 5단계 Split Manifest를 읽습니다.
     #
     # S01의 각 Clip에서 가운데 유효 Frame 하나를 선택합니다.
     #

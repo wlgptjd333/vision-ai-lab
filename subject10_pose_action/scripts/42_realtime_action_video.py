@@ -6,7 +6,7 @@ from __future__ import annotations
 # argparse는 터미널 옵션을 읽고 csv·json은 결과 기록과 설정을 처리합니다.
 # re는 MP4 파일명에서 Action ID를 찾아냅니다.
 # time는 처리 시간을 측정하고 OpenCV는 영상 입출력을 담당합니다.
-# joblib은 6일차 분류 모델, YOLO는 사람 Pose 모델을 불러옵니다.
+# joblib은 6단계 분류 모델, YOLO는 사람 Pose 모델을 불러옵니다.
 import argparse
 import csv
 import json
@@ -62,7 +62,7 @@ from src.realtime_utils import (
 
 
 # ===================================================
-# ⑤ 7일차 설정 및 6일차 모델 파일 경로 지정
+# ⑤ 7단계 설정 및 6단계 모델 파일 경로 지정
 # ===================================================
 # day07_realtime.json은 Window·Confidence·안정화 설정입니다.
 # rf_training_info.json에는 모델 학습 시 Sequence Step 수가 기록됩니다.
@@ -238,7 +238,7 @@ def main() -> None:
         )
 
     # ===================================================
-    # ⑭ 프로젝트·7일차·학습 정보 설정 읽기
+    # ⑭ 프로젝트·7단계·학습 정보 설정 읽기
     # ===================================================
     # src.common.load_config()로 프로젝트 설정을 읽습니다.
     # day07_realtime.json과 rf_training_info.json도 읽습니다.
@@ -256,9 +256,9 @@ def main() -> None:
     # ===================================================
     # ⑮ 학습 Sequence 길이와 시간 Window 결정
     # ===================================================
-    # sequence_steps는 6일차 모델의 학습 정보에서 가져옵니다.
+    # sequence_steps는 6단계 모델의 학습 정보에서 가져옵니다.
     # --window-seconds를 입력했다면 그 값을 우선 사용하고,
-    # 아니면 7일차 JSON의 window_seconds를 사용합니다.
+    # 아니면 7단계 JSON의 window_seconds를 사용합니다.
     # Window 길이와 30-Step Resampling은 서로 다른 개념입니다.
     sequence_steps = int(
         training_info[
@@ -283,7 +283,7 @@ def main() -> None:
     # ⑯ Confidence와 안정화 버퍼 크기 결정
     # ===================================================
     # 선택 옵션 --confidence와 --stabilization-buffer를 확인합니다.
-    # 직접 지정하지 않았다면 7일차 JSON 기본값을 사용합니다.
+    # 직접 지정하지 않았다면 7단계 JSON 기본값을 사용합니다.
     # 두 값은 예측 수용 기준과 결과의 흔들림에 영향을 줍니다.
     confidence_threshold = (
         float(
@@ -370,7 +370,7 @@ def main() -> None:
     # ⑲ 실행 장치와 학습 모델·Pose 모델 준비
     # ===================================================
     # 프로젝트 설정의 device에 맞춰 CPU/GPU를 정합니다.
-    # joblib.load()로 6일차 Random Forest를 불러옵니다.
+    # joblib.load()로 6단계 Random Forest를 불러옵니다.
     # YOLO()로 Pose 모델을 불러옵니다.
     # Pose 추출과 Action 분류는 서로 다른 모델이 담당합니다.
     device = resolve_device(

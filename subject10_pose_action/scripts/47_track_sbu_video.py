@@ -1,5 +1,5 @@
 # =====================================================
-# ① 실습에 필요한 라이브러리 준비
+# ① 실험에 필요한 라이브러리 준비
 # =====================================================
 # argparse는 실행 옵션을 받습니다. csv는 추적 로그를 저장하고, sys와 Path는 경로를 관리합니다.
 # OpenCV는 영상 입출력과 글자 표시, NumPy는 Keypoint 신뢰도의 평균 계산에 사용합니다.
@@ -110,7 +110,7 @@ def main() -> None:
     # ⑨ 입력 MP4의 경로 확인과 존재 검사
     # =====================================================
     # 입력 경로가 상대경로라면 ROOT를 앞에 붙입니다.
-    # 파일이 없으면 FileNotFoundError를 발생시켜 실습을 중단합니다.
+    # 파일이 없으면 FileNotFoundError를 발생시켜 실험을 중단합니다.
 
     source = Path(args.source)
 
@@ -148,7 +148,7 @@ def main() -> None:
     # =====================================================
     # 프로젝트 공통 설정에서 device와 pose_model을 읽습니다.
     # resolve_device()로 실행 장치를 확정하고 YOLO Pose 모델을 메모리에 불러옵니다.
-    # 이 스크립트는 6일차 Random Forest Action 모델을 사용하지 않습니다.
+    # 이 스크립트는 6단계 Random Forest Action 모델을 사용하지 않습니다.
 
     config = load_config()
     device = resolve_device(config["device"])

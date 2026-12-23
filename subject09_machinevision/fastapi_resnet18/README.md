@@ -1,6 +1,6 @@
 # fastapi_resnet18 — ResNet-18 이미지 분류 + FastAPI + Redis + Celery
 
-교재 `FastAPI_HuggingFace/Vision` 01·02 실습.
+참고 자료 `FastAPI_HuggingFace/Vision` 01·02 실험.
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
@@ -11,7 +11,7 @@
 ## 산출물
 
 - [동기 vs 비동기 비교](reports/sync_async_comparison.md)
-- 측정 스크립트: `tools/bench_sync_async.py` (교재 외 추가)
+- 측정 스크립트: `tools/bench_sync_async.py` (참고 자료 외 추가)
 
 ## 실행
 
@@ -40,4 +40,4 @@ cd ~/fastapi_resnet18 && source .venv/bin/activate && python -m tools.bench_sync
 
 ## 환경
 
-WSL2 Ubuntu, Python 3.11 (uv), torch 2.15.0+cu132, transformers 4.57.6. 교재대로 추론은 CPU(`device=-1`).
+WSL2 Ubuntu, Python 3.11 (uv), torch 2.15.0+cu132, transformers 4.57.6. 참고 자료대로 추론은 CPU(`device=-1`).

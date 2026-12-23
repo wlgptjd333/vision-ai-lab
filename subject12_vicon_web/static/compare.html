@@ -46,8 +46,8 @@
 </head>
 <body>
   <div id="toolbar">
-    <a href="/">← 1일차</a>
-    <strong>따라하기 비교 (2일차)</strong>
+    <a href="/">← 1단계</a>
+    <strong>따라하기 비교 (2단계)</strong>
     <select id="action"></select>
     <button id="camera">카메라 켜기</button>
     <button id="record" class="primary" disabled>따라하기 녹화</button>
@@ -254,7 +254,7 @@
     // ----------------------------------
     const actions = (await (await fetch("/api/actions")).json()).filter(a => a.has_json);
     if (!actions.length) {
-      status.innerHTML = '추출된 JSON이 없습니다. <a href="/">1일차 화면</a>에서 「전체 추출」을 먼저 하세요.';
+      status.innerHTML = '추출된 JSON이 없습니다. <a href="/">1단계 화면</a>에서 「전체 추출」을 먼저 하세요.';
     } else {
       $("action").innerHTML = actions.map(a => `<option value="${a.name}">${a.name}</option>`).join("");
       $("action").onchange = e => selectAction(e.target.value);

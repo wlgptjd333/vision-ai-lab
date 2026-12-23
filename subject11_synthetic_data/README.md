@@ -1,17 +1,16 @@
-# Subject 11 - Synthetic Data
+# Synthetic Data
 
-교과 11 합성데이터 생성·보강 실습 프로젝트입니다.
-5일 동안 서로 다른 합성·보강 방법을 다루고, 모든 일차가 루트의 `.venv` 하나를 같이 씁니다.
+적은 데이터를 늘리는 합성 · 보강 방법 5가지를 비교합니다. 모든 단계가 루트의 `.venv` 하나를 같이 씁니다.
 
-> 이어서 작업할 때 필요한 것(현재 진도, 매번 입력하는 명령어, 수업 노트와 다른 점)은 [HANDOFF.md](HANDOFF.md)에 있습니다.
+> 이어서 작업할 때 필요한 것(현재 진도, 매번 입력하는 명령어)은 [HANDOFF.md](HANDOFF.md)에 있습니다.
 
-| 일차 | 폴더 | 내용 | 상태 |
+| 단계 | 폴더 | 내용 | 상태 |
 |---|---|---|---|
 | 1 | [`day01_image_aug_vae/`](day01_image_aug_vae/) | 이미지 Augmentation · Metadata · VAE | 완료 |
 | 2 | [`day02_generative_models/`](day02_generative_models/) | DCGAN · WGAN-GP · Diffusion 비교, Domain Gap 검수 | 완료 |
 | 3 | [`day03_detection_cutpaste/`](day03_detection_cutpaste/) | Cut-Paste + YOLO BBox 자동 생성 | 완료 |
-| 4 | [`day04_3d_segmentation/`](day04_3d_segmentation/) | 3D Rendering + Segmentation (BlenderProc · YCB-V) | 준비됨 |
-| 5 | [`day05_keypoint_sequence/`](day05_keypoint_sequence/) | KTH Keypoint Sequence Augmentation + 성능 검증 | 준비됨 |
+| 4 | [`day04_3d_segmentation/`](day04_3d_segmentation/) | 3D Rendering + Segmentation (BlenderProc · YCB-V) | 예정 |
+| 5 | [`day05_keypoint_sequence/`](day05_keypoint_sequence/) | KTH Keypoint Sequence Augmentation + 성능 검증 | 예정 |
 
 ---
 
@@ -23,11 +22,11 @@ uv sync                       # 처음 한 번 (pyproject.toml + uv.lock 대로 
 source .venv/bin/activate     # 터미널마다
 ```
 
-Python 3.12, PyTorch CUDA (RTX 3060) 환경입니다. 일차별로 추가로 입력할 명령어는 [HANDOFF.md 2장](HANDOFF.md#2-매번-입력하는-명령어)에 있습니다.
+Python 3.12, PyTorch CUDA (RTX 3060) 환경입니다. 단계별로 추가로 입력할 명령어는 [HANDOFF.md 2장](HANDOFF.md#2-매번-입력하는-명령어)에 있습니다.
 
 ## 데이터 (Git에 올리지 않음)
 
-수업 자료에서 아래 위치로 복사합니다. 1일차는 하위 폴더 없이 이미지만 넣습니다.
+참고 자료에서 아래 위치로 복사합니다. 1단계는 하위 폴더 없이 이미지만 넣습니다.
 
 | 위치 | 넣을 파일 |
 |---|---|
@@ -35,11 +34,11 @@ Python 3.12, PyTorch CUDA (RTX 3060) 환경입니다. 일차별로 추가로 입
 | `day01_image_aug_vae/data/apple/source_test/` | `1일차 데이터/class/Test/Apple Red 1/` 이미지 164장 |
 | `day01_image_aug_vae/data/banana/source_train/` | `1일차 데이터/mini_Challenge/Trainning/Banana 1/` 이미지 490장 |
 | `day01_image_aug_vae/data/banana/source_test/` | `1일차 데이터/mini_Challenge/Test/Banana 1/` 이미지 166장 |
-| `day02_generative_models/` | 없음 (1일차 `data/*/split/train` 사용) |
+| `day02_generative_models/` | 없음 (1단계 `data/*/split/train` 사용) |
 | `day03_detection_cutpaste/data/day03_student_data/` | `3일차 데이터/day03_student_data/` 폴더 전체 |
 | `day04_3d_segmentation/data/day04_student_data/` | `4일차 데이터/day04_student_data/` 폴더 전체 |
 | `day05_keypoint_sequence/data/day05_student_data/` | `5일차 데이터/day05_student_data/` 폴더 전체 |
-| `day05_keypoint_sequence/models/yolo11n-pose.pt` | 교과 10 프로젝트의 `yolo11n-pose.pt` |
+| `day05_keypoint_sequence/models/yolo11n-pose.pt` | subject10 프로젝트의 `yolo11n-pose.pt` |
 
 ---
 
@@ -78,7 +77,7 @@ python scripts/07_check_leakage.py --dataset apple
 
 ## Day 02 - DCGAN · WGAN-GP · Diffusion
 
-1일차 Train을 그대로 사용합니다. Diffusion은 학습하지 않고 사전학습 SD-Turbo에 Prompt · Seed를 넣어 생성합니다.
+1단계 Train을 그대로 사용합니다. Diffusion은 학습하지 않고 사전학습 SD-Turbo에 Prompt · Seed를 넣어 생성합니다.
 
 `day02_generative_models/`에서 실행합니다.
 
@@ -132,11 +131,11 @@ BBox는 모두 정확하지만 대부분 객체가 공중에 떠 있어 거절�
 
 ## Day 04 ~ 05
 
-데이터 배치와 환경 준비, 데이터 확인 스크립트(`scripts/00_check_dayNN.py`)까지 되어 있습니다. 실습 코드는 수업 때 추가합니다.
+데이터 배치와 환경 준비, 데이터 확인 스크립트(`scripts/00_check_dayNN.py`)까지 되어 있습니다. 실험 코드는 이후 추가합니다.
 
 ---
 
-## 폴더 구조 (일차 공통)
+## 폴더 구조 (단계 공통)
 
 ```text
 dayNN_xxx/
