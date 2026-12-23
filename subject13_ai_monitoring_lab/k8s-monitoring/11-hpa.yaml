@@ -1,0 +1,25 @@
+# (심화) CPU 사용률에 따라 AI Pod 를 1~2개로 자동 조절한다.
+# Metrics Server 를 켠 뒤 HPA 실험에서만 적용하고, 끝나면 삭제한다.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ai
+  namespace: ai-lab
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ai
+  minReplicas: 1
+  maxReplicas: 2
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          # 05-ai.yaml 의 CPU request(100m) 대비 평균 50% = 약 50m
+          averageUtilization: 50
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60

@@ -1,0 +1,9 @@
+# K8S-C 2026-12-23 15:50:02
+15:50:02 시작 전 상태 inactive health ok 큐 0.0 지연 0.0
+이전 전송 0001-01-01T00:00:00.000Z
+15:50:02 +0초 알림 상태 inactive 평균 추가 지연 0.0 큐 0
+15:50:11 +9초 알림 상태 firing 평균 추가 지연 1.862 큐 22.0
+15:50:18 +15초 Discord 전송 1 회째 오류 True
+15:50:36 Accepted HTTP 202: 30/30, submit rate=87.91/s
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+Discord 전송 실패: 404 Not Found (등록한 Webhook 주소 오류). 주소를 고친 뒤 다시 실행한다.

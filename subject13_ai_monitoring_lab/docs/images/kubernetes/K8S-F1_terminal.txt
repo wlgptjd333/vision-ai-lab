@@ -1,0 +1,52 @@
+# K8S-F1  2026-12-23 15:51:13
+
+$ k get deployments worker ai
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+worker   1/1     1            1           17m
+ai       1/1     1            1           17m
+== 기준: Worker 1개
+
+$ python3 scripts/load_test.py --base http://localhost:18000 --count 30 --concurrency 4 --delay-ms 2000 --wait-seconds 300
+Accepted HTTP 202: 30/30, submit rate=94.20/s
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+ status  | n  | wait_avg_s | wait_max_s | infer_ms | total_s 
+---------+----+------------+------------+----------+---------
+ SUCCESS | 30 |      14.16 |      28.28 |    14.50 |   30.58
+(1 row)
+
+Redis 큐: [0, 24, 24, 14, 14, 4, 4, 0, 0, 0] 최대 24
+
+$ k scale deployment/worker --replicas=2
+deployment.apps/worker scaled
+Waiting for deployment "worker" rollout to finish: 1 of 2 updated replicas are available...
+deployment "worker" successfully rolled out
+
+$ k get deployments worker ai
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+worker   2/2     2            2           18m
+ai       1/1     1            1           19m
+ai 10.244.0.11:8001 up
+backend backend:8000 up
+pipeline backend:8000 up
+prometheus localhost:9090 up
+worker 10.244.0.8:9101 up
+worker 10.244.0.17:9101 up
+Target 6 / UP 6
+== 변경: Worker 2개
+
+$ python3 scripts/load_test.py --base http://localhost:18000 --count 30 --concurrency 4 --delay-ms 2000 --wait-seconds 300
+Accepted HTTP 202: 30/30, submit rate=104.89/s
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+ status  | n  | wait_avg_s | wait_max_s | infer_ms | total_s 
+---------+----+------------+------------+----------+---------
+ SUCCESS | 30 |       6.57 |      14.04 |    13.82 |   16.31
+(1 row)
+
+Redis 큐: [0, 0, 0, 6, 6, 0, 0] 최대 6
+Pod별 처리
+pod/worker-dc68444c8-7jfrz 15
+pod/worker-dc68444c8-nptql 15
+
+$ k scale deployment/worker --replicas=1
+deployment.apps/worker scaled
+# 끝 2026-12-23 15:53:48
