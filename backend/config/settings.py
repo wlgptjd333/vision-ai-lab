@@ -20,9 +20,14 @@ CELERY_BROKER_URL = os.environ["CELERY_BROKER_URL"]
 CELERY_TASK_IGNORE_RESULT = True  # 작업 상태의 원본은 PostgreSQL
 CELERY_TASK_DEFAULT_QUEUE = "celery"
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+# 작업을 받을 때가 아니라 끝낸 뒤에 확인한다. Worker 가 도중에 죽으면 Redis 에 남아 다시 전달된다.
+CELERY_TASK_ACKS_LATE = True
+CELERY_TASK_REJECT_ON_WORKER_LOST = True
 CELERY_TASK_PUBLISH_RETRY = False
 CELERY_BROKER_CONNECTION_TIMEOUT = 3
-CELERY_BROKER_TRANSPORT_OPTIONS = {"socket_connect_timeout": 3, "socket_timeout": 3, "retry_on_timeout": False}
+# visibility_timeout: 이 시간(초) 안에 확인되지 않은 작업을 다시 전달한다.
+# 작업 하나의 최대 시간(AI 재시도 30초 + 마지막 연결 3초 + 응답 20초 = 53초)보다 길어야 처리 중인 작업이 중복되지 않는다.
+CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 90, "socket_connect_timeout": 3, "socket_timeout": 3, "retry_on_timeout": False}
 AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://ai:8001")
 AI_TIMEOUT_SECONDS = float(os.getenv("AI_TIMEOUT_SECONDS", "20"))
 # AI 서버에 연결되지 않을 때 다시 시도하는 시간과 간격(초). AI Pod 복구에 6~7초가 걸려 여유를 두었다.

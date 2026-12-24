@@ -5,7 +5,7 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from rest_framework.test import APIClient
 from .models import InferenceJob
 from .services import predict
-from .tasks import run_inference
+from .tasks import MAX_ATTEMPTS, run_inference
 
 class JobTests(TestCase):
     def setUp(self):
@@ -48,6 +48,44 @@ class JobTests(TestCase):
         job.refresh_from_db()
         self.assertEqual(job.status, "FAILURE")
         self.assertIsNone(job.confidence)
+
+    @patch("jobs.tasks.predict", return_value={"label":"rocket", "confidence":0.9, "inference_ms":5.0,"ai_total_ms":5.1})
+    def test_lost_job_is_taken_over_only_when_redelivered(self, predict):
+        job = InferenceJob.objects.create(sample="rocket", status="RUNNING", attempts=1)
+        run_inference.apply(args=[str(job.id)])
+        predict.assert_not_called()
+        self.redeliver(job)
+        job.refresh_from_db()
+        self.assertEqual((job.status, job.attempts), ("SUCCESS", 2))
+        self.redeliver(job)
+        predict.assert_called_once()
+
+    @patch("jobs.tasks.predict")
+    def test_repeatedly_lost_job_is_stopped(self, predict):
+        job = InferenceJob.objects.create(sample="rocket", status="RUNNING", attempts=MAX_ATTEMPTS)
+        self.redeliver(job)
+        job.refresh_from_db()
+        self.assertEqual(job.status, "FAILURE")
+        predict.assert_not_called()
+
+    def test_old_worker_cannot_overwrite_new_result(self):
+        job = InferenceJob.objects.create(sample="rocket")
+
+        def taken_over(_):
+            InferenceJob.objects.filter(pk=job.id).update(status="SUCCESS", label="new", attempts=2)
+            return {"label": "old", "confidence": 0.1, "inference_ms": 1.0, "ai_total_ms": 1.0}
+
+        with patch("jobs.tasks.predict", side_effect=taken_over):
+            run_inference.apply(args=[str(job.id)])
+        job.refresh_from_db()
+        self.assertEqual(job.label, "new")
+
+    def redeliver(self, job):
+        run_inference.push_request(delivery_info={"redelivered": True})
+        try:
+            run_inference.run(str(job.id))
+        finally:
+            run_inference.pop_request()
 
 
 @override_settings(AI_RETRY_SECONDS=10, AI_RETRY_INTERVAL=2)

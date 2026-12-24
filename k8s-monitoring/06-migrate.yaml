@@ -11,7 +11,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: migrate
-          image: ai-monitoring-lab-backend:1.1
+          image: ai-monitoring-lab-backend:1.2
           imagePullPolicy: Never
           envFrom:
             - configMapRef:
