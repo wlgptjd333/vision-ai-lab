@@ -25,4 +25,7 @@ CELERY_BROKER_CONNECTION_TIMEOUT = 3
 CELERY_BROKER_TRANSPORT_OPTIONS = {"socket_connect_timeout": 3, "socket_timeout": 3, "retry_on_timeout": False}
 AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://ai:8001")
 AI_TIMEOUT_SECONDS = float(os.getenv("AI_TIMEOUT_SECONDS", "20"))
+# AI 서버에 연결되지 않을 때 다시 시도하는 시간과 간격(초). AI Pod 복구에 6~7초가 걸려 여유를 두었다.
+AI_RETRY_SECONDS = 30
+AI_RETRY_INTERVAL = 2
 LOGGING = {"version": 1, "disable_existing_loggers": False, "handlers": {"console": {"class": "logging.StreamHandler"}}, "root": {"handlers": ["console"], "level": "INFO"}}

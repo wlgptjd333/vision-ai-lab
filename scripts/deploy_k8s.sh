@@ -19,7 +19,7 @@ if [ -n "$(docker compose ps -q --status running)" ]; then
 fi
 
 echo "== 1. 이미지 확인 =="
-for image in ai-monitoring-lab-ai:latest ai-monitoring-lab-backend:1.0; do
+for image in ai-monitoring-lab-ai:latest ai-monitoring-lab-backend:1.1; do
   docker image inspect "$image" > /dev/null 2>&1 || { echo "$image 이미지가 없습니다. 'docker compose build' 를 먼저 실행하세요."; exit 1; }
 done
 docker tag ai-monitoring-lab-ai:latest ai-monitoring-lab-ai:k8s-monitoring
@@ -29,7 +29,7 @@ minikube start -p "$PROFILE" --driver=docker --container-runtime=containerd --cp
 
 echo "== 3. 이미지 전달 =="
 minikube -p "$PROFILE" image load --daemon ai-monitoring-lab-ai:k8s-monitoring
-minikube -p "$PROFILE" image load --daemon ai-monitoring-lab-backend:1.0
+minikube -p "$PROFILE" image load --daemon ai-monitoring-lab-backend:1.1
 
 echo "== YAML 검사 (실제로 만들지 않음) =="
 for f in k8s-monitoring/*.yaml; do
@@ -53,6 +53,8 @@ k apply -f k8s-monitoring/05-ai.yaml
 rollout ai 900s
 
 echo "== 7. DB 테이블 생성 =="
+# 완료된 Job은 이미지를 바꿀 수 없어 지우고 다시 만든다. DB 데이터는 그대로다.
+k -n ai-lab delete job migrate --ignore-not-found
 k apply -f k8s-monitoring/06-migrate.yaml
 k -n ai-lab wait --for=condition=complete job/migrate --timeout=300s
 
