@@ -1,0 +1,44 @@
+# K8S-E4R 작업 회수 적용 전후 (전의 첫 측정은 K8S-E4_terminal.txt)
+
+######## K8S-E4 전 1회 | 시작 2026-12-24 12:47:30+09:00 | ai-monitoring-lab-backend:1.1
+종료 12:47:35
+{'SUCCESS': 26} unfinished_or_unconfirmed= 4
+DB 상태|건수: PENDING|2 RUNNING|2 SUCCESS|26
+종료 후 마지막 완료까지: 10.3초
+컨테이너 재시작 누적: 1 / 큐 0 / 미확인 4
+######## K8S-E4 전 2회 | 시작 2026-12-24 12:47:58+09:00 | ai-monitoring-lab-backend:1.1
+종료 12:48:02
+{'SUCCESS': 24} unfinished_or_unconfirmed= 6
+DB 상태|건수: PENDING|2 RUNNING|2 SUCCESS|26
+종료 후 마지막 완료까지: 20.5초
+컨테이너 재시작 누적: 2 / 큐 0 / 미확인 6
+
+######## K8S-E4 후 (자식 프로세스 1개만 종료) | 시작 2026-12-24 12:49:10+09:00 | ai-monitoring-lab-backend:1.2
+종료한 자식 PID 44484
+종료 12:49:14
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB 상태|건수: SUCCESS|30
+종료 후 마지막 완료까지: 9.4초
+컨테이너 재시작 누적: 0 / 큐 0 / 미확인 4
+이어받은 작업(attempts별 건수): 1|SUCCESS|29 2|SUCCESS|1
+######## K8S-E4 후 1회 | 시작 2026-12-24 12:49:26+09:00 | ai-monitoring-lab-backend:1.2
+종료 12:49:30
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB 상태|건수: SUCCESS|30
+종료 후 마지막 완료까지: 92.9초
+컨테이너 재시작 누적: 1 / 큐 0 / 미확인 0
+이어받은 작업(attempts별 건수): 1|SUCCESS|28 2|SUCCESS|2
+######## K8S-E4 후 2회 | 시작 2026-12-24 12:51:06+09:00 | ai-monitoring-lab-backend:1.2
+종료 12:51:10
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB 상태|건수: SUCCESS|30
+종료 후 마지막 완료까지: 105.7초
+컨테이너 재시작 누적: 2 / 큐 0 / 미확인 0
+이어받은 작업(attempts별 건수): 1|SUCCESS|28 2|SUCCESS|2
+######## K8S-E4 후 3회 | 시작 2026-12-24 12:52:59+09:00 | ai-monitoring-lab-backend:1.2
+종료 12:53:03
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB 상태|건수: SUCCESS|30
+종료 후 마지막 완료까지: 114.4초
+컨테이너 재시작 누적: 3 / 큐 0 / 미확인 0
+이어받은 작업(attempts별 건수): 1|SUCCESS|28 2|SUCCESS|2

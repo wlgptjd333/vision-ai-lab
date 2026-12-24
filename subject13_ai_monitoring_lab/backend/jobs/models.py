@@ -18,6 +18,8 @@ class InferenceJob(models.Model):
     inference_ms = models.FloatField(null=True)
     ai_total_ms = models.FloatField(null=True)
     error = models.TextField(blank=True)
+    # Worker 가 처리를 시작한 횟수. 중간에 죽어 다른 Worker 가 이어받으면 2 이상이 된다.
+    attempts = models.PositiveSmallIntegerField(default=0, db_default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     started_at = models.DateTimeField(null=True)
     finished_at = models.DateTimeField(null=True)
