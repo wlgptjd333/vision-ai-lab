@@ -1,0 +1,12 @@
+######## K8S-E3: worker Pod 강제 삭제
+시작 2026-12-24 12:31:54+09:00
+삭제 12:31:59.144 worker-dc68444c8-7qlrk
+pod "worker-dc68444c8-7qlrk" force deleted from ai-lab namespace
+준비 12:32:05.973 worker-dc68444c8-6df28 True (6.835초)
+Accepted HTTP 202: 30/30, submit rate=108.70/s
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB:
+SUCCESS||30
+복구 뒤 5건:
+{'SUCCESS': 5} unfinished_or_unconfirmed= 0
+큐: 0 / 미확인 작업: 0

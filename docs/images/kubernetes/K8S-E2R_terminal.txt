@@ -1,0 +1,33 @@
+# K8S-E2R 자동 재시도 적용 전후 (전의 첫 측정은 K8S-E2_terminal.txt)
+
+######## K8S-E2 전 1회 | 시작 2026-12-24 12:36:32+09:00 | Worker ai-monitoring-lab-backend:1.0
+삭제 12:36:36 ai-898b95958-p7cbh
+준비 12:36:43 ai-898b95958-jpw7m (6.957초)
+{'SUCCESS': 12, 'FAILURE': 18} unfinished_or_unconfirmed= 0
+DB 상태|건수|마지막 완료까지(초): SUCCESS|12|5.0 FAILURE|18|5.2
+재시도 로그: 0건
+######## K8S-E2 전 2회 | 시작 2026-12-24 12:36:44+09:00 | Worker ai-monitoring-lab-backend:1.0
+삭제 12:36:49 ai-898b95958-jpw7m
+준비 12:36:55 ai-898b95958-ncjfw (6.317초)
+{'SUCCESS': 12, 'FAILURE': 18} unfinished_or_unconfirmed= 0
+DB 상태|건수|마지막 완료까지(초): FAILURE|18|5.2 SUCCESS|12|5.0
+재시도 로그: 0건
+
+######## K8S-E2 후 1회 | 시작 2026-12-24 12:37:52+09:00 | Worker ai-monitoring-lab-backend:1.1
+삭제 12:37:57 ai-898b95958-ncjfw
+준비 12:38:04 ai-898b95958-6956r (6.951초)
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB 상태|건수|마지막 완료까지(초): SUCCESS|30|18.7
+재시도 로그: 6건
+######## K8S-E2 후 2회 | 시작 2026-12-24 12:38:12+09:00 | Worker ai-monitoring-lab-backend:1.1
+삭제 12:38:17 ai-898b95958-6956r
+준비 12:38:24 ai-898b95958-g8mtj (6.432초)
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB 상태|건수|마지막 완료까지(초): SUCCESS|30|18.5
+재시도 로그: 12건
+######## K8S-E2 후 3회 | 시작 2026-12-24 12:38:33+09:00 | Worker ai-monitoring-lab-backend:1.1
+삭제 12:38:37 ai-898b95958-g8mtj
+준비 12:38:44 ai-898b95958-c9z8g (6.383초)
+{'SUCCESS': 30} unfinished_or_unconfirmed= 0
+DB 상태|건수|마지막 완료까지(초): SUCCESS|30|18.5
+재시도 로그: 12건

@@ -11,8 +11,10 @@
 | 지연을 관리자가 알 수 있나 | 시작 12초 뒤 알림 상태로 바뀌고 Discord로 발생·해제 메시지 수신 | [10번 문서 4장](docs/10_시스템모니터링및최적화보고서.md) |
 | Worker를 늘리면 대기가 줄어드나 | Kubernetes에서 Worker 1 → 2개로 평균 대기 14.16초 → 6.57초 (54% 감소) | [12번 문서 5장](docs/12_서비스배포및운영보고서.md) |
 | AI 서버가 사라지면 | 6.1초 만에 새 Pod가 준비되고 다음 검사 성공 (작업이 없을 때 삭제한 결과) | [12번 문서 5장](docs/12_서비스배포및운영보고서.md) |
+| 처리 중에 서버가 죽으면 | AI Pod 삭제 시 30건 중 12~18건 실패 → 자동 재시도를 넣어 0건 (전후 각 3회). Worker 즉시 종료 시 4건 미완료는 남아 있음 | [12번 문서 5장](docs/12_서비스배포및운영보고서.md) |
+| 장애가 한꺼번에 오면 | 지연·요청 증가·오류·AI Pod 삭제를 이어서 적용. 6.7초 만에 복구, AI Pod 1 → 2 → 1개 자동 조절, 1,830건 중 의도하지 않은 실패 0건 | [12번 문서 5장](docs/12_서비스배포및운영보고서.md) |
 
-아직 안 한 것: AWS EC2, CI/CD. 시연 영상도 아직 없습니다.
+아직 안 한 것: AWS EC2 배포, 시연 영상. CI(이미지 빌드·추론 테스트)는 GitHub Actions에서 통과했습니다.
 
 ![지연 알림이 발생한 구간의 Grafana 그래프](docs/images/monitoring/C-ALERT_grafana.png)
 
@@ -21,9 +23,33 @@
 | 서비스 | Django·DRF, Celery, Redis, PostgreSQL, FastAPI |
 | AI | MobileNetV2 ONNX, ONNX Runtime (CPU) |
 | 모니터링 | Prometheus, Grafana, Discord 알림 |
-| 실행 환경 | Docker Compose, Kubernetes(Minikube) |
+| 실행 환경 | Docker Compose, Kubernetes(Minikube), GitHub Actions |
 
 기본 검사 서비스는 예제 코드로 시작했고, 이 저장소에서 추가한 부분은 구간별 지표(M01~M06), Prometheus·Grafana 구성, 부하 실험과 병목 분석, Discord 알림, Kubernetes 설정과 실행 스크립트입니다.
+
+## 실험 시나리오
+
+30건 실험은 모두 동시 요청 4개로 보냈습니다. K8S-E2·E2R은 전후 각 3회, 나머지는 1회 측정입니다.
+
+| ID | 상황 | 방법 | 결과 |
+|---|---|---|---|
+| A | 평소 검사 1건 | 1건 | 34ms에 완료 |
+| B | 검사가 연속으로 들어옴 | 30건 | 모두 성공, 대기 최고 245ms |
+| C | AI가 느려짐 | 30건, 지연 2초 | 모두 성공, 큐 24건, 대기 최고 26.2초 |
+| D | AI 오류가 섞임 | 30건, 오류 확률 30% | 13건 실패, 나머지는 정상 처리 |
+| C-ALERT | 지연을 알려야 함 | C와 같음 | 12초 뒤 알림 상태, Discord 수신 |
+| K8S-C | Kubernetes에서도 알림이 오는지 | C와 같음 | 9초 뒤 알림 상태, Discord 수신 |
+| K8S-E | AI 서버가 사라짐 | AI Pod 삭제 | 6.1초 만에 복구 |
+| K8S-E2 | 검사 중 AI 서버가 사라짐 | 30건 처리 중 AI Pod 삭제 | 6~7초 만에 복구, 12~18건 실패 |
+| K8S-E2R | 자동 재시도를 넣고 다시 확인 | K8S-E2와 같음 | 30건 모두 성공 |
+| K8S-E3 | 검사 중 Worker Pod가 사라짐 | 30건 처리 중 Worker Pod 삭제 | 6.8초 만에 복구, 30건 성공 |
+| K8S-E4 | 검사 중 Worker가 갑자기 죽음 | 30건 처리 중 프로세스 즉시 종료 | 자동 재시작, 4건 미완료 |
+| K8S-F | 서버 수를 직접 늘리고 줄임 | Worker·AI 1→2→1개 | 검사 4건 성공, 수집 대상 5→7→5개 |
+| K8S-F1 | Worker를 늘리면 빨라지는지 | C 조건으로 1개와 2개 비교 | 평균 대기 54% 감소 |
+| K8S-H | CPU 사용량이 높아짐 | 추론 동시 4개, 180초 | AI Pod 1→2→1개 자동 조절 |
+| K8S-MIX | 장애가 한꺼번에 옴 | 지연 2초 → 초당 12건·오류 30% 중 AI Pod 삭제 | 6.7초 만에 복구, AI Pod 1→2→1개, 의도하지 않은 실패 0건 |
+
+A~D와 C-ALERT는 [10번 문서](docs/10_시스템모니터링및최적화보고서.md), K8S 실험은 [12번 문서 5장](docs/12_서비스배포및운영보고서.md)에 조건과 기록이 있습니다.
 
 ## 상세 문서
 
@@ -31,7 +57,7 @@
 |---|---|
 | [07 공통개발규약](docs/07_공통개발규약.md) | 지표·실험 ID·배포 기록 규칙 |
 | [10 시스템모니터링및최적화보고서](docs/10_시스템모니터링및최적화보고서.md) | 구성, 기준선, 병목, 알림 |
-| [12 서비스배포및운영보고서](docs/12_서비스배포및운영보고서.md) | Docker·Kubernetes 배포, 실험 계획과 결과 |
+| [12 서비스배포및운영보고서](docs/12_서비스배포및운영보고서.md) | Docker·Kubernetes 배포, CI/CD, 실험 계획과 결과 |
 
 모델 학습과 장비 연동은 이 프로젝트의 범위가 아니어서 08·09·11번 문서는 없습니다.
 
@@ -182,7 +208,7 @@ docker compose stop ai
 docker compose start ai
 ```
 
-실패한 작업은 자동 재시도하지 않습니다. 오류/재시도 관찰을 단순화하기 위한 설계입니다. 강제 종료 시 진행 중인 작업이 RUNNING으로 남을 수 있습니다. 트랜잭셔널 아웃박스, 작업 회수/복구, 인증과 운영 보안은 구현하지 않았습니다. 비교할 때는 새 요청을 만듭니다.
+AI 서버에 연결되지 않으면 2초 간격으로 최대 30초 동안 다시 시도합니다. AI가 돌려준 오류(4xx·5xx)와 응답 시간 초과는 재시도하지 않습니다. 강제 종료 시 진행 중인 작업이 RUNNING으로 남을 수 있습니다. 트랜잭셔널 아웃박스, 작업 회수/복구, 인증과 운영 보안은 구현하지 않았습니다. 비교할 때는 새 요청을 만듭니다.
 
 ## 6. PostgreSQL 확인
 
@@ -245,13 +271,14 @@ ai_monitoring_lab/
 │   │   ├── views.py              # 작업 등록, 상태 조회, health
 │   │   ├── urls.py               # DRF router
 │   │   ├── tasks.py              # Celery Worker 작업 함수
-│   │   ├── services.py           # FastAPI HTTP 호출
+│   │   ├── services.py           # FastAPI HTTP 호출, 연결 실패 재시도
 │   │   ├── tests.py              # DRF/Worker 단위 테스트
 │   │   └── migrations/          # 최초 마이그레이션
 │   └── templates/index.html      # HTML/CSS/JS 단일 페이지
 └── scripts/
     ├── smoke_test.py             # 실제 통합 확인
-    └── load_test.py              # 부하 요청 발생
+    ├── load_test.py              # 부하 요청 발생
+    └── k8s_scenario.py           # 통합 장애 시나리오 (복구·자동 확장)
 ```
 
 ### 설치 라이브러리
@@ -305,8 +332,8 @@ docker compose down -v
 ## 9. 검증 범위
 
 - Docker Compose 7개 서비스 실행, 통합 테스트 통과, Prometheus 수집 대상 5개 UP, Discord 알림 발생·해제까지 확인했습니다 ([10번 문서](docs/10_시스템모니터링및최적화보고서.md)).
-- Kubernetes는 단일 노드 Minikube에서 배포와 복구·확장 실험을 1회씩 확인했습니다 ([12번 문서](docs/12_서비스배포및운영보고서.md)).
-- 로컬 실행용 코드입니다. 인증, 작업 자동 재시도, 외부 공개용 보안은 없습니다.
+- Kubernetes는 단일 노드 Minikube에서 배포와 복구·확장 실험을 확인했습니다 ([12번 문서](docs/12_서비스배포및운영보고서.md)).
+- 로컬 실행용 코드입니다. 인증과 외부 공개용 보안은 없습니다.
 
 ## 10. Kubernetes 실행
 
@@ -317,6 +344,7 @@ Docker Desktop, minikube, 여유 RAM 8GiB가 필요합니다. Compose 서비스�
 ./scripts/start_k8s.sh                  # 켜기 + 포트포워딩 (재부팅 뒤에도 이 명령)
 python3 scripts/setup_grafana_k8s.py    # 최초 1회: 데이터 소스·대시보드·Discord 알림 등록
 python3 scripts/smoke_test.py --base http://localhost:18000 --ai http://localhost:18001
+python3 scripts/k8s_scenario.py         # 통합 장애 시나리오 (약 6분)
 ./scripts/stop_k8s.sh                   # 끄기 (데이터 유지)
 ```
 

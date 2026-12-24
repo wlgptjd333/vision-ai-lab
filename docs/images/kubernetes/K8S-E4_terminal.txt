@@ -1,0 +1,23 @@
+######## K8S-E4: 처리 중 Worker 프로세스 즉시 종료 (SIGKILL)
+시작 2026-12-24 12:32:26+09:00
+종료 12:32:30.544 worker-dc68444c8-6df28
+Accepted HTTP 202: 30/30, submit rate=108.10/s
+{'SUCCESS': 26} unfinished_or_unconfirmed= 4
+NAME                     READY   STATUS    RESTARTS      AGE
+worker-dc68444c8-6df28   1/1     Running   1 (32s ago)   63s
+DB:
+RUNNING||2
+PENDING||2
+SUCCESS||26
+41f8be35-d7a0-47f7-82ab-2fac52cef543|RUNNING|2026-12-24 03:32:29.988675+00|
+c6e3b1ce-4ff5-488f-9338-f086b103e48b|RUNNING|2026-12-24 03:32:29.993596+00|
+8fd8ea4a-e99a-4f8d-8946-67d5b49586bd|PENDING||
+d5cfdafe-aac8-47df-93e1-b1f05e17962c|PENDING||
+이전 컨테이너 마지막 로그:
+[2026-12-24 12:32:29,992: INFO/ForkPoolWorker-1] Task jobs.run_inference[2dbf018b-9f70-4391-9764-f1e9d39d0e1b] succeeded in 0.8324695970004541s: None
+[2026-12-24 12:32:29,994: INFO/MainProcess] Task jobs.run_inference[d5cfdafe-aac8-47df-93e1-b1f05e17962c] received
+[2026-12-24 12:32:30,002: INFO/ForkPoolWorker-2] job_start job_id=41f8be35-d7a0-47f7-82ab-2fac52cef543
+[2026-12-24 12:32:30,006: INFO/ForkPoolWorker-1] job_start job_id=c6e3b1ce-4ff5-488f-9338-f086b103e48b
+복구 뒤 5건:
+{'SUCCESS': 5} unfinished_or_unconfirmed= 0
+큐: 0 / 미확인 작업: 2
