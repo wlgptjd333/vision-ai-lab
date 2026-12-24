@@ -1,7 +1,10 @@
-from unittest.mock import patch
-from django.test import TestCase
+from unittest.mock import Mock, patch
+
+import requests
+from django.test import SimpleTestCase, TestCase, override_settings
 from rest_framework.test import APIClient
 from .models import InferenceJob
+from .services import predict
 from .tasks import run_inference
 
 class JobTests(TestCase):
@@ -45,3 +48,40 @@ class JobTests(TestCase):
         job.refresh_from_db()
         self.assertEqual(job.status, "FAILURE")
         self.assertIsNone(job.confidence)
+
+
+@override_settings(AI_RETRY_SECONDS=10, AI_RETRY_INTERVAL=2)
+class PredictRetryTests(SimpleTestCase):
+    def setUp(self):
+        # 실제로 기다리지 않고 시계만 앞으로 돌린다.
+        self.now = 0
+        clock = patch("jobs.services.time").start()
+        clock.monotonic.side_effect = lambda: self.now
+        clock.sleep.side_effect = self.advance
+        self.post = patch("jobs.services.requests.post").start()
+        self.addCleanup(patch.stopall)
+        self.job = InferenceJob(sample="rocket")
+
+    def advance(self, seconds):
+        self.now += seconds
+
+    def test_connection_error_is_retried(self):
+        ok = Mock(**{"json.return_value": {"label": "rocket"}})
+        self.post.side_effect = [requests.ConnectionError(), requests.ConnectTimeout(), ok]
+        self.assertEqual(predict(self.job)["label"], "rocket")
+        self.assertEqual(self.post.call_count, 3)
+
+    def test_gives_up_after_limit(self):
+        self.post.side_effect = requests.ConnectionError()
+        with self.assertRaises(requests.ConnectionError):
+            predict(self.job)
+        self.assertEqual(self.now, 10)
+
+    def test_ai_error_and_timeout_are_not_retried(self):
+        bad = Mock(**{"raise_for_status.side_effect": requests.HTTPError("503")})
+        for effect, error in ((None, requests.HTTPError), (requests.ReadTimeout(), requests.ReadTimeout)):
+            self.post.reset_mock()
+            self.post.side_effect, self.post.return_value = effect, bad
+            with self.assertRaises(error):
+                predict(self.job)
+            self.post.assert_called_once()

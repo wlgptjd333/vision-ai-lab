@@ -32,6 +32,6 @@ def run_inference(job_id):
         InferenceJob.objects.filter(pk=job_id).update(status="FAILURE", error=str(exc)[:500], finished_at=timezone.now())
         record_finished(job, "failure")
         log.exception("job_failure job_id=%s", job_id)
-        raise  # Celery 로그에서도 FAILURE로 보임 (자동 재시도 없음)
+        raise  # Celery 로그에서도 FAILURE로 보임
     record_finished(job, "success")
     log.info("job_success job_id=%s", job_id)
