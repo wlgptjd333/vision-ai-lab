@@ -19,7 +19,7 @@ if [ -n "$(docker compose ps -q --status running)" ]; then
 fi
 
 echo "== 1. 이미지 확인 =="
-for image in ai-monitoring-lab-ai:latest ai-monitoring-lab-backend:1.1; do
+for image in ai-monitoring-lab-ai:latest ai-monitoring-lab-backend:1.2; do
   docker image inspect "$image" > /dev/null 2>&1 || { echo "$image 이미지가 없습니다. 'docker compose build' 를 먼저 실행하세요."; exit 1; }
 done
 docker tag ai-monitoring-lab-ai:latest ai-monitoring-lab-ai:k8s-monitoring
@@ -29,7 +29,7 @@ minikube start -p "$PROFILE" --driver=docker --container-runtime=containerd --cp
 
 echo "== 3. 이미지 전달 =="
 minikube -p "$PROFILE" image load --daemon ai-monitoring-lab-ai:k8s-monitoring
-minikube -p "$PROFILE" image load --daemon ai-monitoring-lab-backend:1.1
+minikube -p "$PROFILE" image load --daemon ai-monitoring-lab-backend:1.2
 
 echo "== YAML 검사 (실제로 만들지 않음) =="
 for f in k8s-monitoring/*.yaml; do
