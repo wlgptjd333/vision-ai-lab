@@ -1,0 +1,6 @@
+# 배포 접속 정보. 복사해서 채운다: ~/.config/ai-lab/target (Git에 올리지 않음, 권한 600)
+KEY=$HOME/.ssh/개인키파일.pem
+EC2_IP=EC2_공인_IP
+EC2_USER=ubuntu
+# CI가 실행되는 GitHub 저장소
+REPO=wlgptjd333/vision-ai-lab
