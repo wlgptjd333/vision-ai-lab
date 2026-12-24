@@ -1,7 +1,7 @@
 name: ai-monitoring-lab
 x-backend: &backend
   build: ./backend
-  image: ai-monitoring-lab-backend:1.0
+  image: ai-monitoring-lab-backend:1.1
   env_file: .env
 services:
   postgres:
