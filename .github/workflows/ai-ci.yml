@@ -1,0 +1,80 @@
+# subject13_ai_monitoring_lab의 FastAPI(ai)만 빌드하고 추론까지 검사한다.
+# 통과한 이미지는 배포에 그대로 쓰도록 Artifact로 보관한다.
+name: FastAPI CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "subject13_ai_monitoring_lab/ai/**"
+      - "subject13_ai_monitoring_lab/ci/**"
+      - ".github/workflows/ai-ci.yml"
+  # Actions 화면에서 직접 실행
+  workflow_dispatch:
+
+# 코드 읽기만 허용
+permissions:
+  contents: read
+
+env:
+  # 커밋 SHA-실행 ID-시도 번호. 배포된 이미지가 어느 커밋, 어느 실행에서 나왔는지 찾을 수 있다.
+  TAG: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: subject13_ai_monitoring_lab
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 이미지 빌드
+        run: docker build --platform linux/amd64 -t "ai-lab-ai:$TAG" ai
+
+      - name: FastAPI 실행
+        run: |
+          docker run -d --name ai-test \
+            --env-file ci/ai.env.example \
+            -p 127.0.0.1:28001:8001 \
+            "ai-lab-ai:$TAG"
+
+      # 실패하면 여기서 멈추므로 아래 보관 단계는 실행되지 않는다.
+      - name: 추론 테스트
+        run: python3 ci/probe.py 28001
+
+      # 배포 서버 사양을 정할 때 쓰는 값
+      - name: 이미지 크기와 메모리 기록
+        run: |
+          {
+            echo "- 이미지: \`ai-lab-ai:$TAG\`"
+            echo "- 크기(byte): $(docker image inspect -f '{{.Size}}' "ai-lab-ai:$TAG")"
+            echo "- 메모리: $(docker stats --no-stream --format '{{.MemUsage}}' ai-test)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 배포 파일 만들기
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          docker save "ai-lab-ai:$TAG" | gzip > "$RUNNER_TEMP/release/image.tar.gz"
+          cp ci/ai.env.example "$RUNNER_TEMP/release/ai.env"
+          echo "$TAG" > "$RUNNER_TEMP/release/tag.txt"
+
+      - name: 배포 파일 보관
+        uses: actions/upload-artifact@v7
+        with:
+          name: ai-${{ env.TAG }}
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: 실패 로그
+        if: failure()
+        run: docker logs --tail 50 ai-test || true
+
+      - name: 테스트 컨테이너 정리
+        if: always()
+        run: docker rm -f ai-test || true
