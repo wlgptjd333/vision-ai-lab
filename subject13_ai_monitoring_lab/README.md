@@ -223,6 +223,8 @@ ai_monitoring_lab/
 ├── compose.override.yaml         # Prometheus·Grafana 추가 (총 7개)
 ├── monitoring/                   # 수집 설정, 대시보드·알림 규칙
 ├── k8s-monitoring/               # Kubernetes 설정 12개
+├── ci/                           # CI 설정값, 추론 검사
+├── deploy/                       # EC2 배포·복구, AI 서버 전환
 ├── docs/                         # 규약·보고서·증명 자료
 ├── env.sample                    # cp env.sample .env
 ├── README.md                     # 이 안내서
