@@ -1,0 +1,12 @@
+######## K8S-E2: ai Pod 강제 삭제
+시작 2026-12-24 12:31:40+09:00
+삭제 12:31:44.594 ai-898b95958-6kgs9
+pod "ai-898b95958-6kgs9" force deleted from ai-lab namespace
+준비 12:31:50.953 ai-898b95958-p7cbh True (6.367초)
+Accepted HTTP 202: 30/30, submit rate=93.72/s
+{'SUCCESS': 18, 'FAILURE': 12} unfinished_or_unconfirmed= 0
+DB:
+FAILURE|HTTPConnectionPool(host='ai', port=8001): Max retries exceeded with url: /predict (Caused |12
+SUCCESS||18
+복구 뒤 5건:
+{'SUCCESS': 5} unfinished_or_unconfirmed= 0

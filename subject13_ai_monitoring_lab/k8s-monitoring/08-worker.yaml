@@ -36,7 +36,7 @@ spec:
       terminationGracePeriodSeconds: 45
       containers:
         - name: worker
-          image: ai-monitoring-lab-backend:1.0
+          image: ai-monitoring-lab-backend:1.1
           imagePullPolicy: Never
           envFrom:
             - configMapRef:
