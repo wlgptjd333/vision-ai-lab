@@ -1,0 +1,35 @@
+# 외관 검사와 감정분석 코드의 테스트. 모델 · 사진 · GPU 를 쓰지 않아 무거운 패키지는 뺀다.
+name: check
+
+on:
+  push:
+    branches: [main]
+    paths: ["subject09_machinevision/**", ".github/workflows/check.yml"]
+  pull_request:
+    paths: ["subject09_machinevision/**", ".github/workflows/check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { dir: rule_based, python: "3.14" }
+          - { dir: fastapi_sentiment, python: "3.12" }
+    defaults:
+      run:
+        working-directory: subject09_machinevision/${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: subject09_machinevision/${{ matrix.dir }}/requirements.txt
+      - run: grep -vE '^(torch|torchvision|triton|nvidia-|cuda-|matplotlib==|pandas==)' requirements.txt > ci.txt && pip install -r ci.txt
+      - run: python -m pytest -q

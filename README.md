@@ -12,7 +12,8 @@
 | [**Review Service**](product_review_service/) | 서비스 서버와 AI 서버를 분리한 상품 리뷰 플랫폼. 의미가 비슷한 리뷰 검색 | Django, DRF, FastAPI, pgvector, WebSocket |
 | [**Pose Action Recognition**](subject10_pose_action/) | 관절 시퀀스로 동작을 분류하는 데이터 검수, 사람 단위 분할, 실시간 추론 | YOLO Pose, scikit-learn, OpenCV |
 | [**Synthetic Data**](subject11_synthetic_data/) | 적은 데이터를 늘리는 방법 비교: 증강, VAE, GAN, Diffusion, Cut-Paste | PyTorch, Diffusers, YOLO |
-| [**Machine Vision**](subject09_machinevision/) | 규칙 기반 외관 검사부터 이상 탐지와 모델 서빙까지 | OpenCV, PyTorch, FastAPI |
+| [**Machine Vision Pipeline**](subject09_machinevision/rule_based/) | 제조 외관 검사: ROI, 규칙 판정, OCR, 이상 탐지, 대시보드 | OpenCV, PyTorch, FastAPI |
+| [**Sentiment API**](subject09_machinevision/fastapi_sentiment/) | 감정분석 모델 비동기 서빙과 결과 저장 | FastAPI, Hugging Face, Celery, Redis |
 | [**Kimchi Inspection**](subject07_08_labeling/) | 조각김치 이물 검출 팀 프로젝트 링크와 맡은 부분 | YOLO11, Django |
 | [Django Tutorial](django_tutorial/) | Django 공식 튜토리얼 구현 | Django |
 
@@ -38,8 +39,6 @@
 
 - [store-anomaly-service](https://github.com/wlgptjd333/store-anomaly-service): 무인 상점 이상행동 인식 서비스
 - [bean-leaf-disease-api](https://github.com/wlgptjd333/bean-leaf-disease-api): 콩잎 질병 분류 모델 개선과 서빙 측정
-- [machine-vision-pipeline](https://github.com/wlgptjd333/machine-vision-pipeline): 외관 검사 파이프라인
-- [fastapi-sentiment-api](https://github.com/wlgptjd333/fastapi-sentiment-api): 감정분석 모델 비동기 서빙
 
 ## 실행
 
